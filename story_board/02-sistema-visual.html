@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 · Sistema Visual · Partner Manager Kenny&Co</title>
+<link rel="stylesheet" href="shared-styles.css">
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <div class="brand">
+      <div class="brand-mark">K&Co</div>
+      <div>
+        <div class="brand-title">Partner Manager</div>
+        <div class="brand-subtitle">Documento Maestro · v1.0</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="01-vision-y-estrategia.html">01 · Visión</a></li>
+      <li><a href="02-sistema-visual.html" class="active">02 · Sistema visual</a></li>
+      <li><a href="03-capa-cliente.html">03 · Cliente</a></li>
+      <li><a href="04-capa-gestion.html">04 · Gestión</a></li>
+      <li><a href="05-roadmap-y-stack.html">05 · Roadmap</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+<div class="hero">
+  <div class="eyebrow">Módulo 02 · Documento Maestro</div>
+  <h1 class="hero-title">Sistema<br>Visual</h1>
+  <p class="hero-subtitle">
+    Kenny&Co es dark premium cinematográfico. La identidad visual no es una decisión estética — es lo que separa el Partner Manager de un dashboard genérico. Este módulo especifica todos los tokens, componentes y patrones del sistema.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Modo</div>
+      <div class="hero-meta-value">Dark premium exclusivo</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Familia tipográfica</div>
+      <div class="hero-meta-value">Satoshi + JetBrains Mono</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Colores semánticos</div>
+      <div class="hero-meta-value">7 áreas + 6 estados</div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">02.01</div>
+    <h2 class="section-title">Filosofía visual</h2>
+    <p class="section-lead">Cuatro palabras guían cada decisión visual del sistema.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="margin-top: 0;">Dark cósmico premium</h3>
+      <p>Fondo negro con tinte azul profundo, no negro plano. Sensación cinematográfica sin ser gaming. Referentes: Linear, Vercel, Cursor, Framer, Arc Browser.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top: 0;">Glassmorphism selectivo</h3>
+      <p>Vidrio esmerilado solo en cards hero de la Capa Cliente (Login, Home, Ruta, Semana). En Gestión: superficies sólidas. El glass no es decoración universal.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top: 0;">Corners HUD tácticos</h3>
+      <p>Detalles en L en las esquinas de cards importantes. Evocan interfaz militar / sci-fi sin ser infantil. Solo en momentos cinematográficos.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top: 0;">Codificación cromática funcional</h3>
+      <p>Cada color tiene una función semántica cerrada. Cyan es sistema/acción. Violeta es Content OS. Amarillo es Consejo de Kenny. Nada es decorativo.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">02.02</div>
+    <h2 class="section-title">Paleta cromática</h2>
+    <p class="section-lead">14 colores en total. Cada uno con función específica. Ningún color se usa fuera de su rol asignado.</p>
+  </div>
+
+  <h3>Fondos y superficies</h3>
+
+  <div class="palette-grid">
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #050510;"></div>
+      <div class="palette-name">Fondo cósmico</div>
+      <div class="palette-hex">#050510</div>
+      <div class="palette-fn">Base absoluta · body</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #0d0d18;"></div>
+      <div class="palette-name">Superficie 1</div>
+      <div class="palette-hex">#0d0d18</div>
+      <div class="palette-fn">Cards, sidebar</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #151525;"></div>
+      <div class="palette-name">Superficie 2</div>
+      <div class="palette-hex">#151525</div>
+      <div class="palette-fn">Cards elevadas</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #1a1a2e;"></div>
+      <div class="palette-name">Superficie 3</div>
+      <div class="palette-hex">#1a1a2e</div>
+      <div class="palette-fn">Inputs, modales</div>
+    </div>
+  </div>
+
+  <h3>Colores de acción y sistema</h3>
+
+  <div class="palette-grid">
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #22d3ee;"></div>
+      <div class="palette-name">Cyan</div>
+      <div class="palette-hex">#22d3ee</div>
+      <div class="palette-fn">Acciones primarias · Sistema · Traffic OS</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #a855f7;"></div>
+      <div class="palette-name">Violeta</div>
+      <div class="palette-hex">#a855f7</div>
+      <div class="palette-fn">Content OS · Área Contenido</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #f59e0b;"></div>
+      <div class="palette-name">Ámbar</div>
+      <div class="palette-hex">#f59e0b</div>
+      <div class="palette-fn">Sales OS · Alertas · Conferencias</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #84cc16;"></div>
+      <div class="palette-name">Verde lima</div>
+      <div class="palette-hex">#84cc16</div>
+      <div class="palette-fn">Completado · Éxito · Finanzas</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #ef4444;"></div>
+      <div class="palette-name">Rojo coral</div>
+      <div class="palette-hex">#ef4444</div>
+      <div class="palette-fn">Urgente · Vencido · Crítico</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #facc15;"></div>
+      <div class="palette-name">Amarillo</div>
+      <div class="palette-hex">#facc15</div>
+      <div class="palette-fn">EXCLUSIVO Consejo de Kenny</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #ec4899;"></div>
+      <div class="palette-name">Magenta</div>
+      <div class="palette-hex">#ec4899</div>
+      <div class="palette-fn">Club · Mentorías · Estrategia</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #10b981;"></div>
+      <div class="palette-name">Verde esmeralda</div>
+      <div class="palette-hex">#10b981</div>
+      <div class="palette-fn">Cursos · Operación</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #eab308;"></div>
+      <div class="palette-name">Dorado</div>
+      <div class="palette-hex">#eab308</div>
+      <div class="palette-fn">Visión (área de negocio)</div>
+    </div>
+  </div>
+
+  <h3>Textos</h3>
+
+  <div class="palette-grid">
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #ffffff;"></div>
+      <div class="palette-name">Texto primario</div>
+      <div class="palette-hex">#ffffff</div>
+      <div class="palette-fn">Títulos, KPIs, texto crítico</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #a193b8;"></div>
+      <div class="palette-name">Texto secundario</div>
+      <div class="palette-hex">#a193b8</div>
+      <div class="palette-fn">Descripciones, sub-info</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="palette-color" style="background: #6b6383;"></div>
+      <div class="palette-name">Texto terciario</div>
+      <div class="palette-hex">#6b6383</div>
+      <div class="palette-fn">Labels, metadatos</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">02.03</div>
+    <h2 class="section-title">Sistema cromático semántico</h2>
+    <p class="section-lead">Los colores no son decorativos. Cada uno tiene 1-2 funciones asignadas. Un color usado fuera de su función rompe el sistema y confunde al usuario.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Color</th>
+        <th>Función Digital OS</th>
+        <th>Función Servicios</th>
+        <th>Función Áreas Librería</th>
+        <th>Función Estados</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="chip chip-cyan"><span class="dot dot-cyan"></span>Cyan</span></td>
+        <td>Traffic OS</td>
+        <td>Partner Digital</td>
+        <td>Tráfico</td>
+        <td>En curso · Activo</td>
+      </tr>
+      <tr>
+        <td><span class="chip chip-violet"><span class="dot dot-violet"></span>Violeta</span></td>
+        <td>Content OS</td>
+        <td>Consultorías Digital OS</td>
+        <td>Contenido</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="chip chip-amber"><span class="dot dot-amber"></span>Ámbar</span></td>
+        <td>Sales OS</td>
+        <td>Conferencias</td>
+        <td>Venta</td>
+        <td>Alerta · Cerca del límite</td>
+      </tr>
+      <tr>
+        <td><span class="chip" style="color:var(--lime);border-color:rgba(132,204,22,0.3);background:rgba(132,204,22,0.08);"><span class="dot dot-lime"></span>Lima</span></td>
+        <td>—</td>
+        <td>—</td>
+        <td>Finanzas</td>
+        <td>Completado · Cobrado · Saludable</td>
+      </tr>
+      <tr>
+        <td><span class="chip chip-coral"><span class="dot dot-coral"></span>Coral</span></td>
+        <td>—</td>
+        <td>—</td>
+        <td>—</td>
+        <td>Urgente · Vencido · Crítico</td>
+      </tr>
+      <tr>
+        <td><span class="chip chip-magenta"><span class="dot dot-magenta"></span>Magenta</span></td>
+        <td>—</td>
+        <td>Club · Mentorías</td>
+        <td>Estrategia</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="chip" style="color:var(--emerald);border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.08);"><span class="dot" style="background:var(--emerald);"></span>Esmeralda</span></td>
+        <td>—</td>
+        <td>Cursos</td>
+        <td>Operación</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="chip" style="color:var(--gold);border-color:rgba(234,179,8,0.3);background:rgba(234,179,8,0.08);"><span class="dot" style="background:var(--gold);"></span>Dorado</span></td>
+        <td>—</td>
+        <td>—</td>
+        <td>Visión</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><span class="chip" style="color:var(--yellow);border-color:rgba(250,204,21,0.3);background:rgba(250,204,21,0.08);"><span class="dot dot-yellow"></span>Amarillo</span></td>
+        <td>—</td>
+        <td>—</td>
+        <td>—</td>
+        <td>Consejo de Kenny (EXCLUSIVO)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">02.04</div>
+    <h2 class="section-title">Sistema del equipo Kenny&Co</h2>
+    <p class="section-lead">El equipo se identifica con letras K + número + color propio. Se usa en avatares, delegación de tareas, carga del calendario y actividad reciente.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; margin-bottom: 16px;">K</div>
+      <h4 style="margin-top: 0;">Kenny Barrios</h4>
+      <p style="font-size: 13px;"><strong>Founder</strong></p>
+      <p style="font-size: 13px;">Lead estratégico · Sesiones con clientes premium · Decisiones finales</p>
+    </div>
+    <div class="card">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--violet); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; margin-bottom: 16px; color: #050510;">K1</div>
+      <h4 style="margin-top: 0;">K1 · Diseñador</h4>
+      <p style="font-size: 13px;"><strong>Content creation</strong></p>
+      <p style="font-size: 13px;">Diseño de piezas · Plantillas · Assets visuales para clientes</p>
+    </div>
+    <div class="card">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--emerald); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; margin-bottom: 16px; color: #050510;">K2</div>
+      <h4 style="margin-top: 0;">K2 · Editor</h4>
+      <p style="font-size: 13px;"><strong>Video y post-producción</strong></p>
+      <p style="font-size: 13px;">Edición de sesiones · Consejos de Kenny · Contenido audiovisual</p>
+    </div>
+    <div class="card">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--amber); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; margin-bottom: 16px; color: #050510;">K3</div>
+      <h4 style="margin-top: 0;">K3 · Community</h4>
+      <p style="font-size: 13px;"><strong>Redes y comunidad</strong></p>
+      <p style="font-size: 13px;">Publicaciones · Partner Club · Interacción con audiencia</p>
+    </div>
+    <div class="card">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--magenta); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; margin-bottom: 16px; color: #050510;">K4</div>
+      <h4 style="margin-top: 0;">K4 · Comercial</h4>
+      <p style="font-size: 13px;"><strong>Ventas y pipeline</strong></p>
+      <p style="font-size: 13px;">Propuestas · Seguimiento a prospectos · Cierre de nuevos clientes</p>
+    </div>
+    <div class="card" style="opacity: 0.6;">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--bg-surface-2); border: 1px dashed var(--border-strong); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; margin-bottom: 16px;">+</div>
+      <h4 style="margin-top: 0;">K5 · Futuro</h4>
+      <p style="font-size: 13px;"><strong>Slot disponible</strong></p>
+      <p style="font-size: 13px;">Sistema extensible a K5, K6, K7... según crece el equipo</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">02.05</div>
+    <h2 class="section-title">Tipografía</h2>
+    <p class="section-lead">Dos familias: Satoshi para todo el sistema, JetBrains Mono para labels y metadatos técnicos. Ambas gratuitas, disponibles en Fontshare y Google Fonts.</p>
+  </div>
+
+  <h3>Familia principal · Satoshi</h3>
+
+  <div style="background: var(--bg-surface-1); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; margin: 24px 0;">
+    <div style="font-family: 'Satoshi', sans-serif; font-weight: 900; font-size: 64px; letter-spacing: -0.03em; margin-bottom: 12px; line-height: 1;">Satoshi Black 900</div>
+    <p style="font-size: 13px; color: var(--text-tertiary);">Hero titles · KPI numbers · Display gigantes</p>
+
+    <div style="height: 1px; background: var(--border-subtle); margin: 24px 0;"></div>
+
+    <div style="font-family: 'Satoshi', sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.02em; margin-bottom: 12px;">Satoshi Bold 700</div>
+    <p style="font-size: 13px; color: var(--text-tertiary);">Section titles · Card titles · Nombres de cliente</p>
+
+    <div style="height: 1px; background: var(--border-subtle); margin: 24px 0;"></div>
+
+    <div style="font-family: 'Satoshi', sans-serif; font-weight: 500; font-size: 17px; margin-bottom: 12px;">Satoshi Medium 500 · Textos de UI y párrafos importantes</div>
+    <p style="font-size: 13px; color: var(--text-tertiary);">Body enfatizado · Labels · Botones · Nombres de sección</p>
+
+    <div style="height: 1px; background: var(--border-subtle); margin: 24px 0;"></div>
+
+    <div style="font-family: 'Satoshi', sans-serif; font-weight: 400; font-size: 15px; margin-bottom: 12px;">Satoshi Regular 400 · Para párrafos largos y descripciones que necesitan legibilidad.</div>
+    <p style="font-size: 13px; color: var(--text-tertiary);">Body regular · Descripciones · Sub-textos · Sub-info</p>
+  </div>
+
+  <h3>Familia técnica · JetBrains Mono</h3>
+
+  <div style="background: var(--bg-surface-1); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; margin: 24px 0;">
+    <div style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--cyan); margin-bottom: 12px;">EYEBROWS EN MAYÚSCULAS TRACKING AMPLIO</div>
+    <p style="font-size: 13px; color: var(--text-tertiary);">Labels de KPIs · Eyebrows · Metadatos · Códigos</p>
+
+    <div style="height: 1px; background: var(--border-subtle); margin: 24px 0;"></div>
+
+    <div style="font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 13px; margin-bottom: 12px;">Códigos y tokens: <code>#050510</code>, <code>--cyan</code>, <code>SEMANA 2</code></div>
+    <p style="font-size: 13px; color: var(--text-tertiary);">Hex codes · Tokens · Fechas técnicas · Timestamps</p>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">Regla tipográfica</div>
+    <p>Satoshi crea la identidad emocional (premium, moderno, humano). JetBrains Mono crea la identidad técnica (preciso, sistema operativo, datos). Nunca las mezclamos en la misma jerarquía.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">02.06</div>
+    <h2 class="section-title">Componentes clave del sistema</h2>
+    <p class="section-lead">Ocho componentes recurren en todo el Partner Manager. Estas son sus especificaciones.</p>
+  </div>
+
+  <h3>01 · Consejo de Kenny</h3>
+
+  <div class="card card-accent-gold" style="background: rgba(250, 204, 21, 0.05);">
+    <div style="display: flex; align-items: start; gap: 20px;">
+      <div style="font-size: 32px;">💡</div>
+      <div style="flex: 1;">
+        <div class="chip" style="color: var(--yellow); border-color: rgba(250,204,21,0.3); background: rgba(250,204,21,0.08); margin-bottom: 12px;">Consejo de Kenny</div>
+        <h4 style="margin-top: 0; color: white;">Cómo usar tu Home</h4>
+        <p style="color: var(--text-secondary); margin: 8px 0 0;">2 min · Kenny Barrios</p>
+      </div>
+      <button style="background: transparent; border: 1px solid var(--yellow); color: var(--yellow); padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 500; cursor: pointer;">Ver →</button>
+    </div>
+  </div>
+
+  <p><strong>Especificación:</strong> Fondo amarillo translúcido <code>rgba(250, 204, 21, 0.05)</code>. Border izquierdo grueso amarillo <code>#facc15</code>. Ícono 💡 grande. Estilo Apple Tip. Comportamiento: primera vez aparece grande, después se colapsa a chip flotante en esquina inferior derecha.</p>
+
+  <h3>02 · KPI Card</h3>
+
+  <div class="grid-4">
+    <div class="stat">
+      <div class="stat-label">Facturación julio</div>
+      <div class="stat-value">$104M</div>
+      <div class="stat-desc">+18% vs junio</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Utilidad julio</div>
+      <div class="stat-value">$72M</div>
+      <div class="stat-desc">Margen 69%</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Clientes activos</div>
+      <div class="stat-value">15</div>
+      <div class="stat-desc">Todos con Digital OS</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Meta anual</div>
+      <div class="stat-value">$1.2B</div>
+      <div class="stat-desc">52% completada YTD</div>
+    </div>
+  </div>
+
+  <p><strong>Especificación:</strong> Fondo <code>#0d0d18</code>. Label mono uppercase tracking 0.15em. Número Satoshi Black 42px con gradient cyan → violeta. Sub-desc gris cálido 13px. Solo se usan en consolas informativas (Comando Central, Cartera, Finanzas), no en pantallas operativas.</p>
+
+  <h3>03 · Card estándar</h3>
+
+  <div class="grid-2">
+    <div class="card card-accent-cyan">
+      <div class="chip chip-cyan" style="margin-bottom: 12px;"><span class="dot dot-cyan"></span>Card con acento cyan</div>
+      <h4 style="margin-top: 0;">Título de la card</h4>
+      <p class="card-desc">Descripción breve. Cada card puede tener acento izquierdo de color según su función semántica.</p>
+    </div>
+    <div class="card card-accent-violet">
+      <div class="chip chip-violet" style="margin-bottom: 12px;"><span class="dot dot-violet"></span>Card con acento violeta</div>
+      <h4 style="margin-top: 0;">Título de la card</h4>
+      <p class="card-desc">El acento izquierdo es una barra vertical de 3px del color correspondiente al contexto.</p>
+    </div>
+  </div>
+
+  <p><strong>Especificación:</strong> Fondo <code>#0d0d18</code>. Border 1px <code>rgba(255,255,255,0.08)</code>. Border-radius 16px. Padding 32px. Border left 3px del color de acento. Hover: border-color sube a <code>rgba(255,255,255,0.15)</code>.</p>
+
+  <h3>04 · Chip / Badge</h3>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0;">
+    <span class="chip"><span class="dot" style="background: var(--text-tertiary);"></span>Neutral</span>
+    <span class="chip chip-cyan"><span class="dot dot-cyan"></span>Cyan · Sistema</span>
+    <span class="chip chip-violet"><span class="dot dot-violet"></span>Violeta · Content</span>
+    <span class="chip chip-amber"><span class="dot dot-amber"></span>Ámbar · Alerta</span>
+    <span class="chip" style="color:var(--lime);border-color:rgba(132,204,22,0.3);background:rgba(132,204,22,0.08);"><span class="dot dot-lime"></span>Lima · OK</span>
+    <span class="chip chip-coral"><span class="dot dot-coral"></span>Coral · Crítico</span>
+    <span class="chip chip-magenta"><span class="dot dot-magenta"></span>Magenta · Club</span>
+    <span class="chip chip-yellow"><span class="dot dot-yellow"></span>Amarillo · Consejo</span>
+  </div>
+
+  <p><strong>Especificación:</strong> Pill (border-radius 20px). Padding 6px 12px. Font mono 10px uppercase tracking 0.1em. Dot 6px del color correspondiente. Background del chip: color del dot al 8% opacity.</p>
+
+  <h3>05 · Botón primario</h3>
+
+  <button style="background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%); color: white; border: none; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 8px 24px rgba(34, 211, 238, 0.3); font-family: inherit;">Ver como cliente →</button>
+
+  <p style="margin-top: 16px;"><strong>Especificación:</strong> Gradient cyan → violeta. Glow exterior con shadow del color primario. Padding 14px 28px. Border-radius 12px. Font Satoshi Bold 15px. Hover: shadow crece a 40% opacity.</p>
+
+  <h3>06 · Barra de progreso</h3>
+
+  <div style="background: var(--bg-surface-2); height: 8px; border-radius: 4px; overflow: hidden; margin: 24px 0;">
+    <div style="width: 70%; height: 100%; background: linear-gradient(90deg, var(--cyan) 0%, var(--violet) 100%); border-radius: 4px;"></div>
+  </div>
+
+  <p><strong>Especificación:</strong> Altura 8px. Background <code>#151525</code>. Fill con gradient del color de acento. Border-radius 4px. Se usa en progresos de semanas, sobres presupuestales, metas.</p>
+
+  <h3>07 · Corners HUD</h3>
+
+  <div style="position: relative; background: var(--bg-surface-1); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 48px; margin: 24px 0;">
+    <div style="position: absolute; top: 12px; left: 12px; width: 24px; height: 24px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan);"></div>
+    <div style="position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-top: 2px solid var(--cyan); border-right: 2px solid var(--cyan);"></div>
+    <div style="position: absolute; bottom: 12px; left: 12px; width: 24px; height: 24px; border-bottom: 2px solid var(--cyan); border-left: 2px solid var(--cyan);"></div>
+    <div style="position: absolute; bottom: 12px; right: 12px; width: 24px; height: 24px; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan);"></div>
+    <h4 style="margin: 0; text-align: center;">Card con corners HUD tácticos</h4>
+    <p style="text-align: center; margin: 8px 0 0;">Evoca interfaz militar / sci-fi premium</p>
+  </div>
+
+  <p><strong>Especificación:</strong> Corners de 24px en las 4 esquinas. Border 2px del color de acento. Solo en cards hero de la Capa Cliente (Login, Home Cliente, Ruta Digital OS, Semana en detalle) o en momentos cinematográficos.</p>
+
+  <h3>08 · Sidebar de dos bloques</h3>
+
+  <div class="wireframe">┌───────────────────────┐
+│  KENNY&CO             │
+│  PARTNER MANAGER      │
+│  ● GESTIÓN · ADMIN    │
+├───────────────────────┤
+│  [K]  Kenny Barrios   │
+│       Founder · K&Co  │
+├───────────────────────┤
+│  ▸ Ver cartera · 15   │
+├───────────────────────┤
+│  GESTIÓN              │
+│    🎯 Comando Central │
+│    📋 Kanban          │
+│    📅 Calendario      │
+│    👤 Contactos       │
+│    📚 Librería        │
+│    💰 Finanzas [F2]   │
+│    📈 Pipeline [F2]   │
+│    🤖 Partner Bot[F3] │
+├───────────────────────┤
+│  PORTAL CLIENTES · 15 │
+│    🟠 Blindaje 360    │
+│    🟢 Nova Marca      │
+│    🟣 Cliente 3       │
+│    🟡 Cliente 4       │
+│    🔵 Cliente 5       │
+│    + 10 clientes más ›│
+├───────────────────────┤
+│  ⚙  Configuración     │
+│  ⤴  Cerrar sesión     │
+│  v1.0 · KENNY&CO OS   │
+└───────────────────────┘</div>
+
+  <p><strong>Especificación:</strong> Ancho 240px. Fondo <code>#0d0d18</code>. Dos bloques separados por labels mono uppercase (<code>GESTIÓN</code> y <code>PORTAL CLIENTES</code>). Item activo con highlight cyan izquierdo + fondo tinte cyan 5%. Badges <code>[F2]</code> y <code>[F3]</code> en gris tenue.</p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">02.07</div>
+    <h2 class="section-title">Vocabulario UI cerrado</h2>
+    <p class="section-lead">Solo 5 verbos de acción en toda la aplicación. Un usuario aprende una vez y opera para siempre. Cualquier verbo nuevo requiere justificación.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Verbo</th>
+        <th>Cuándo se usa</th>
+        <th>Ejemplos reales</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>VER</code></td>
+        <td>Consultar sin editar</td>
+        <td>Ver grabación · Ver ficha · Ver historial</td>
+      </tr>
+      <tr>
+        <td><code>ABRIR</code></td>
+        <td>Drill-down a nueva vista</td>
+        <td>Abrir sesión · Abrir propuesta · Abrir calendario</td>
+      </tr>
+      <tr>
+        <td><code>EDITAR</code></td>
+        <td>Modificar contenido</td>
+        <td>Editar datos personales · Editar SOP</td>
+      </tr>
+      <tr>
+        <td><code>ASIGNAR</code></td>
+        <td>Otorgar recurso a alguien</td>
+        <td>Asignar SOP · Asignar plantilla a cliente</td>
+      </tr>
+      <tr>
+        <td><code>DELEGAR</code></td>
+        <td>Transferir responsabilidad</td>
+        <td>Delegar tarea a K1 · Delegar cliente a K3</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>Verbos secundarios permitidos</h4>
+  <ul>
+    <li><code>DESCARGAR</code> · obtener archivo local (PDF, Excel)</li>
+    <li><code>EXPORTAR</code> · generar archivo desde el sistema</li>
+    <li><code>UNIRSE</code> · acceder a evento vivo (Meet, Zoom)</li>
+    <li><code>CONTINUAR</code> · retomar acción en progreso</li>
+    <li><code>REVISAR</code> · aprobar o dar feedback</li>
+    <li><code>ARCHIVAR</code> · guardar sin eliminar</li>
+  </ul>
+
+  <div class="callout callout-warning">
+    <div class="callout-title">Prohibido</div>
+    <p>No usar sinónimos que confunden: <code>ver / mirar / consultar / observar</code>. No usar <code>submit / enviar</code> cuando la acción real es <code>guardar</code>. No usar <code>modificar</code> cuando existe <code>editar</code>. La consistencia elimina la carga cognitiva del usuario.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">02.08</div>
+    <h2 class="section-title">Densidad diferenciada por capa</h2>
+    <p class="section-lead">Cliente y Gestión tienen filosofías visuales distintas. No las mezclamos. Este es el resumen de reglas.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-accent-cyan">
+      <h3 style="margin-top: 0;">Capa Cliente · Cinematográfica</h3>
+      <ul style="padding-left: 20px;">
+        <li>Heroes grandes con títulos Satoshi Black 72-88px</li>
+        <li>Glassmorphism en cards hero (Login, Home, Ruta, Semana)</li>
+        <li>Corners HUD en momentos protagonistas</li>
+        <li>Glow linear en botones primarios y bordes activos</li>
+        <li>Aire generoso · padding 32-48px en cards</li>
+        <li>Consejo de Kenny amarillo con presencia</li>
+        <li>Códigos cromáticos por módulo del Digital OS</li>
+        <li>Objetivo: sensación de producto premium exclusivo</li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-violet">
+      <h3 style="margin-top: 0;">Capa Gestión · Operativa</h3>
+      <ul style="padding-left: 20px;">
+        <li>Heroes compactos con títulos Satoshi Bold 28-32px</li>
+        <li>Cero glassmorphism · superficies sólidas <code>#0d0d18</code></li>
+        <li>Sin corners HUD (excepto Ficha Cliente)</li>
+        <li>Border 1px sutil · sin glow innecesario</li>
+        <li>Densidad alta · padding 20-24px en cards</li>
+        <li>Kanban con drag & drop tipo Linear</li>
+        <li>Tablas operativas con filtros densos</li>
+        <li>Objetivo: trabajar rápido, ver mucho de un vistazo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">02.09</div>
+    <h2 class="section-title">Nomenclatura oficial</h2>
+    <p class="section-lead">El sistema tiene vocabulario propio. Estos términos aparecen consistentemente en las 18 pantallas y deben respetarse en desarrollo, marketing y comunicación con clientes.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Término oficial</th>
+        <th>Significado</th>
+        <th>Nunca decir</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Partner Manager</strong></td>
+        <td>Nombre del producto completo</td>
+        <td>Portal · Dashboard · CRM · Plataforma</td>
+      </tr>
+      <tr>
+        <td><strong>Capa Cliente / Capa Gestión</strong></td>
+        <td>Las dos partes del sistema</td>
+        <td>Frontend / Backend · App / Admin</td>
+      </tr>
+      <tr>
+        <td><strong>Digital OS</strong></td>
+        <td>Servicio insignia de 3 meses</td>
+        <td>Programa · Curso · Consultoría</td>
+      </tr>
+      <tr>
+        <td><strong>Content OS / Traffic OS / Sales OS</strong></td>
+        <td>Los 3 módulos del Digital OS</td>
+        <td>Fase 1/2/3 · Módulo A/B/C</td>
+      </tr>
+      <tr>
+        <td><strong>SOP's</strong></td>
+        <td>Standard Operating Procedures · Fundamento técnico</td>
+        <td>Mini-cursos · Clases · Contenido</td>
+      </tr>
+      <tr>
+        <td><strong>Consejo de Kenny</strong></td>
+        <td>Tutorial en video estilo Apple Tip</td>
+        <td>Tour · Onboarding · Recorrido</td>
+      </tr>
+      <tr>
+        <td><strong>Bitácora Gemini</strong></td>
+        <td>Resumen IA de cada sesión</td>
+        <td>Minutas · Actas · Notas de reunión</td>
+      </tr>
+      <tr>
+        <td><strong>Portal Clientes</strong></td>
+        <td>Bloque del sidebar con acceso directo a clientes</td>
+        <td>Lista de clientes · Directorio</td>
+      </tr>
+      <tr>
+        <td><strong>Ver como cliente</strong></td>
+        <td>Botón que teletransporta a instancia del cliente</td>
+        <td>Preview · Simulate · Ver portal</td>
+      </tr>
+      <tr>
+        <td><strong>K, K1, K2, K3, K4</strong></td>
+        <td>Sistema de identificación del equipo</td>
+        <td>Nombres completos · Roles largos</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="module-nav">
+  <a href="01-vision-y-estrategia.html">
+    <div class="module-nav-label">← Módulo anterior</div>
+    <div class="module-nav-title">01 · Visión y Estrategia</div>
+  </a>
+  <a href="03-capa-cliente.html" class="module-nav-next">
+    <div class="module-nav-label">Siguiente módulo →</div>
+    <div class="module-nav-title">03 · Capa Cliente</div>
+  </a>
+</div>
+
+<footer>
+  <div class="footer-signature">Kenny&Co · Partner Manager · Documento Maestro v1.0</div>
+  <div class="footer-text">Módulo 02 · Sistema Visual · Diseñado para escalar</div>
+</footer>
+
+</div>
+
+</body>
+</html>

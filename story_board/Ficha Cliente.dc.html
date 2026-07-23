@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #050510; }
+  * { box-sizing: border-box; }
+  ::selection { background: rgba(34,211,238,0.3); }
+  a { color: #22d3ee; text-decoration: none; }
+  a:hover { color: #67e8f9; }
+  .navitem:hover { background: rgba(255,255,255,0.035) !important; color: #fff !important; }
+  .navitem:hover svg { opacity: 1 !important; }
+  .row:hover { background: rgba(255,255,255,0.03) !important; }
+  .qcard:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.16) !important; }
+  .qcard { transition: transform .15s, border-color .15s; }
+  .om-scroll::-webkit-scrollbar { width: 8px; }
+  .om-scroll::-webkit-scrollbar-thumb { background: rgba(161,147,184,0.18); border-radius: 8px; }
+  @keyframes livePulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+</style>
+</helmet>
+<div style="position: fixed; inset: 0; display: flex; background: #050510; font-family: 'Satoshi', sans-serif; color: #fff; overflow: hidden;">
+
+  <!-- SIDEBAR · GESTIÓN -->
+  <aside style="width: 240px; flex: 0 0 240px; height: 100%; background: #0d0d18; border-right: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; padding: 20px 14px;">
+    <div style="padding: 4px 8px 14px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="min-width: 44px; height: 36px; padding: 0 8px; border-radius: 10px; background: linear-gradient(135deg, #22d3ee, #a855f7); display: flex; align-items: center; justify-content: center; font-family: 'Satoshi'; font-weight: 900; font-size: 14px; letter-spacing: -0.02em; color: #050510; box-shadow: 0 4px 16px -4px rgba(34,211,238,0.55), inset 0 1px 0 rgba(255,255,255,0.25);">K&amp;CO</div>
+        <div>
+          <div style="font-family: 'Satoshi'; font-weight: 700; font-size: 14px; line-height: 1; color: #fff;">KENNY&amp;CO</div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #6f6685; margin-top: 3px;">PARTNER MANAGER</div>
+        </div>
+      </div>
+      <div style="display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 4px 10px; border-radius: 100px; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3);">
+        <span style="width: 5px; height: 5px; border-radius: 50%; background: #facc15; box-shadow: 0 0 6px #facc15;"></span>
+        <span style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.12em; color: #c084fc;">GESTIÓN · ADMIN</span>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: rgba(255,255,255,0.06); margin: 4px 0 14px;"></div>
+
+    <div style="display: flex; align-items: center; gap: 11px; padding: 8px; border-radius: 10px; background: rgba(255,255,255,0.025); margin-bottom: 12px;">
+      <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #a855f7); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; color: #050510;">K</div>
+      <div style="min-width: 0;">
+        <div style="font-weight: 700; font-size: 13px; color: #fff;">Kenny Barrios</div>
+        <div style="font-size: 11px; color: #a193b8; margin-top: 1px;">Founder · Kenny&amp;Co</div>
+      </div>
+    </div>
+
+    <nav class="om-scroll" style="display: flex; flex-direction: column; gap: 2px; flex: 1; overflow-y: auto; margin: 0 -4px; padding: 0 4px;">
+      <a href="Clientes.dc.html" class="navitem" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <span style="display: flex; align-items: center; gap: 12px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 10 0v1"/><path d="M16 5a3.5 3.5 0 0 1 0 7M22 20v-1a5 5 0 0 0-4-4.9"/></svg>Ver cartera completa</span>
+        <span style="padding: 1px 8px; border-radius: 100px; background: rgba(255,255,255,0.05); font-family: 'Space Mono', monospace; font-size: 10px; color: #a193b8;">15</span>
+      </a>
+
+      <div style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.16em; color: #6f6685; padding: 14px 12px 6px;">GESTIÓN</div>
+      <a href="Comando Central.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+        Comando Central
+      </a>
+      <a href="Kanban.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg>
+        Kanban
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>
+        Calendario
+      </a>
+      <a href="Contactos.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/></svg>
+        Contactos
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg>
+        Librería Maestra
+      </a>
+
+      <div style="height: 1px; background: rgba(255,255,255,0.05); margin: 12px 4px 4px;"></div>
+      <div style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.16em; color: #6f6685; padding: 8px 12px 6px;">PORTAL CLIENTES · 15</div>
+      <a href="#" class="navitem" style="position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; color: #22d3ee; background: rgba(34,211,238,0.08); transition: background .15s, color .15s;">
+        <span style="position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: #22d3ee; box-shadow: 0 0 10px #22d3ee;"></span>
+        <div style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg,#f59e0b,#ef4444); display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; color: #fff;">B3</div>
+        <div style="min-width: 0; flex: 1;"><div style="font-size: 12.5px; font-weight: 700; color: #fff;">Blindaje 360</div><div style="font-family: 'Space Mono', monospace; font-size: 8px; color: #67e8f9; margin-top: 1px;">Content OS · S2</div></div>
+      </a>
+      <sc-for list="{{ sidebarClients }}" as="sc" hint-placeholder-count="4">
+        <a href="#" class="navitem" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; color: #a193b8; transition: background .15s, color .15s;">
+          <div style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: {{ sc.avatarBg }}; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; color: #fff;">{{ sc.initial }}</div>
+          <div style="min-width: 0; flex: 1;"><div style="font-size: 12.5px; font-weight: 600; color: #e6e0f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ sc.name }}</div><div style="font-family: 'Space Mono', monospace; font-size: 8px; color: #6f6685; margin-top: 1px;">{{ sc.meta }}</div></div>
+        </a>
+      </sc-for>
+      <a href="#" style="display: flex; align-items: center; gap: 6px; padding: 8px 12px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.06em; color: #6f6685;">+ 10 clientes más <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div style="flex: 1; height: 100%; display: flex; flex-direction: column; min-width: 0;">
+    <header style="height: 56px; flex: 0 0 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.06); background: #0a0a14;">
+      <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #a193b8;">GESTIÓN <span style="color:#4a4560;">·</span> PORTAL CLIENTES <span style="color:#4a4560;">·</span> <span style="color:#fbbf24;">BLINDAJE 360</span></div>
+      <div style="display: flex; align-items: center; gap: 9px; padding: 8px 14px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); color: #6f6685; font-size: 12.5px; width: 320px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        Buscar…
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <button type="button" style="position: relative; width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); color: #a193b8; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5Z"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>
+          <span style="position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #ef4444; border: 1.5px solid #0a0a14;"></span>
+        </button>
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #a855f7); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; color: #050510;">K</div>
+      </div>
+    </header>
+
+    <main class="om-scroll" style="flex: 1; overflow-y: auto; padding: 22px 24px 36px;">
+
+      <!-- HERO -->
+      <section style="position: relative; border-radius: 16px; padding: 26px 28px; background: linear-gradient(120deg, rgba(245,158,11,0.08), #0d0d18 55%); border: 1px solid rgba(255,255,255,0.06); overflow: hidden;">
+        <span style="position: absolute; left: 0; top: 22px; bottom: 22px; width: 3px; border-radius: 3px; background: #f59e0b; box-shadow: 0 0 12px -1px #f59e0b;"></span>
+        <div style="display: grid; grid-template-columns: 1fr 300px; gap: 30px; align-items: center;">
+          <div style="display: flex; align-items: center; gap: 20px;">
+            <div style="flex: 0 0 auto; width: 74px; height: 74px; border-radius: 20px; background: linear-gradient(135deg,#f59e0b,#ef4444); display: flex; align-items: center; justify-content: center; font-family: 'Satoshi'; font-weight: 900; font-size: 26px; color: #fff; box-shadow: 0 12px 30px -8px rgba(245,158,11,0.5);">B3</div>
+            <div style="min-width: 0;">
+              <h1 style="font-family: 'Satoshi'; font-weight: 900; font-size: 32px; letter-spacing: -0.02em; margin: 0; color: #fff;">Blindaje 360</h1>
+              <div style="font-size: 13.5px; color: #a193b8; margin-top: 4px;">Mauricio Corzo · Fundador · Bogotá</div>
+              <div style="display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; padding: 5px 12px; border-radius: 100px; background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.3);"><span style="width: 6px; height: 6px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 6px #22d3ee;"></span><span style="font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.08em; color: #67e8f9;">PARTNER MENSUAL · CLIENTE DESDE 15 JUL 2025</span></div>
+              <div style="display: flex; gap: 26px; margin-top: 18px; flex-wrap: wrap;">
+                <div><div style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.08em; color: #6f6685;">SECTOR</div><div style="font-size: 12.5px; color: #e6e0f0; font-weight: 600; margin-top: 3px;">Seguridad e importación</div></div>
+                <div><div style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.08em; color: #6f6685;">MRR</div><div style="font-size: 12.5px; color: #a3e635; font-weight: 700; margin-top: 3px;">$6.9M/mes</div></div>
+                <div><div style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.08em; color: #6f6685;">LIFETIME VALUE</div><div style="font-size: 12.5px; color: #e6e0f0; font-weight: 600; margin-top: 3px;">$20.7M (3 meses)</div></div>
+                <div><div style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.08em; color: #6f6685;">EN PROCESO</div><div style="font-size: 12.5px; color: #e6e0f0; font-weight: 600; margin-top: 3px;">5 días</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <button type="button" style="display: flex; align-items: center; justify-content: center; gap: 9px; padding: 13px; border-radius: 11px; border: none; background: linear-gradient(95deg, #22d3ee, #0ea5b7); color: #052028; font-family: 'Satoshi'; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(34,211,238,0.7);" style-hover="box-shadow: 0 16px 38px -8px rgba(34,211,238,0.85);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>Ver como cliente</button>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 9px;">
+              <button type="button" style="display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px; border-radius: 10px; background: rgba(132,204,22,0.06); border: 1px solid rgba(132,204,22,0.25); color: #a3e635; font-family: 'Satoshi'; font-weight: 600; font-size: 12px; cursor: pointer;" style-hover="background: rgba(132,204,22,0.12);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg>WhatsApp</button>
+              <button type="button" style="display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #c8bedd; font-family: 'Satoshi'; font-weight: 600; font-size: 12px; cursor: pointer;" style-hover="background: rgba(255,255,255,0.08);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>Abrir calendario</button>
+            </div>
+            <button type="button" style="display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 12px; cursor: pointer;" style-hover="background: rgba(255,255,255,0.08);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Exportar ficha</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIGITAL OS STATE -->
+      <section style="border-radius: 14px; padding: 22px 24px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06); margin-top: 14px;">
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px; flex-wrap: wrap;">
+          <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 16px; margin: 0; color: #fff;">Estado del Digital OS</h3>
+          <span style="display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 100px; background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.3); font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.08em; color: #67e8f9;"><span style="width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 6px #22d3ee;animation:livePulse 1.8s ease-in-out infinite;"></span>EN CURSO · SEMANA 2 DE 12</span>
+          <span style="font-size: 12.5px; color: #a193b8;">Content OS · S2 · Set Up Digital y ADN de Marca</span>
+        </div>
+        <div style="display: flex; gap: 4px;">
+          <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="12">
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+              <div style="{{ w.bar }}"></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 8px; color: {{ w.labelColor }};">{{ w.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 26px; margin-top: 20px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 9px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #a855f7;"></span><span style="font-size: 12.5px; color: #c8bedd; font-weight: 600;">Content OS</span><span style="font-family: 'Space Mono', monospace; font-size: 10px; color: #6f6685;">1/4 · 25%</span></div>
+          <div style="display: flex; align-items: center; gap: 9px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #22d3ee;"></span><span style="font-size: 12.5px; color: #c8bedd; font-weight: 600;">Traffic OS</span><span style="font-family: 'Space Mono', monospace; font-size: 10px; color: #6f6685;">0/4 · Empieza 12 Ago</span></div>
+          <div style="display: flex; align-items: center; gap: 9px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #f59e0b;"></span><span style="font-size: 12.5px; color: #c8bedd; font-weight: 600;">Sales OS</span><span style="font-family: 'Space Mono', monospace; font-size: 10px; color: #6f6685;">0/4 · Empieza 09 Sep</span></div>
+        </div>
+      </section>
+
+      <!-- 3 COLUMNS -->
+      <section style="display: grid; grid-template-columns: 1fr 1fr 0.85fr; gap: 14px; margin-top: 14px; align-items: start;">
+
+        <!-- Col 1 · eventos + actividad -->
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="position: relative; border-radius: 13px; padding: 18px 18px 18px 22px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06); overflow: hidden;">
+            <span style="position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 3px; background: #22d3ee;"></span>
+            <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 14.5px; margin: 0 0 14px; color: #fff;">Próximos 7 días</h3>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="display: flex; gap: 10px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto; margin-top: 1px;"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 5-3v10l-5-3"/></svg><div><div style="font-size: 12.5px; color: #e6e0f0; font-weight: 600;">Sesión S2 Set Up Digital</div><div style="font-family: 'Space Mono', monospace; font-size: 9px; color: #67e8f9; margin-top: 2px;">MARTES 22 · 10:00 AM</div></div></div>
+              <div style="display: flex; gap: 10px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto; margin-top: 1px;"><path d="m3.5 7 8.5-4 8.5 4-8.5 4L3.5 7Z"/><path d="M3.5 7v10l8.5 4 8.5-4V7"/></svg><div><div style="font-size: 12.5px; color: #e6e0f0; font-weight: 600;">Entrega Guía ADN digital</div><div style="font-family: 'Space Mono', monospace; font-size: 9px; color: #a3e635; margin-top: 2px;">VIERNES 25 · DEADLINE</div></div></div>
+              <div style="display: flex; gap: 10px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto; margin-top: 1px;"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 5-3v10l-5-3"/></svg><div><div style="font-size: 12.5px; color: #e6e0f0; font-weight: 600;">Sesión S3 Estructura Contenidos</div><div style="font-family: 'Space Mono', monospace; font-size: 9px; color: #67e8f9; margin-top: 2px;">MARTES 29 · 10:00 AM</div></div></div>
+            </div>
+          </div>
+
+          <div style="border-radius: 13px; padding: 18px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06);">
+            <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 14.5px; margin: 0 0 14px; color: #fff;">Últimos 7 días</h3>
+            <div style="display: flex; flex-direction: column;">
+              <sc-for list="{{ activity }}" as="a" hint-placeholder-count="6">
+                <div class="row" style="display: flex; align-items: center; gap: 11px; padding: 9px 6px; border-radius: 8px; transition: background .15s;">
+                  <div style="flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: {{ a.iconBg }}; display: flex; align-items: center; justify-content: center;">{{ a.icon }}</div>
+                  <div style="flex: 1; min-width: 0; font-size: 12px; color: #c8bedd;">{{ a.text }}</div>
+                  <div style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #6f6685;">{{ a.time }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2 · engagement -->
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="border-radius: 13px; padding: 18px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+              <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 14.5px; margin: 0; color: #fff;">Salud del cliente</h3>
+              <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 100px; background: rgba(132,204,22,0.1); border: 1px solid rgba(132,204,22,0.3); font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.08em; color: #a3e635;"><span style="width:6px;height:6px;border-radius:50%;background:#84cc16;box-shadow:0 0 6px #84cc16;"></span>SALUDABLE</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05);"><span style="font-size: 12.5px; color: #a193b8;">Asistencia sesiones (1/1)</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: #a3e635;">95%</span></div>
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05);"><span style="font-size: 12.5px; color: #a193b8;">Tareas a tiempo (4/5)</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: #67e8f9;">80%</span></div>
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05);"><span style="font-size: 12.5px; color: #a193b8;">Último login</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: #e6e0f0;">3d</span></div>
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 0;"><span style="font-size: 12.5px; color: #a193b8;">Consultas biblioteca</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: #c084fc;">12</span></div>
+            </div>
+          </div>
+
+          <div style="border-radius: 13px; padding: 18px; background: #0d0d18; border: 1px solid rgba(132,204,22,0.18);">
+            <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 14.5px; margin: 0 0 14px; color: #fff;">WhatsApp Grupo</h3>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 42px; height: 42px; border-radius: 11px; background: rgba(132,204,22,0.12); border: 1px solid rgba(132,204,22,0.3); display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg></div>
+              <div><div style="font-size: 12.5px; color: #e6e0f0; font-weight: 600;">Kenny + Mauricio + K1</div><div style="font-family: 'Space Mono', monospace; font-size: 9.5px; color: #6f6685; margin-top: 3px;">127 MENSAJES · ÚLTIMA SEMANA</div></div>
+            </div>
+            <div style="font-size: 11.5px; color: #a193b8; margin-top: 12px;">Respuesta promedio: <span style="color:#c8bedd; font-weight: 600;">2h</span></div>
+            <button type="button" style="width: 100%; margin-top: 14px; padding: 10px; border-radius: 9px; background: rgba(132,204,22,0.08); border: 1px solid rgba(132,204,22,0.3); color: #a3e635; font-family: 'Satoshi'; font-weight: 600; font-size: 12.5px; cursor: pointer;" style-hover="background: rgba(132,204,22,0.14);">Abrir grupo</button>
+          </div>
+        </div>
+
+        <!-- Col 3 · financiero + notas -->
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="position: relative; border-radius: 13px; padding: 18px 18px 18px 22px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06); overflow: hidden;">
+            <span style="position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 3px; background: #84cc16;"></span>
+            <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 14.5px; margin: 0 0 14px; color: #fff;">Financiero</h3>
+            <div style="display: flex; flex-direction: column;">
+              <sc-for list="{{ finance }}" as="f" hint-placeholder-count="7">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
+                  <span style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.06em; color: #6f6685;">{{ f.label }}</span>
+                  <span style="font-size: 12px; color: {{ f.color }}; font-weight: 600;">{{ f.value }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <button type="button" style="width: 100%; margin-top: 14px; padding: 9px; border-radius: 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 12px; cursor: pointer;" style-hover="background: rgba(255,255,255,0.08);">Abrir historial de pagos</button>
+          </div>
+
+          <div style="border-radius: 13px; padding: 18px; background: rgba(250,204,21,0.04); border: 1px solid rgba(250,204,21,0.22);">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 14px; margin: 0; color: #fff;">Notas internas</h3>
+              <span style="font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.06em; color: #facc15; padding: 2px 7px; border-radius: 100px; background: rgba(250,204,21,0.1); border: 1px solid rgba(250,204,21,0.3);">SOLO ADMIN</span>
+            </div>
+            <p style="font-size: 12.5px; line-height: 1.55; color: #e6e0f0; margin: 0;">🔥 Cliente muy comprometido. Considerar propuesta de renovación temprana antes del mes 3. Alto potencial referidor.</p>
+            <div style="font-family: 'Space Mono', monospace; font-size: 9px; color: #6f6685; margin-top: 10px;">— KENNY · HACE 2 DÍAS</div>
+            <button type="button" style="width: 100%; margin-top: 14px; padding: 9px; border-radius: 9px; background: transparent; border: 1px dashed rgba(250,204,21,0.3); color: #facc15; font-family: 'Satoshi'; font-weight: 500; font-size: 12px; cursor: pointer;">+ Añadir nota interna</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK ACCESS -->
+      <section style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px;">
+        <sc-for list="{{ quickCards }}" as="q" hint-placeholder-count="4">
+          <div class="qcard" style="border-radius: 13px; padding: 18px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06); cursor: pointer;">
+            <div style="width: 40px; height: 40px; border-radius: 11px; background: {{ q.iconBg }}; border: 1px solid {{ q.iconBd }}; display: flex; align-items: center; justify-content: center;">{{ q.icon }}</div>
+            <div style="font-family: 'Satoshi'; font-weight: 700; font-size: 14px; margin-top: 13px; color: #fff;">{{ q.title }}</div>
+            <div style="font-size: 11.5px; color: #8b82a0; margin-top: 5px; line-height: 1.4;">{{ q.sub }}</div>
+            <div style="margin-top: 12px;"><a href="#" style="font-size: 12px; font-weight: 600;">Abrir →</a></div>
+          </div>
+        </sc-for>
+      </section>
+
+      <!-- TEAM + DECISIONS -->
+      <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; align-items: start;">
+        <div style="border-radius: 13px; padding: 20px 22px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06);">
+          <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 15px; margin: 0 0 16px; color: #fff;">Equipo Kenny&amp;Co asignado</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <sc-for list="{{ team }}" as="t" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; background: #151525; border: 1px solid rgba(255,255,255,0.05);">
+                <div style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: {{ t.avatarBg }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; color: {{ t.avatarText }};">{{ t.avatar }}</div>
+                <div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 700; color: #fff;">{{ t.name }}</div><div style="font-size: 11px; color: #a193b8; margin-top: 1px;">{{ t.role }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+          <button type="button" style="margin-top: 14px; padding: 9px 16px; border-radius: 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 12.5px; cursor: pointer;" style-hover="background: rgba(255,255,255,0.08);">Reasignar equipo</button>
+        </div>
+
+        <div style="border-radius: 13px; padding: 20px 22px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06);">
+          <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 15px; margin: 0 0 16px; color: #fff;">Historial de decisiones estratégicas</h3>
+          <div style="display: flex; flex-direction: column;">
+            <sc-for list="{{ decisions }}" as="d" hint-placeholder-count="5">
+              <div style="display: flex; gap: 12px; padding-bottom: 14px;">
+                <div style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: center;">
+                  <span style="width: 8px; height: 8px; border-radius: 50%; background: {{ d.dot }}; margin-top: 4px;"></span>
+                  <sc-if value="{{ d.line }}" hint-placeholder-val="{{ true }}"><span style="width: 1px; flex: 1; background: rgba(255,255,255,0.08); margin-top: 4px;"></span></sc-if>
+                </div>
+                <div style="min-width: 0; padding-bottom: 4px;">
+                  <div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.06em; color: {{ d.dateColor }};">{{ d.date }}</div>
+                  <div style="font-size: 12.5px; color: #c8bedd; margin-top: 3px; line-height: 1.4;">{{ d.text }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  ic(kind, color, size) {
+    size = size || 15;
+    const P = {
+      chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/>',
+      check: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/>',
+      play: '<rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 5-3v10l-5-3"/>',
+      book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/>',
+      box: '<path d="m3.5 7 8.5-4 8.5 4-8.5 4L3.5 7Z"/><path d="M3.5 7v10l8.5 4 8.5-4V7"/>',
+      map: '<path d="M9 6 3 4v14l6 2 6-2 6 2V6l-6-2-6 2Z"/><path d="M9 4v14M15 6v14"/>',
+      grad: '<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/>',
+    };
+    return React.createElement('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: color, strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[kind] } });
+  }
+
+  renderVals() {
+    const weeks = [];
+    for (let i = 1; i <= 12; i++) {
+      let bg, labelColor;
+      if (i === 1) { bg = '#84cc16'; labelColor = '#a3e635'; }
+      else if (i === 2) { bg = '#22d3ee'; labelColor = '#67e8f9'; }
+      else if (i <= 4) { bg = 'rgba(168,85,247,0.35)'; labelColor = '#6f6685'; }
+      else if (i <= 8) { bg = 'rgba(34,211,238,0.3)'; labelColor = '#6f6685'; }
+      else { bg = 'rgba(245,158,11,0.3)'; labelColor = '#6f6685'; }
+      const glow = i === 2 ? 'box-shadow: 0 0 12px -1px #22d3ee;' : '';
+      weeks.push({ bar: 'width: 100%; height: 10px; border-radius: 4px; background: ' + bg + ';' + glow, label: 'S' + i, labelColor });
+    }
+
+    const activity = [
+      { icon: this.ic('chat', '#a3e635'), iconBg: 'rgba(132,204,22,0.12)', text: 'Mauricio envió mensaje WhatsApp', time: 'Hace 2h' },
+      { icon: this.ic('check', '#a3e635'), iconBg: 'rgba(132,204,22,0.12)', text: 'Completó tarea "Auditoría de perfil"', time: 'Hace 8h' },
+      { icon: this.ic('play', '#facc15'), iconBg: 'rgba(250,204,21,0.12)', text: 'Vio Consejo de Kenny · Home', time: 'Ayer' },
+      { icon: this.ic('book', '#c084fc'), iconBg: 'rgba(168,85,247,0.12)', text: 'Consultó biblioteca 3 veces', time: 'Ayer' },
+      { icon: this.ic('play', '#67e8f9'), iconBg: 'rgba(34,211,238,0.12)', text: 'Sesión S1 completada', time: 'Hace 3d' },
+      { icon: this.ic('box', '#a3e635'), iconBg: 'rgba(132,204,22,0.12)', text: 'Entrega S1 aprobada', time: 'Hace 3d' },
+    ];
+
+    const finance = [
+      { label: 'MRR', value: '$6.9M/mes', color: '#a3e635' },
+      { label: 'FACTURADO HASTA HOY', value: '$6.9M (1 mes)', color: '#e6e0f0' },
+      { label: 'LTV PROYECTADO', value: '$20.7M', color: '#e6e0f0' },
+      { label: 'PRÓXIMO COBRO', value: '15 Ago 2025', color: '#e6e0f0' },
+      { label: 'MÉTODO DE PAGO', value: 'Transferencia', color: '#e6e0f0' },
+      { label: 'CONTRATO', value: 'Digital OS · 3 meses', color: '#e6e0f0' },
+      { label: 'ESTADO FACTURACIÓN', value: 'Al día', color: '#a3e635' },
+    ];
+
+    const quickCards = [
+      { title: 'Ruta Digital OS', sub: '2/12 semanas · 17% completado', icon: this.ic('map', '#c084fc', 20), iconBg: 'rgba(168,85,247,0.12)', iconBd: 'rgba(168,85,247,0.3)' },
+      { title: 'Sesiones', sub: '1 grabada · 11 por venir', icon: this.ic('play', '#67e8f9', 20), iconBg: 'rgba(34,211,238,0.12)', iconBd: 'rgba(34,211,238,0.3)' },
+      { title: 'Entregables', sub: '1 entregado · 1 en construcción · 10 próximos', icon: this.ic('box', '#a3e635', 20), iconBg: 'rgba(132,204,22,0.12)', iconBd: 'rgba(132,204,22,0.3)' },
+      { title: "SOP's + Biblioteca", sub: "2 SOP's completados · 47 recursos", icon: this.ic('grad', '#fbbf24', 20), iconBg: 'rgba(245,158,11,0.12)', iconBd: 'rgba(245,158,11,0.3)' },
+    ];
+
+    const team = [
+      { avatar: 'K', avatarBg: 'linear-gradient(135deg,#22d3ee,#a855f7)', avatarText: '#050510', name: 'Kenny Barrios', role: 'Founder · Lead Estratégico' },
+      { avatar: 'K1', avatarBg: 'linear-gradient(135deg,#a855f7,#7c3aed)', avatarText: '#fff', name: 'Diseñador', role: 'Content creation' },
+      { avatar: 'K2', avatarBg: 'linear-gradient(135deg,#10b981,#059669)', avatarText: '#fff', name: 'Editor', role: 'Video y post-producción' },
+    ];
+
+    const decisions = [
+      { date: '15 JUL', dateColor: '#67e8f9', dot: '#22d3ee', text: 'Cliente arrancó Digital OS', line: true },
+      { date: '15 JUL', dateColor: '#6f6685', dot: '#a855f7', text: 'Kickoff sesión S1 · Enfoque: Autoridad técnica', line: true },
+      { date: '15 JUL', dateColor: '#6f6685', dot: '#a855f7', text: 'Decisión: ADN centrado en "experto cercano"', line: true },
+      { date: '18 JUL', dateColor: '#6f6685', dot: '#84cc16', text: 'Feedback WhatsApp: entusiasmo con dirección', line: true },
+      { date: '22 JUL · PRÓXIMA', dateColor: '#fcd34d', dot: '#f59e0b', text: 'Definir pilares de contenido finales', line: false },
+    ];
+
+    const sidebarClients = [
+      { initial: 'N', avatarBg: 'linear-gradient(135deg,#84cc16,#22d3ee)', name: 'Nova Marca', meta: 'Content OS · S1' },
+      { initial: 'C3', avatarBg: 'linear-gradient(135deg,#a855f7,#7c3aed)', name: 'Cliente 3', meta: 'Traffic OS · S3' },
+      { initial: 'C4', avatarBg: 'linear-gradient(135deg,#facc15,#f59e0b)', name: 'Cliente 4', meta: 'Sales OS · S2' },
+      { initial: 'C5', avatarBg: 'linear-gradient(135deg,#38bdf8,#22d3ee)', name: 'Cliente 5', meta: 'Content OS · S4' },
+    ];
+
+    return { weeks, activity, finance, quickCards, team, decisions, sidebarClients };
+  }
+}
+</script>
+</body>
+</html>

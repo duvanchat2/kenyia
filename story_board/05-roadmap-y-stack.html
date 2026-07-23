@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 · Roadmap y Stack · Partner Manager Kenny&Co</title>
+<link rel="stylesheet" href="shared-styles.css">
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <div class="brand">
+      <div class="brand-mark">K&Co</div>
+      <div>
+        <div class="brand-title">Partner Manager</div>
+        <div class="brand-subtitle">Documento Maestro · v1.0</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="01-vision-y-estrategia.html">01 · Visión</a></li>
+      <li><a href="02-sistema-visual.html">02 · Sistema visual</a></li>
+      <li><a href="03-capa-cliente.html">03 · Cliente</a></li>
+      <li><a href="04-capa-gestion.html">04 · Gestión</a></li>
+      <li><a href="05-roadmap-y-stack.html" class="active">05 · Roadmap</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+<div class="hero">
+  <div class="eyebrow">Módulo 05 · Documento Maestro</div>
+  <h1 class="hero-title">Roadmap<br>y Stack</h1>
+  <p class="hero-subtitle">
+    Cómo se construye el Partner Manager de aquí a un año. Fases, prioridades, stack técnico, integraciones críticas y guía operativa para el equipo Kenny&Co. Este es el documento que le pasas al developer.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Duración total</div>
+      <div class="hero-meta-value">~8-10 meses</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Fases</div>
+      <div class="hero-meta-value">3 fases secuenciales</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Prioridad</div>
+      <div class="hero-meta-value">MVP Cliente + Gestión primero</div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">05.01</div>
+    <h2 class="section-title">Roadmap de 3 fases</h2>
+    <p class="section-lead">El Partner Manager se construye en 3 fases secuenciales. Cada una entrega valor operativo real. No hay Fase 2 sin Fase 1 en producción estable.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card card-accent-lime">
+      <div class="chip" style="color:var(--lime);border-color:rgba(132,204,22,0.3);background:rgba(132,204,22,0.08); margin-bottom: 12px;"><span class="dot dot-lime"></span>Fase 01 · MVP Operativo</div>
+      <h3 style="margin-top: 0;">3-4 meses</h3>
+      <p><strong>Objetivo:</strong> Kenny&Co opera con Partner Manager desde el día 1 sin depender de Notion, Excel ni Drive para lo operativo del día a día.</p>
+      <ul style="margin-top: 12px; font-size: 13px;">
+        <li>9 pantallas Cliente completas</li>
+        <li>7 pantallas Gestión operativas</li>
+        <li>Sistema de autenticación por email</li>
+        <li>Integraciones Meet + Gemini + WhatsApp</li>
+        <li>Sistema K/K1-K4 con delegación</li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-amber">
+      <div class="chip chip-amber" style="margin-bottom: 12px;"><span class="dot dot-amber"></span>Fase 02 · Inteligencia</div>
+      <h3 style="margin-top: 0;">+2 meses</h3>
+      <p><strong>Objetivo:</strong> Kenny&Co detecta huecos de facturación con 60 días de anticipación y sabe qué necesita vender. Sistema financiero conectado a clientes.</p>
+      <ul style="margin-top: 12px; font-size: 13px;">
+        <li>Finanzas completa con wizard + sobres</li>
+        <li>Pipeline con meta de venta y proyección</li>
+        <li>Widget de proyección de facturación</li>
+        <li>Analytics de rentabilidad por cliente</li>
+        <li>Exports a Excel para contabilidad</li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-magenta">
+      <div class="chip chip-magenta" style="margin-bottom: 12px;"><span class="dot dot-magenta"></span>Fase 03 · IA</div>
+      <h3 style="margin-top: 0;">+3 meses</h3>
+      <p><strong>Objetivo:</strong> Partner Bot conversacional entrenado con SOP's, sesiones grabadas y conocimiento de Kenny. Asistente 24/7 para clientes.</p>
+      <ul style="margin-top: 12px; font-size: 13px;">
+        <li>Partner Bot interfaz conversacional</li>
+        <li>Entrenamiento con biblioteca de SOP's</li>
+        <li>Consulta de transcripciones históricas</li>
+        <li>Sugerencias proactivas a clientes</li>
+        <li>Generación automática de Consejos Kenny</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">05.02</div>
+    <h2 class="section-title">Priorización Fase 1 · MVP</h2>
+    <p class="section-lead">Dentro de Fase 1, no todas las pantallas tienen la misma urgencia. Este es el orden sugerido de construcción para entregar valor operativo lo más rápido posible.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sprint</th>
+        <th>Pantallas</th>
+        <th>Por qué primero</th>
+        <th>Duración</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Sprint 01</strong></td>
+        <td>Login + Home Cliente + Ruta Digital OS</td>
+        <td>Cliente puede entrar y ver su portal desde el día 1</td>
+        <td>3 semanas</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 02</strong></td>
+        <td>Semana en detalle + SOP's</td>
+        <td>Cliente ejecuta su semana y consume el fundamento técnico</td>
+        <td>3 semanas</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 03</strong></td>
+        <td>Sesiones + Entregables + Biblioteca personal</td>
+        <td>Consumo de assets y valor tangible visible</td>
+        <td>3 semanas</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 04</strong></td>
+        <td>Calendario + Cuenta (Cliente)</td>
+        <td>Cliente autogestiona su tiempo y datos</td>
+        <td>2 semanas</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 05</strong></td>
+        <td>Comando Central + Kanban Unificado (Gestión)</td>
+        <td>Kenny y equipo operan la agencia</td>
+        <td>3 semanas</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 06</strong></td>
+        <td>Cartera + Ficha Cliente + Calendario Unificado</td>
+        <td>Vista de negocio con drill-down por cliente</td>
+        <td>3 semanas</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 07</strong></td>
+        <td>Contactos (CRM) + Librería Maestra</td>
+        <td>Base de datos maestra + catálogo de recursos</td>
+        <td>2 semanas</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 08</strong></td>
+        <td>QA + Refactor de simplicidad + Testing con clientes reales</td>
+        <td>Pulir antes de producción</td>
+        <td>2 semanas</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">Regla de oro del MVP</div>
+    <p>Cada sprint entrega una pantalla o conjunto en <strong>producción real</strong>, no en staging. Kenny y clientes usan lo que se construye. El feedback en vivo guía el siguiente sprint.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">05.03</div>
+    <h2 class="section-title">Stack técnico recomendado</h2>
+    <p class="section-lead">Stack moderno, mantenible y con talento disponible en el mercado latinoamericano. Todas las tecnologías tienen documentación robusta y comunidad activa.</p>
+  </div>
+
+  <h3>Frontend</h3>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4 style="margin-top: 0;">Next.js 15+ (App Router)</h4>
+      <p style="font-size: 13px;">Framework React con SSR/SSG. Base sólida, gran ecosistema, deploy simple en Vercel. Auth y API routes integrados.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">TypeScript</h4>
+      <p style="font-size: 13px;">Tipado obligatorio en todo el proyecto. Reduce bugs, mejora DX, facilita mantenimiento cuando el equipo crece.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">Tailwind CSS v4</h4>
+      <p style="font-size: 13px;">Sistema de utilidades con tokens del sistema visual. Configuración en <code>tailwind.config.ts</code> con los colores exactos del documento.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">shadcn/ui + Radix</h4>
+      <p style="font-size: 13px;">Componentes headless accesibles. Instalables por CLI, código copiado en el proyecto (no dependencia). Base perfecta para custom styling.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">Framer Motion</h4>
+      <p style="font-size: 13px;">Animaciones y transiciones sutiles (glow pulsantes, hover states, page transitions). Uso disciplinado — cero animaciones decorativas.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">Recharts / Nivo</h4>
+      <p style="font-size: 13px;">Charts para donuts, líneas y barras. Nivo para viz más complejos (widget de proyección de facturación).</p>
+    </div>
+  </div>
+
+  <h3>Backend + Data</h3>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4 style="margin-top: 0;">Supabase</h4>
+      <p style="font-size: 13px;">PostgreSQL + Auth + Storage + Realtime. Todo en uno. Ideal para MVP rápido con seguridad row-level.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">Prisma ORM</h4>
+      <p style="font-size: 13px;">ORM tipado sobre Postgres. Migraciones limpias, tipos generados automáticamente.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">Server Actions (Next.js)</h4>
+      <p style="font-size: 13px;">Reemplaza REST/tRPC para operaciones simples. Type-safe cliente-servidor sin capas intermedias.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">Zod</h4>
+      <p style="font-size: 13px;">Validación de schemas en formularios y APIs. Consistencia entre backend y frontend.</p>
+    </div>
+  </div>
+
+  <h3>Infraestructura</h3>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4 style="margin-top: 0;">Vercel (Hosting)</h4>
+      <p style="font-size: 13px;">Deploy automático desde GitHub. Preview per PR. Edge functions. Perfect fit con Next.js.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">GitHub (Repos)</h4>
+      <p style="font-size: 13px;">Monorepo con Turborepo si se separa cliente/admin. Actions para CI/CD. Issues como sistema de bugs.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">Cloudflare R2 (Assets)</h4>
+      <p style="font-size: 13px;">Storage para grabaciones de sesiones, PDF de entregables, imágenes. Costos bajos, egress gratis.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">Resend (Email)</h4>
+      <p style="font-size: 13px;">Emails transaccionales (login, recuperación, notificaciones). API moderna, deliverability alto.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">05.04</div>
+    <h2 class="section-title">Integraciones críticas</h2>
+    <p class="section-lead">Cuatro integraciones son parte del ADN del Partner Manager. Sin ellas, el sistema pierde valor operativo real.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-accent-cyan">
+      <div class="chip chip-cyan" style="margin-bottom: 12px;">Integración 01</div>
+      <h3 style="margin-top: 0;">Google Meet + Calendar</h3>
+      <p><strong>Uso:</strong> Sesiones semanales con clientes. Sync bidireccional con Calendario Unificado del Partner Manager.</p>
+      <p><strong>Alcance:</strong></p>
+      <ul style="font-size: 13px;">
+        <li>Crear eventos Meet desde el Partner Manager</li>
+        <li>Grabaciones automáticas al iniciar</li>
+        <li>Botón "Unirse a Meet" nativo</li>
+        <li>Sync de disponibilidad del equipo</li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-magenta">
+      <div class="chip chip-magenta" style="margin-bottom: 12px;">Integración 02</div>
+      <h3 style="margin-top: 0;">Google Gemini API</h3>
+      <p><strong>Uso:</strong> Generar Bitácoras Gemini automáticas después de cada sesión (resumen, decisiones, tareas derivadas).</p>
+      <p><strong>Alcance:</strong></p>
+      <ul style="font-size: 13px;">
+        <li>Transcripción de la grabación de Meet</li>
+        <li>Resumen ejecutivo automático</li>
+        <li>Extracción de decisiones tomadas</li>
+        <li>Sugerencia de tareas derivadas</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-left: 3px solid #25d366;">
+      <div class="chip" style="color:#25d366;border-color:rgba(37,211,102,0.3);background:rgba(37,211,102,0.08); margin-bottom: 12px;">Integración 03</div>
+      <h3 style="margin-top: 0;">WhatsApp Business API</h3>
+      <p><strong>Uso:</strong> Grupo directo Kenny&Co con cada cliente. Botón "Abrir grupo" abre WhatsApp directo.</p>
+      <p><strong>Alcance:</strong></p>
+      <ul style="font-size: 13px;">
+        <li>Deep link al grupo del cliente</li>
+        <li>Métricas de engagement (mensajes/semana)</li>
+        <li>Notificaciones push desde el Partner Manager</li>
+        <li>NO se guardan mensajes (privacidad)</li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-violet">
+      <div class="chip chip-violet" style="margin-bottom: 12px;">Integración 04</div>
+      <h3 style="margin-top: 0;">Loom (Consejos de Kenny)</h3>
+      <p><strong>Uso:</strong> Videos tutoriales embebidos en cada pantalla del cliente (Consejo de Kenny).</p>
+      <p><strong>Alcance:</strong></p>
+      <ul style="font-size: 13px;">
+        <li>Grabación desde extensión Chrome de Kenny</li>
+        <li>Embed player nativo en Partner Manager</li>
+        <li>Analytics de vistas por video</li>
+        <li>Sistema de "primera vez" vs "ya visto"</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Integraciones secundarias (Fase 2+)</h3>
+
+  <ul>
+    <li><strong>Stripe / Wompi</strong> · Cobros recurrentes automáticos de Partner Digital y Consultorías</li>
+    <li><strong>Google Drive API</strong> · Sync de entregables PDF a Drive del cliente si lo prefiere</li>
+    <li><strong>Notion API</strong> · Import inicial de datos históricos (una vez, para migración)</li>
+    <li><strong>Zapier / n8n</strong> · Automatizaciones custom entre Partner Manager y herramientas del cliente</li>
+    <li><strong>OpenAI / Anthropic API</strong> · Partner Bot en Fase 3</li>
+  </ul>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">05.05</div>
+    <h2 class="section-title">Estructura de base de datos (alto nivel)</h2>
+    <p class="section-lead">Modelo de datos sugerido para el MVP. Prisma schema simplificado con las entidades principales.</p>
+  </div>
+
+  <pre><code>// Entidades principales del Partner Manager
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String
+  role          Role     // ADMIN (K, K1-K4) | CLIENT
+  clientId      String?  // Si es CLIENT, apunta a Client
+  teamMemberId  String?  // Si es ADMIN, apunta a TeamMember
+  createdAt     DateTime @default(now())
+}
+
+model Client {
+  id             String   @id @default(cuid())
+  companyName    String   // "Blindaje 360"
+  ownerName      String   // "Mauricio Corzo"
+  ownerRole      String   // "Fundador"
+  city           String
+  sector         String
+  serviceType    ServiceType  // PARTNER | CONSULTANCY | MENTORSHIP...
+  mrr            Decimal
+  startedAt      DateTime
+  currentModule  Module   // CONTENT_OS | TRAFFIC_OS | SALES_OS
+  currentWeek    Int      // 1-12
+  status         ClientStatus
+  users          User[]
+  weeks          ClientWeek[]
+  deliverables   Deliverable[]
+  sessions       Session[]
+  assignedResources Resource[]
+}
+
+model TeamMember {
+  id       String  @id @default(cuid())
+  code     String  @unique  // "K", "K1", "K2", "K3", "K4"
+  name     String
+  role     String  // "Founder", "Diseñador", "Editor"...
+  color    String  // hex del avatar
+  users    User[]
+  tasks    Task[]
+}
+
+model ClientWeek {
+  id              String   @id @default(cuid())
+  clientId        String
+  module          Module
+  weekNumber      Int      // 1-12
+  weekInModule    Int      // 1-4
+  title           String
+  objective       String   @db.Text
+  whyThisWeek     String   @db.Text
+  status          WeekStatus
+  progressPercent Int
+  sopId           String?
+  sessionId       String?
+  deliverableId   String?
+  tasks           Task[]
+}
+
+model Session {
+  id              String   @id @default(cuid())
+  clientId        String
+  clientWeekId    String
+  scheduledAt     DateTime
+  duration        Int?     // minutos
+  meetLink        String?
+  recordingUrl    String?
+  transcriptionUrl String?
+  bitacoraGemini  String?  @db.Text
+  status          SessionStatus
+  derivedTasks    Task[]
+}
+
+model Task {
+  id              String   @id @default(cuid())
+  clientId        String?
+  clientWeekId    String?
+  title           String
+  description     String?
+  type            TaskType // SESSION | DELIVERABLE | ACTIVITY | REVIEW | CONTENT | INTERNAL
+  status          TaskStatus // TODO | IN_PROGRESS | REVIEW | DONE
+  priority        Priority // HIGH | MEDIUM | LOW
+  assignedToId    String?  // TeamMember
+  dueDate         DateTime?
+  attachments     Attachment[]
+  subTasks        SubTask[]
+}
+
+model Resource {
+  id           String   @id @default(cuid())
+  type         ResourceType // SOP | TEMPLATE | FRAMEWORK | PROMPT | CHECKLIST | GUIDE | CALENDAR
+  area         Area     // CONTENT | TRAFFIC | SALES | OPERATIONS | STRATEGY | VISION | FINANCE
+  title        String
+  description  String
+  version      String   // "V1", "V2", "V3"
+  status       ResourceStatus
+  usageCount   Int      @default(0)
+  rating       Float?
+  createdById  String   // TeamMember
+  assignedClients Client[]
+}
+
+model FinancialMovement {
+  id           String   @id @default(cuid())
+  type         MovementType // INCOME | EXPENSE
+  category     String   // "Partner Mensual", "Nómina", "Publicidad"...
+  envelopeId   String?  // Si es EXPENSE
+  clientId     String?  // Si es INCOME asociado a cliente
+  amount       Decimal
+  concept      String
+  method       String   // "Transferencia", "Bancolombia"...
+  status       MovementStatus // INVOICED | COLLECTED | PENDING | PAID | OVERDUE
+  date         DateTime
+  attachments  Attachment[]
+  notes        String?
+}
+
+model Contact {
+  id           String   @id @default(cuid())
+  name         String
+  email        String?
+  phone        String?
+  company      String?
+  type         ContactType // ACTIVE_CLIENT | EX_CLIENT | PROSPECT | CLUB_MEMBER
+  source       String   // "Referido", "LinkedIn", "Evento"...
+  tags         String[] // ["#partner", "#premium", "#reactivar"]
+  lastInteraction DateTime
+  notes        String?  @db.Text
+}
+
+model Opportunity {
+  id           String   @id @default(cuid())
+  contactId    String
+  serviceLine  ServiceType // CONSULTANCY | PARTNER | MENTORSHIP | COURSE | CONFERENCE
+  value        Decimal
+  stage        PipelineStage // PROSPECT | INITIAL | PROPOSAL | NEGOTIATION | CLOSED
+  priority     Priority
+  proposalUrl  String?
+  notes        String?
+  createdAt    DateTime @default(now())
+  closedAt     DateTime?
+}</code></pre>
+
+  <p style="margin-top: 20px;">Este schema es una <strong>base sugerida</strong>. El developer lead puede ajustarlo según patrones específicos que emergen durante Sprint 01. Lo importante es respetar las <strong>relaciones clave</strong>: Client tiene Weeks, Sessions, Deliverables, Tasks. Tasks se asignan a TeamMember. Movements se vinculan a Client o Envelope.</p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">05.06</div>
+    <h2 class="section-title">Guía operativa para el equipo Kenny&Co</h2>
+    <p class="section-lead">Cómo cada rol del equipo usa el Partner Manager en su día a día. Este es el manual de adopción interna.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%); display: flex; align-items: center; justify-content: center; font-weight: 900; margin-bottom: 16px;">K</div>
+      <h3 style="margin-top: 0;">Kenny · Founder</h3>
+      <h4>Rutina diaria (30 min AM + 15 min PM)</h4>
+      <ul style="font-size: 13px;">
+        <li>08:00 · Abre Comando Central · revisa Pin Urgente</li>
+        <li>08:05 · Revisa próximas sesiones del día</li>
+        <li>08:15 · Aprueba bitácoras Gemini pendientes en Kanban</li>
+        <li>Ejecuta sesiones semanales con clientes</li>
+        <li>18:00 · Revisa Cartera de Clientes · widget proyección</li>
+        <li>Delega tareas nuevas al equipo K1-K4</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--violet); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #050510; margin-bottom: 16px;">K1</div>
+      <h3 style="margin-top: 0;">K1 · Diseñador</h3>
+      <h4>Rutina diaria (7-8h operativas)</h4>
+      <ul style="font-size: 13px;">
+        <li>Abre Kanban filtrado por "Solo mis tareas"</li>
+        <li>Ejecuta tareas tipo ACTIVIDAD y ENTREGABLE</li>
+        <li>Sube adjuntos al Kanban card correspondiente</li>
+        <li>Marca sub-tareas completadas</li>
+        <li>Cambia estado a "En revisión" cuando termina</li>
+        <li>Espera aprobación de Kenny para pasar a "Entregado"</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--emerald); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #050510; margin-bottom: 16px;">K2</div>
+      <h3 style="margin-top: 0;">K2 · Editor de Video</h3>
+      <h4>Rutina diaria</h4>
+      <ul style="font-size: 13px;">
+        <li>Recibe grabaciones de Meet automáticamente</li>
+        <li>Edita sesiones + graba Consejos de Kenny</li>
+        <li>Sube videos finales al Partner Manager</li>
+        <li>Verifica que la Bitácora Gemini esté correcta</li>
+        <li>Marca tareas de tipo CONTENIDO completadas</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--amber); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #050510; margin-bottom: 16px;">K3</div>
+      <h3 style="margin-top: 0;">K3 · Community Manager</h3>
+      <h4>Rutina diaria</h4>
+      <ul style="font-size: 13px;">
+        <li>Revisa Calendario Unificado · publicaciones del día</li>
+        <li>Gestiona Partner Club desde Contactos (CRM)</li>
+        <li>Actualiza CRM con nuevos miembros del Club</li>
+        <li>Detecta miembros con interés en Digital OS</li>
+        <li>Notifica a K4 (Comercial) leads calificados del Club</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--magenta); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #050510; margin-bottom: 16px;">K4</div>
+      <h3 style="margin-top: 0;">K4 · Comercial</h3>
+      <h4>Rutina diaria</h4>
+      <ul style="font-size: 13px;">
+        <li>Revisa Pipeline · "Requieren tu atención"</li>
+        <li>Sigue prospectos sin respuesta +3 días</li>
+        <li>Prepara propuestas para nuevas oportunidades</li>
+        <li>Actualiza estado del pipeline según avanzan</li>
+        <li>Reporta a Kenny cierres proyectados semanales</li>
+        <li>Actualiza Contactos (CRM) con nuevos prospectos</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--bg-surface-2); border: 1px dashed var(--border-strong); display: flex; align-items: center; justify-content: center; font-weight: 900; margin-bottom: 16px;">A</div>
+      <h3 style="margin-top: 0;">Asistente Admin (futuro)</h3>
+      <h4>Rutina diaria (financiera)</h4>
+      <ul style="font-size: 13px;">
+        <li>Registra movimientos con wizard "+ Registrar movimiento"</li>
+        <li>Adjunta facturas y comprobantes escaneados</li>
+        <li>Verifica que sobres presupuestales no se pasen del límite</li>
+        <li>Exporta a Excel para contador cada mes</li>
+        <li>Alerta a Kenny cuando un cliente vence facturación</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">05.07</div>
+    <h2 class="section-title">Onboarding de un nuevo cliente</h2>
+    <p class="section-lead">El flujo completo desde que un prospecto firma hasta que ejecuta su primera semana del Digital OS.</p>
+  </div>
+
+  <ol>
+    <li><strong>Cierre en Pipeline</strong> · K4 mueve la oportunidad a "Cerrado ✓". Sistema pregunta "¿Crear instancia CLIENTE?"</li>
+    <li><strong>Creación de instancia</strong> · Sistema crea automáticamente: User (con email del cliente) + Client + 12 ClientWeeks vacías</li>
+    <li><strong>Email de bienvenida</strong> · Cliente recibe correo con credenciales de acceso al Partner Manager</li>
+    <li><strong>Primera entrada del cliente</strong> · Login → Home Cliente con Consejo de Kenny "Bienvenido" desplegado</li>
+    <li><strong>Kickoff programado</strong> · Kenny (o K4) programa Sesión Semana 1 en Calendario Unificado</li>
+    <li><strong>Cliente ve su Ruta Digital OS</strong> · Timeline de 12 semanas visible desde el día 1</li>
+    <li><strong>Ejecución Sesión 01</strong> · Meet grabado automáticamente. Al terminar Gemini genera bitácora</li>
+    <li><strong>Tareas derivadas</strong> · K1/K2/K3 reciben delegación en Kanban con contexto completo</li>
+    <li><strong>Entregable Semana 01</strong> · K1 lo sube al Partner Manager. Kenny aprueba. Cliente recibe notificación</li>
+    <li><strong>Ciclo se repite</strong> · 12 semanas de ejecución. Al final: propuesta de Partner Digital recurrente</li>
+  </ol>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">05.08</div>
+    <h2 class="section-title">Endpoints API sugeridos (alto nivel)</h2>
+    <p class="section-lead">Estructura de endpoints REST para orientar la implementación. Con Server Actions de Next.js, muchos pueden ser directos sin capa REST.</p>
+  </div>
+
+  <pre><code>// Autenticación
+POST   /api/auth/login
+POST   /api/auth/logout
+POST   /api/auth/reset-password
+
+// Cliente (perspectiva CLIENTE)
+GET    /api/client/home
+GET    /api/client/roadmap
+GET    /api/client/week/:weekNumber
+GET    /api/client/sops
+GET    /api/client/sessions
+GET    /api/client/deliverables
+GET    /api/client/library
+GET    /api/client/calendar
+PATCH  /api/client/task/:id/complete
+
+// Gestión (perspectiva ADMIN)
+GET    /api/admin/command-center
+GET    /api/admin/kanban
+POST   /api/admin/kanban/task
+PATCH  /api/admin/kanban/task/:id
+POST   /api/admin/kanban/task/:id/delegate
+
+GET    /api/admin/clients
+GET    /api/admin/clients/:id
+GET    /api/admin/clients/:id/view-as-client   // Impersonation
+
+GET    /api/admin/calendar
+POST   /api/admin/calendar/event
+POST   /api/admin/calendar/sync-google
+
+GET    /api/admin/contacts
+POST   /api/admin/contacts
+PATCH  /api/admin/contacts/:id
+
+GET    /api/admin/library
+POST   /api/admin/library/resource
+POST   /api/admin/library/resource/:id/assign
+
+// Finanzas (Fase 2)
+GET    /api/finance/dashboard
+POST   /api/finance/movement
+GET    /api/finance/envelopes
+GET    /api/finance/cash-flow-projection
+GET    /api/finance/export-excel
+
+// Pipeline (Fase 2)
+GET    /api/pipeline
+POST   /api/pipeline/opportunity
+PATCH  /api/pipeline/opportunity/:id/stage
+
+// Integraciones
+POST   /api/integrations/meet/create-session
+POST   /api/integrations/gemini/generate-bitacora
+POST   /api/integrations/whatsapp/open-group
+
+// Webhooks entrantes
+POST   /api/webhooks/google-meet-recording-ready
+POST   /api/webhooks/stripe-payment (Fase 2)</code></pre>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">05.09</div>
+    <h2 class="section-title">Cierre y próximos pasos</h2>
+    <p class="section-lead">El Partner Manager está diseñado. Estas son las acciones inmediatas para pasar de documentación a producto en producción.</p>
+  </div>
+
+  <ol>
+    <li><strong>Compartir este Documento Maestro con developer lead</strong> · Los 5 módulos HTML son el brief completo</li>
+    <li><strong>Compartir los 18 mockups de Claude Design</strong> · Referencia visual pixel-perfect</li>
+    <li><strong>Definir presupuesto de Fase 1</strong> · MVP en 3-4 meses con 1 dev senior + 1 dev semi-senior</li>
+    <li><strong>Setup técnico inicial</strong> · Repositorio, Vercel, Supabase, dominio</li>
+    <li><strong>Sprint 01 en 2 semanas</strong> · Login + Home Cliente en producción</li>
+    <li><strong>Onboarding de Blindaje 360</strong> · Primer cliente real en el sistema (dogfooding)</li>
+    <li><strong>Iteración semanal</strong> · Feedback de Kenny + primer cliente guía siguientes sprints</li>
+    <li><strong>Comunicación al equipo Kenny&Co</strong> · K1-K4 entrenados en el sistema antes de que llegue</li>
+    <li><strong>Migración desde Notion</strong> · Import de datos históricos una vez el sistema esté estable</li>
+    <li><strong>Lanzamiento oficial a los 15 clientes</strong> · Con Consejo de Kenny "Bienvenido" grabado por Kenny</li>
+  </ol>
+
+  <div class="callout">
+    <div class="callout-title">Momento clave</div>
+    <p>La transición de Notion/Excel/Drive al Partner Manager no es un cambio de herramienta. Es un cambio de operación. Kenny&Co pasa de operar como consultoría personalista a operar como producto SaaS. Ese cambio requiere disciplina de adopción del equipo desde el día 1. El sistema no funciona a la mitad — o Kenny&Co lo adopta completo o el ROI se diluye.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">05.10</div>
+    <h2 class="section-title">Métricas de éxito del proyecto</h2>
+    <p class="section-lead">Cómo sabremos si el Partner Manager cumplió su promesa. Métricas a evaluar 3 y 6 meses después del lanzamiento.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-accent-cyan">
+      <h3 style="margin-top: 0;">Métricas de operación (equipo)</h3>
+      <ul style="font-size: 14px;">
+        <li>Tiempo promedio por cliente/día · <strong>-40%</strong></li>
+        <li>Tareas completadas a tiempo · <strong>+30%</strong></li>
+        <li>Reuniones semanales de sync · <strong>-50%</strong></li>
+        <li>Delegación real (K1-K4 activos) · <strong>+80%</strong></li>
+        <li>Adopción del sistema por equipo · <strong>100%</strong></li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-lime">
+      <h3 style="margin-top: 0;">Métricas de negocio</h3>
+      <ul style="font-size: 14px;">
+        <li>Clientes activos · <strong>7 → 15</strong> (12 meses)</li>
+        <li>MRR mensual · <strong>$68M → $104M</strong></li>
+        <li>Margen operativo · <strong>60% → 69%</strong></li>
+        <li>Retención 90 días · <strong>+15 puntos</strong></li>
+        <li>Renovaciones a Partner Digital · <strong>+50%</strong></li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-violet">
+      <h3 style="margin-top: 0;">Métricas de percepción (cliente)</h3>
+      <ul style="font-size: 14px;">
+        <li>NPS de clientes · <strong>&gt;9.0</strong></li>
+        <li>Sesiones de "onboarding manual" · <strong>-90%</strong></li>
+        <li>Consultas repetidas de clientes · <strong>-70%</strong></li>
+        <li>Percepción de valor entregado · <strong>+50%</strong></li>
+        <li>Referidos generados · <strong>+100%</strong></li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-amber">
+      <h3 style="margin-top: 0;">Métricas del sistema</h3>
+      <ul style="font-size: 14px;">
+        <li>Uptime · <strong>&gt;99.5%</strong></li>
+        <li>Tiempo de carga promedio · <strong>&lt;2s</strong></li>
+        <li>Bugs críticos en producción · <strong>0</strong></li>
+        <li>Cobertura de tests · <strong>&gt;70%</strong></li>
+        <li>Deploy frequency · <strong>1+ / semana</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="module-nav">
+  <a href="04-capa-gestion.html">
+    <div class="module-nav-label">← Módulo anterior</div>
+    <div class="module-nav-title">04 · Capa Gestión</div>
+  </a>
+  <a href="index.html" class="module-nav-next">
+    <div class="module-nav-label">Volver al inicio</div>
+    <div class="module-nav-title">Índice del documento</div>
+  </a>
+</div>
+
+<footer>
+  <div class="footer-signature">Kenny&Co · Partner Manager · Documento Maestro v1.0</div>
+  <div class="footer-text">Módulo 05 · Roadmap y Stack · El sistema operativo de Kenny&Co</div>
+  <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-subtle);">
+    <div class="footer-text" style="font-size: 14px; color: var(--text-primary);"><strong>Diseñado con criterio estratégico durante 20+ sesiones de trabajo.</strong></div>
+    <div class="footer-text" style="margin-top: 8px;">Kenny Barrios · Founder · Kenny&Co · 2025</div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #050510; }
+  * { box-sizing: border-box; }
+  ::selection { background: rgba(34,211,238,0.3); }
+  a { color: #22d3ee; text-decoration: none; }
+  a:hover { color: #67e8f9; }
+  .navitem:hover { background: rgba(255,255,255,0.035) !important; color: #fff !important; }
+  .navitem:hover svg { opacity: 1 !important; }
+  .ccard { transition: transform .15s cubic-bezier(.2,.7,.2,1), border-color .15s, box-shadow .15s; }
+  .ccard:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.16) !important; }
+  .row:hover { background: rgba(255,255,255,0.03) !important; }
+  .chipf:hover { background: rgba(255,255,255,0.06) !important; }
+  .om-scroll::-webkit-scrollbar { width: 8px; }
+  .om-scroll::-webkit-scrollbar-thumb { background: rgba(161,147,184,0.18); border-radius: 8px; }
+  @keyframes reddot { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+</style>
+</helmet>
+<div style="position: fixed; inset: 0; display: flex; background: #050510; font-family: 'Satoshi', sans-serif; color: #fff; overflow: hidden;">
+
+  <!-- SIDEBAR · GESTIÓN -->
+  <aside style="width: 240px; flex: 0 0 240px; height: 100%; background: #0d0d18; border-right: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; padding: 20px 14px;">
+    <div style="padding: 4px 8px 14px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="min-width: 44px; height: 36px; padding: 0 8px; border-radius: 10px; background: linear-gradient(135deg, #22d3ee, #a855f7); display: flex; align-items: center; justify-content: center; font-family: 'Satoshi'; font-weight: 900; font-size: 14px; letter-spacing: -0.02em; color: #050510; box-shadow: 0 4px 16px -4px rgba(34,211,238,0.55), inset 0 1px 0 rgba(255,255,255,0.25);">K&amp;CO</div>
+        <div>
+          <div style="font-family: 'Satoshi'; font-weight: 700; font-size: 14px; line-height: 1; color: #fff;">KENNY&amp;CO</div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #6f6685; margin-top: 3px;">PARTNER MANAGER</div>
+        </div>
+      </div>
+      <div style="display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 4px 10px; border-radius: 100px; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3);">
+        <span style="width: 5px; height: 5px; border-radius: 50%; background: #facc15; box-shadow: 0 0 6px #facc15;"></span>
+        <span style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.12em; color: #c084fc;">GESTIÓN · ADMIN</span>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: rgba(255,255,255,0.06); margin: 4px 0 14px;"></div>
+
+    <div style="display: flex; align-items: center; gap: 11px; padding: 8px; border-radius: 10px; background: rgba(255,255,255,0.025); margin-bottom: 16px;">
+      <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #a855f7); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; color: #050510;">K</div>
+      <div style="min-width: 0;">
+        <div style="font-weight: 700; font-size: 13px; color: #fff;">Kenny Barrios</div>
+        <div style="font-size: 11px; color: #a193b8; margin-top: 1px;">Founder · Kenny&amp;Co</div>
+      </div>
+    </div>
+
+    <nav class="om-scroll" style="display: flex; flex-direction: column; gap: 2px; flex: 1; overflow-y: auto; margin: 0 -4px; padding: 0 4px;">
+      <a href="#" class="navitem" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #22d3ee; background: rgba(34,211,238,0.08); transition: background .15s, color .15s;">
+        <span style="position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: #22d3ee; box-shadow: 0 0 10px #22d3ee;"></span>
+        <span style="display: flex; align-items: center; gap: 12px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 10 0v1"/><path d="M16 5a3.5 3.5 0 0 1 0 7M22 20v-1a5 5 0 0 0-4-4.9"/></svg>Ver cartera completa</span>
+        <span style="padding: 1px 8px; border-radius: 100px; background: rgba(34,211,238,0.16); border: 1px solid rgba(34,211,238,0.4); font-family: 'Space Mono', monospace; font-size: 10px; color: #67e8f9;">7</span>
+      </a>
+
+      <div style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.16em; color: #6f6685; padding: 14px 12px 6px;">GESTIÓN</div>
+      <a href="Comando Central.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+        Comando Central
+      </a>
+      <a href="Kanban.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg>
+        Kanban
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>
+        Calendario
+      </a>
+      <a href="Contactos.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/></svg>
+        Contactos
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg>
+        Librería Maestra
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #6f6685; transition: background .15s, color .15s;">
+        <span style="display: flex; align-items: center; gap: 12px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Finanzas</span>
+        <span style="padding: 1px 7px; border-radius: 100px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.06em; color: #6f6685;">FASE 2</span>
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #6f6685; transition: background .15s, color .15s;">
+        <span style="display: flex; align-items: center; gap: 12px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6;"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg>Pipeline</span>
+        <span style="padding: 1px 7px; border-radius: 100px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.06em; color: #6f6685;">FASE 2</span>
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #6f6685; transition: background .15s, color .15s;">
+        <span style="display: flex; align-items: center; gap: 12px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6;"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 3h8M9 14h.01M15 14h.01"/></svg>Partner Bot</span>
+        <span style="padding: 1px 7px; border-radius: 100px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.06em; color: #6f6685;">FASE 3</span>
+      </a>
+
+      <div style="height: 1px; background: rgba(255,255,255,0.05); margin: 12px 4px 4px;"></div>
+      <div style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.16em; color: #6f6685; padding: 8px 12px 6px;">PORTAL CLIENTES · 15</div>
+      <sc-for list="{{ sidebarClients }}" as="sc" hint-placeholder-count="7">
+        <a href="Home Cliente.dc.html" class="navitem" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; color: #a193b8; transition: background .15s, color .15s;">
+          <div style="flex: 0 0 auto; position: relative; width: 26px; height: 26px; border-radius: 50%; background: {{ sc.avatarBg }}; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; color: #fff;">{{ sc.initial }}<sc-if value="{{ sc.showDot }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; bottom: -1px; right: -1px; width: 9px; height: 9px; border-radius: 50%; background: {{ sc.dotColor }}; border: 2px solid #0d0d18;"></span></sc-if></div>
+          <div style="min-width: 0; flex: 1;">
+            <div style="font-size: 12.5px; font-weight: 600; color: #e6e0f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ sc.name }}</div>
+            <div style="font-family: 'Space Mono', monospace; font-size: 8px; color: #6f6685; margin-top: 1px;">{{ sc.meta }}</div>
+          </div>
+        </a>
+      </sc-for>
+      <a href="#" style="display: flex; align-items: center; gap: 6px; padding: 8px 12px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.06em; color: #6f6685;">+ 8 clientes más <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+      <button type="button" style="display: flex; align-items: center; gap: 8px; margin: 4px 4px 0; padding: 8px 12px; border-radius: 9px; background: transparent; border: 1px dashed rgba(255,255,255,0.14); color: #a193b8; font-family: 'Satoshi'; font-weight: 500; font-size: 12px; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</button>
+    </nav>
+
+    <div style="display: flex; flex-direction: column; gap: 2px;">
+      <a href="#" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 9px; font-size: 13px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6h.1A1.7 1.7 0 0 0 11 3.1V3a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 18 4.6l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+        Configuración
+      </a>
+      <a href="Login.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 9px; font-size: 13px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Cerrar sesión
+      </a>
+      <div style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.1em; color: #4a4560; padding: 8px 12px 2px;">v1.0 · KENNY&amp;CO OS</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div style="flex: 1; height: 100%; display: flex; flex-direction: column; min-width: 0;">
+    <header style="height: 56px; flex: 0 0 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.06); background: #0a0a14;">
+      <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #a193b8;">GESTIÓN <span style="color:#4a4560;">·</span> CLIENTES</div>
+      <div style="display: flex; align-items: center; gap: 9px; padding: 8px 14px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); color: #6f6685; font-size: 12.5px; width: 340px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        Buscar clientes…
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <button type="button" style="position: relative; width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); color: #a193b8; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5Z"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>
+          <span style="position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #ef4444; border: 1.5px solid #0a0a14;"></span>
+        </button>
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #a855f7); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; color: #050510;">K</div>
+      </div>
+    </header>
+
+    <main class="om-scroll" style="flex: 1; overflow-y: auto; padding: 22px 24px 36px;">
+
+      <!-- Context bar -->
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px;">
+        <div>
+          <h1 style="font-family: 'Satoshi'; font-weight: 700; font-size: 24px; letter-spacing: -0.01em; margin: 0; color: #fff;">Cartera de clientes</h1>
+          <div style="font-size: 13px; color: #a193b8; margin-top: 4px;">15 activos · 4 en pipeline · $104M facturación mes · 69% margen</div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button type="button" style="display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #fff; font-family: 'Satoshi'; font-weight: 500; font-size: 13px; cursor: pointer;" style-hover="background: rgba(255,255,255,0.08);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Exportar cartera</button>
+          <button type="button" style="display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 10px; border: none; background: linear-gradient(95deg, #22d3ee, #0ea5b7); color: #052028; font-family: 'Satoshi'; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: 0 8px 20px -10px rgba(34,211,238,0.6);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <section style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;">
+        <div style="position: relative; border-radius: 13px; padding: 18px 18px 18px 22px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06); overflow: hidden;">
+          <span style="position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: #22d3ee;"></span>
+          <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #a193b8;">CLIENTES ACTIVOS</div>
+          <div style="font-family: 'Satoshi'; font-weight: 900; font-size: 34px; line-height: 1; margin-top: 12px; background: linear-gradient(120deg,#fff,#67e8f9); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">15</div>
+          <div style="font-size: 12.5px; color: #a193b8; margin-top: 4px;">Todos con Digital OS activo</div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 8.5px; color: #6f6685; margin-top: 8px;">12 EN PARTNER MENSUAL · 3 EN CONSULTORÍA</div>
+        </div>
+        <div style="position: relative; border-radius: 13px; padding: 18px 18px 18px 22px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06); overflow: hidden;">
+          <span style="position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: #84cc16;"></span>
+          <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #a193b8;">MRR · JULIO</div>
+          <div style="font-family: 'Satoshi'; font-weight: 900; font-size: 34px; line-height: 1; margin-top: 12px; background: linear-gradient(120deg,#fff,#a3e635); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">$104M</div>
+          <div style="font-size: 12.5px; color: #a193b8; margin-top: 4px;">15 clientes × $6.9M promedio</div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 8.5px; color: #a3e635; margin-top: 8px;">VS. MES ANTERIOR · +18%</div>
+        </div>
+        <div style="position: relative; border-radius: 13px; padding: 18px 18px 18px 22px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06); overflow: hidden;">
+          <span style="position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: #84cc16;"></span>
+          <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #a193b8;">UTILIDAD PROYECTADA · JULIO</div>
+          <div style="font-family: 'Satoshi'; font-weight: 900; font-size: 32px; line-height: 1; margin-top: 12px; background: linear-gradient(120deg,#fff,#a3e635); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">$72M</div>
+          <div style="font-size: 11.5px; color: #a193b8; margin-top: 4px;">Cobros esperados − gasto operativo</div>
+          <div style="display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; padding: 3px 9px; border-radius: 100px; background: rgba(132,204,22,0.12); border: 1px solid rgba(132,204,22,0.35); font-size: 10px; font-weight: 700; color: #a3e635;"><span style="width:6px;height:6px;border-radius:50%;background:#84cc16;box-shadow:0 0 6px #84cc16;"></span>SUPERA META</div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 8.5px; color: #6f6685; margin-top: 8px;">META $60M · ACTUAL $72M · +20%</div>
+        </div>
+        <div style="position: relative; border-radius: 13px; padding: 18px 18px 18px 22px; background: #0d0d18; border: 1px solid rgba(245,158,11,0.22); overflow: hidden;">
+          <span style="position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: #f59e0b; box-shadow: 0 0 10px -1px #f59e0b;"></span>
+          <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #a193b8;">TERMINAN EN 60 DÍAS</div>
+          <div style="font-family: 'Satoshi'; font-weight: 900; font-size: 34px; line-height: 1; margin-top: 12px; background: linear-gradient(120deg,#fff,#fbbf24); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">4</div>
+          <div style="font-size: 11px; color: #a193b8; margin-top: 4px; line-height: 1.4;">Cliente 7 (3d) · Cliente 12 (28d) · Cliente 4 (45d) · Blindaje 360 (67d)</div>
+          <div style="display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; padding: 3px 9px; border-radius: 100px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); font-size: 9.5px; font-weight: 600; color: #fcd34d;"><span style="width:6px;height:6px;border-radius:50%;background:#f59e0b;animation:reddot 1.6s ease-in-out infinite;"></span>⚠ RIESGO DE HUECO</div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 8.5px; color: #6f6685; margin-top: 8px;">NECESITAS 3 CIERRES EN AGOSTO</div>
+        </div>
+      </section>
+
+      <!-- Widget proyección -->
+      <section style="border-radius: 14px; padding: 22px 24px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06); margin-top: 16px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px;">
+          <div>
+            <div style="font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #67e8f9; margin-bottom: 8px;">INTELIGENCIA FINANCIERA · MRR PROYECTADO</div>
+            <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 17px; margin: 0; color: #fff;">Proyección de facturación · Próximos 3 meses</h3>
+          </div>
+          <button type="button" style="padding: 8px 14px; border-radius: 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 12px; cursor: pointer;" style-hover="background: rgba(255,255,255,0.08);">Configurar proyección</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 300px; gap: 22px; align-items: stretch;">
+          <!-- chart -->
+          <div style="position: relative;">
+            <svg viewBox="0 0 560 200" preserveAspectRatio="none" style="width: 100%; height: 180px; display: block;">
+              <defs>
+                <linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(239,68,68,0.28)"/><stop offset="1" stop-color="rgba(239,68,68,0)"/></linearGradient>
+              </defs>
+              <line x1="40" y1="30" x2="540" y2="30" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+              <line x1="40" y1="80" x2="540" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+              <line x1="40" y1="130" x2="540" y2="130" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+              <path d="M70 47 L226 47 L382 92 L538 152 L538 170 L382 170 L226 170 L70 170 Z" fill="url(#hole)" opacity="0.6"/>
+              <path d="M70 47 L226 47" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+              <path d="M226 47 L382 92" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+              <path d="M382 92 L538 152" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5"/>
+              <circle cx="70" cy="47" r="6" fill="#22d3ee"/><circle cx="70" cy="47" r="10" fill="none" stroke="#22d3ee" stroke-opacity="0.3" stroke-width="2"/>
+              <circle cx="226" cy="47" r="5" fill="#22d3ee"/>
+              <circle cx="382" cy="92" r="5" fill="#f59e0b"/>
+              <circle cx="538" cy="152" r="5" fill="#ef4444"/>
+            </svg>
+            <div style="display: flex; justify-content: space-between; padding: 10px 6px 0;">
+              <div style="text-align: center;"><div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.06em; color: #67e8f9;">JUL 2025</div><div style="font-family: 'Satoshi'; font-weight: 700; font-size: 15px; color: #fff; margin-top: 3px;">$104M</div></div>
+              <div style="text-align: center;"><div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.06em; color: #a193b8;">AGO 2025</div><div style="font-family: 'Satoshi'; font-weight: 700; font-size: 15px; color: #c8bedd; margin-top: 3px;">$104M</div></div>
+              <div style="text-align: center;"><div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.06em; color: #fcd34d;">SEP 2025</div><div style="font-family: 'Satoshi'; font-weight: 700; font-size: 15px; color: #fcd34d; margin-top: 3px;">$97M</div></div>
+              <div style="text-align: center;"><div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.06em; color: #f87171;">OCT 2025</div><div style="font-family: 'Satoshi'; font-weight: 700; font-size: 15px; color: #f87171; margin-top: 3px;">$76M</div></div>
+            </div>
+          </div>
+
+          <!-- alerts -->
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; gap: 11px; padding: 12px 14px; border-radius: 11px; background: rgba(132,204,22,0.06); border: 1px solid rgba(132,204,22,0.22);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 1px;"><path d="M20 6 9 17l-5-5"/></svg>
+              <div><div style="font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.08em; color: #a3e635;">AGOSTO ESTABLE</div><div style="font-size: 11.5px; color: #a193b8; margin-top: 3px; line-height: 1.4;">MRR se mantiene en $104M si nadie termina</div></div>
+            </div>
+            <div style="display: flex; gap: 11px; padding: 12px 14px; border-radius: 11px; background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.22);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 1px;"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+              <div><div style="font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.08em; color: #fcd34d;">SEPTIEMBRE −7%</div><div style="font-size: 11.5px; color: #a193b8; margin-top: 3px; line-height: 1.4;">Cliente 7 completa Digital OS · Pérdida $7M</div></div>
+            </div>
+            <div style="display: flex; gap: 11px; padding: 12px 14px; border-radius: 11px; background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.25);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 1px;"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+              <div><div style="font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.08em; color: #f87171;">OCTUBRE −27% ⚠</div><div style="font-size: 11.5px; color: #a193b8; margin-top: 3px; line-height: 1.4;">C4 y Blindaje 360 completan · Pérdida $21M · Hueco $28M</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap;">
+          <p style="font-family: 'Satoshi'; font-weight: 500; font-size: 13px; color: #c8bedd; margin: 0; max-width: 620px; line-height: 1.5;">Para mantener <span style="color:#fff; font-weight: 700;">$104M MRR</span> en octubre, necesitas cerrar <span style="color:#67e8f9; font-weight: 700;">3 nuevos Partners premium</span> ($21M MRR combinado) antes del 15 de septiembre.</p>
+          <button type="button" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: none; background: linear-gradient(95deg, #22d3ee, #0ea5b7); color: #052028; font-family: 'Satoshi'; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: 0 8px 20px -10px rgba(34,211,238,0.6); white-space: nowrap;">Abrir Pipeline →<span style="padding: 1px 7px; border-radius: 100px; background: rgba(5,5,16,0.25); font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.05em; color: #052028;">FASE 2</span></button>
+        </div>
+      </section>
+
+      <!-- Filtros -->
+      <section style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <button type="button" style="padding: 8px 14px; border-radius: 9px; background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.35); color: #22d3ee; font-family: 'Satoshi'; font-weight: 600; font-size: 12.5px; cursor: pointer;">Todos</button>
+          <button type="button" class="chipf" style="padding: 8px 14px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 12.5px; cursor: pointer; transition: background .15s;">Activos</button>
+          <button type="button" class="chipf" style="padding: 8px 14px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 12.5px; cursor: pointer; transition: background .15s;">En onboarding</button>
+          <button type="button" class="chipf" style="display: flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 9px; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25); color: #fcd34d; font-family: 'Satoshi'; font-weight: 500; font-size: 12.5px; cursor: pointer; transition: background .15s;"><span style="width:7px;height:7px;border-radius:50%;background:#f59e0b;"></span>En riesgo</button>
+          <button type="button" class="chipf" style="padding: 8px 14px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 12.5px; cursor: pointer; transition: background .15s;">Pausados</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" class="chipf" style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #a193b8; font-family: 'Satoshi'; font-weight: 500; font-size: 12px; cursor: pointer; transition: background .15s;">Ordenar: Recientes <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div style="display: flex; padding: 3px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+            <button type="button" style="padding: 5px 13px; border-radius: 6px; background: rgba(34,211,238,0.14); border: none; color: #22d3ee; font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.05em; cursor: pointer;">TARJETAS</button>
+            <button type="button" style="padding: 5px 13px; border-radius: 6px; background: transparent; border: none; color: #6f6685; font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.05em; cursor: pointer;">TABLA</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid clientes -->
+      <section style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px;">
+        <sc-for list="{{ clients }}" as="c" hint-placeholder-count="7">
+          <div class="ccard" style="{{ c.cardStyle }}">
+            <div style="display: flex; align-items: flex-start; gap: 12px;">
+              <div style="flex: 0 0 auto; width: 46px; height: 46px; border-radius: 12px; background: {{ c.avatarBg }}; display: flex; align-items: center; justify-content: center; font-family: 'Satoshi'; font-weight: 900; font-size: 15px; color: #fff;">{{ c.initial }}</div>
+              <div style="min-width: 0; flex: 1;">
+                <div style="font-family: 'Satoshi'; font-weight: 700; font-size: 16px; color: #fff; line-height: 1.2;">{{ c.name }}</div>
+                <div style="font-size: 12px; color: #a193b8; margin-top: 3px;">{{ c.titular }}</div>
+              </div>
+              <span style="{{ c.stateStyle }}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ c.stateDot }}; {{ c.stateAnim }}"></span>{{ c.state }}</span>
+            </div>
+
+            <sc-if value="{{ c.showWarn }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top: 12px; padding: 8px 11px; border-radius: 8px; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25); font-size: 11px; color: #f87171; line-height: 1.35;">{{ c.warn }}</div>
+            </sc-if>
+            <sc-if value="{{ c.showWin }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top: 12px; padding: 8px 11px; border-radius: 8px; background: rgba(34,211,238,0.07); border: 1px solid rgba(34,211,238,0.25); font-size: 11px; color: #67e8f9; line-height: 1.35;">{{ c.win }}</div>
+            </sc-if>
+
+            <div style="display: flex; align-items: center; gap: 8px; margin-top: 14px;">
+              <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 100px; background: {{ c.modBg }}; border: 1px solid {{ c.modBd }}; font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.05em; color: {{ c.modCol }};"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ c.modDot }};"></span>{{ c.mod }}</span>
+              <span style="font-size: 11.5px; color: #8b82a0;">{{ c.modWeek }}</span>
+            </div>
+
+            <div style="margin-top: 14px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                <span style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.06em; color: #6f6685;">DIGITAL OS · {{ c.weeks }}</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: {{ c.pctColor }};">{{ c.pct }}%</span>
+              </div>
+              <div style="height: 5px; border-radius: 5px; background: rgba(255,255,255,0.08); overflow: hidden;"><div style="{{ c.barStyle }}"></div></div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.05);">
+              <div style="display: flex; align-items: center; gap: 9px; font-size: 12px; color: #c8bedd;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6f6685" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>{{ c.session }}</div>
+              <div style="display: flex; align-items: center; gap: 9px; font-size: 12px; color: #c8bedd;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6f6685" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 7 8.5-4 8.5 4-8.5 4L3.5 7Z"/><path d="M3.5 7v10l8.5 4 8.5-4V7"/></svg>{{ c.deliverable }}</div>
+              <div style="display: flex; align-items: center; gap: 9px; font-size: 12px; color: #c8bedd;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#84cc16" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span style="color:#a3e635; font-weight: 600;">{{ c.mrr }}</span></div>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-top: 16px;">
+              <button type="button" style="flex: 1; padding: 9px; border-radius: 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #fff; font-family: 'Satoshi'; font-weight: 500; font-size: 12.5px; cursor: pointer;" style-hover="background: rgba(255,255,255,0.08);">Ver ficha</button>
+              <button type="button" style="flex: 1; padding: 9px; border-radius: 9px; border: none; background: linear-gradient(95deg, #22d3ee, #0ea5b7); color: #052028; font-family: 'Satoshi'; font-weight: 700; font-size: 12.5px; cursor: pointer; box-shadow: 0 8px 18px -10px rgba(34,211,238,0.6);">Abrir portal →</button>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+
+      <!-- Requiere atención -->
+      <section style="position: relative; border-radius: 14px; padding: 22px 24px; background: linear-gradient(120deg, rgba(239,68,68,0.06), #0d0d18 55%); border: 1px solid rgba(239,68,68,0.22); margin-top: 22px; overflow: hidden;">
+        <span style="position: absolute; left: 0; top: 20px; bottom: 20px; width: 3px; border-radius: 3px; background: #ef4444; box-shadow: 0 0 12px -1px #ef4444;"></span>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 8px #ef4444; animation: reddot 1.6s ease-in-out infinite;"></span>
+          <span style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #f87171;">REQUIERE ATENCIÓN · 2 CLIENTES</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <div style="border-radius: 12px; padding: 18px; background: #151525; border: 1px solid rgba(239,68,68,0.25);">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg,#a16207,#78350f); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; color: #fff;">C6</div>
+              <div style="font-family: 'Satoshi'; font-weight: 700; font-size: 14px; color: #fff;">Cliente 6 · Contrato vence en 5 días</div>
+            </div>
+            <p style="font-size: 12.5px; color: #a193b8; line-height: 1.5; margin: 12px 0 0;">No ha respondido últimos 2 mensajes de renovación · $6.9M MRR en riesgo.</p>
+            <button type="button" style="margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 9px; background: transparent; border: 1px solid rgba(239,68,68,0.4); color: #f87171; font-family: 'Satoshi'; font-weight: 600; font-size: 12.5px; cursor: pointer;" style-hover="background: rgba(239,68,68,0.1);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg>Escribir a WhatsApp →</button>
+          </div>
+          <div style="border-radius: 12px; padding: 18px; background: #151525; border: 1px solid rgba(34,211,238,0.25);">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg,#64748b,#334155); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; color: #fff;">C7</div>
+              <div style="font-family: 'Satoshi'; font-weight: 700; font-size: 14px; color: #fff;">Cliente 7 · Completa Digital OS en 3 días</div>
+            </div>
+            <p style="font-size: 12.5px; color: #a193b8; line-height: 1.5; margin: 12px 0 0;">Hora de proponer renovación o siguiente pack · $7.5M MRR renovable.</p>
+            <button type="button" style="margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 9px; background: transparent; border: 1px solid rgba(34,211,238,0.4); color: #22d3ee; font-family: 'Satoshi'; font-weight: 600; font-size: 12.5px; cursor: pointer;" style-hover="background: rgba(34,211,238,0.1);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M6 3h9l5 5v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/></svg>Preparar propuesta →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Historial -->
+      <section style="border-radius: 14px; padding: 22px 24px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06); margin-top: 16px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+          <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 15.5px; margin: 0; color: #fff;">Historial de la cartera</h3>
+          <button type="button" class="chipf" style="display: flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #a193b8; font-family: 'Satoshi'; font-weight: 500; font-size: 11.5px; cursor: pointer; transition: background .15s;">Últimos 90 días <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ history }}" as="h" hint-placeholder-count="6">
+            <div class="row" style="display: flex; align-items: center; gap: 13px; padding: 11px 8px; border-radius: 9px; transition: background .15s; border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <div style="flex: 0 0 auto; width: 30px; height: 30px; border-radius: 8px; background: {{ h.iconBg }}; display: flex; align-items: center; justify-content: center;">{{ h.icon }}</div>
+              <div style="flex: 1; min-width: 0; font-size: 13px; color: #e6e0f0;">{{ h.text }}</div>
+              <div style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6f6685;">{{ h.time }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <a href="#" style="display: inline-block; margin-top: 14px; font-size: 12.5px; font-weight: 500;">Ver historial completo →</a>
+      </section>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  ev(kind, color) {
+    const P = {
+      party: '<path d="M2 22 8 8l8 8-14 6Z"/><path d="M15 4a3 3 0 0 0 3 3M12 2a5 5 0 0 0 5 5"/>',
+      trend: '<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',
+      wave: '<path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+      warn: '<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>',
+      money: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+    };
+    const filled = kind === 'party';
+    return React.createElement('svg', { width: 15, height: 15, viewBox: '0 0 24 24', fill: filled ? color : 'none', stroke: filled ? 'none' : color, strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[kind] } });
+  }
+
+  renderVals() {
+    const MOD = {
+      content: { bg: 'rgba(168,85,247,0.1)', bd: 'rgba(168,85,247,0.3)', col: '#c084fc', dot: '#a855f7', bar: '#a855f7', label: 'CONTENT OS' },
+      traffic: { bg: 'rgba(34,211,238,0.1)', bd: 'rgba(34,211,238,0.28)', col: '#67e8f9', dot: '#22d3ee', bar: '#22d3ee', label: 'TRAFFIC OS' },
+      sales: { bg: 'rgba(245,158,11,0.1)', bd: 'rgba(245,158,11,0.28)', col: '#fcd34d', dot: '#f59e0b', bar: '#f59e0b', label: 'SALES OS' },
+    };
+    const stActive = 'display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 4px 10px; border-radius: 100px; font-family: \'Space Mono\', monospace; font-size: 8.5px; letter-spacing: 0.05em; background: rgba(132,204,22,0.1); border: 1px solid rgba(132,204,22,0.28); color: #a3e635;';
+    const stRisk = 'display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 4px 10px; border-radius: 100px; font-family: \'Space Mono\', monospace; font-size: 8.5px; letter-spacing: 0.05em; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); color: #fcd34d;';
+
+    const mk = (o) => {
+      const m = MOD[o.mod];
+      const risk = o.state === 'risk';
+      let cardStyle = 'border-radius: 14px; padding: 20px; background: #0d0d18; border: 1px solid ' + (risk ? 'rgba(245,158,11,0.3)' : 'rgba(255,255,255,0.06)') + ';';
+      if (risk) cardStyle += ' box-shadow: 0 0 0 1px rgba(245,158,11,0.1);';
+      return {
+        cardStyle,
+        initial: o.initial, avatarBg: o.avatarBg, name: o.name, titular: o.titular,
+        state: risk ? 'EN RIESGO' : 'ACTIVO', stateStyle: risk ? stRisk : stActive,
+        stateDot: risk ? '#f59e0b' : '#84cc16', stateAnim: risk ? 'animation: reddot 1.6s ease-in-out infinite;' : '',
+        showWarn: !!o.warn, warn: o.warn || '',
+        showWin: !!o.win, win: o.win || '',
+        mod: m.label, modBg: m.bg, modBd: m.bd, modCol: m.col, modDot: m.dot, modWeek: o.modWeek,
+        weeks: o.weeks, pct: o.pct, pctColor: o.pct >= 90 ? '#a3e635' : '#67e8f9',
+        barStyle: 'width: ' + o.pct + '%; height: 100%; border-radius: 5px; background: linear-gradient(90deg,' + m.bar + ',' + m.col + ');',
+        session: o.session, deliverable: o.deliverable, mrr: o.mrr,
+      };
+    };
+
+    const clients = [
+      mk({ initial: 'B3', avatarBg: 'linear-gradient(135deg,#f59e0b,#ef4444)', name: 'Blindaje 360', titular: 'Mauricio Corzo · Fundador', state: 'active', mod: 'content', modWeek: 'S2 de 4', weeks: '2/12 SEM', pct: 17, session: 'Martes 22 · 10:00 AM', deliverable: 'Guía de ADN digital · 22 Jul', mrr: '$6.9M/mes' }),
+      mk({ initial: 'N', avatarBg: 'linear-gradient(135deg,#84cc16,#22d3ee)', name: 'Nova Marca', titular: 'Ana Rodríguez · CEO', state: 'active', mod: 'content', modWeek: 'S1 de 4', weeks: '1/12 SEM', pct: 8, session: 'Martes 22 · 03:00 PM', deliverable: 'Diagnóstico y Benchmark · 22 Jul', mrr: '$6.9M/mes' }),
+      mk({ initial: 'C3', avatarBg: 'linear-gradient(135deg,#a855f7,#7c3aed)', name: 'Cliente 3', titular: 'Carlos Méndez · Director', state: 'active', mod: 'traffic', modWeek: 'S3 de 4', weeks: '7/12 SEM', pct: 58, session: 'Miércoles 23 · 11:00 AM', deliverable: 'Estructura de campañas · 24 Jul', mrr: '$6.9M/mes' }),
+      mk({ initial: 'C4', avatarBg: 'linear-gradient(135deg,#facc15,#f59e0b)', name: 'Cliente 4', titular: 'Laura Gómez · Fundadora', state: 'active', mod: 'sales', modWeek: 'S2 de 4', weeks: '10/12 SEM', pct: 83, session: 'Jueves 24 · 09:00 AM', deliverable: 'Oferta irresistible · 25 Jul', mrr: '$7.5M/mes' }),
+      mk({ initial: 'C5', avatarBg: 'linear-gradient(135deg,#38bdf8,#22d3ee)', name: 'Cliente 5', titular: 'Diego Torres · CEO', state: 'active', mod: 'content', modWeek: 'S4 de 4', weeks: '4/12 SEM', pct: 33, session: 'Viernes 25 · 10:00 AM', deliverable: 'Sistema de contenido · 26 Jul', mrr: '$6.9M/mes' }),
+      mk({ initial: 'C6', avatarBg: 'linear-gradient(135deg,#a16207,#78350f)', name: 'Cliente 6', titular: 'Andrés Ruiz · Gerente', state: 'risk', warn: '⚠ Vence contrato en 5 días · Sin señales de renovación', mod: 'traffic', modWeek: 'S1 de 4', weeks: '5/12 SEM', pct: 42, session: 'Lunes 28 · 04:00 PM', deliverable: 'Optimización Meta · 29 Jul', mrr: '$6.9M/mes' }),
+      mk({ initial: 'C7', avatarBg: 'linear-gradient(135deg,#64748b,#334155)', name: 'Cliente 7', titular: 'Sofía Herrera · Fundadora', state: 'active', win: '🎉 Completa Digital OS en 3 días', mod: 'sales', modWeek: 'S4 de 4', weeks: '12/12 SEM', pct: 95, session: 'Sábado 26 · 11:00 AM · última', deliverable: 'Compendio final · 26 Jul', mrr: '$7.5M/mes' }),
+    ];
+
+    const history = [
+      { icon: this.ev('party', '#a3e635'), iconBg: 'rgba(132,204,22,0.13)', text: 'Cliente 7 completó Semana 12 · Fase final Sales OS', time: 'Hace 3 días' },
+      { icon: this.ev('trend', '#c084fc'), iconBg: 'rgba(168,85,247,0.13)', text: 'Blindaje 360 completó Semana 2 · Content OS', time: 'Hace 5 días' },
+      { icon: this.ev('money', '#a3e635'), iconBg: 'rgba(132,204,22,0.13)', text: 'Nueva firma · Cliente 15 ingresó a Partner Mensual · +$7.5M MRR', time: 'Hace 1 semana' },
+      { icon: this.ev('wave', '#67e8f9'), iconBg: 'rgba(34,211,238,0.13)', text: 'Nova Marca ingresó al Digital OS · +$6.9M MRR', time: 'Hace 2 semanas' },
+      { icon: this.ev('warn', '#fbbf24'), iconBg: 'rgba(245,158,11,0.13)', text: 'Cliente 6 flagged como en riesgo', time: 'Hace 3 semanas' },
+      { icon: this.ev('money', '#a3e635'), iconBg: 'rgba(132,204,22,0.13)', text: 'Cliente 4 renovó por 6 meses más · +$45M asegurado', time: 'Hace 1 mes' },
+      { icon: this.ev('party', '#a3e635'), iconBg: 'rgba(132,204,22,0.13)', text: 'Cliente 5 completó Content OS · pasa a Traffic OS', time: 'Hace 1 mes' },
+    ];
+
+    const sidebarClients = [
+      { initial: 'B3', avatarBg: 'linear-gradient(135deg,#f59e0b,#ef4444)', name: 'Blindaje 360', meta: 'Content OS · S2', showDot: false },
+      { initial: 'N', avatarBg: 'linear-gradient(135deg,#84cc16,#22d3ee)', name: 'Nova Marca', meta: 'Content OS · S1', showDot: false },
+      { initial: 'C3', avatarBg: 'linear-gradient(135deg,#a855f7,#7c3aed)', name: 'Cliente 3', meta: 'Traffic OS · S3', showDot: false },
+      { initial: 'C4', avatarBg: 'linear-gradient(135deg,#facc15,#f59e0b)', name: 'Cliente 4', meta: 'Sales OS · S2', showDot: false },
+      { initial: 'C5', avatarBg: 'linear-gradient(135deg,#38bdf8,#22d3ee)', name: 'Cliente 5', meta: 'Content OS · S4', showDot: false },
+      { initial: 'C6', avatarBg: 'linear-gradient(135deg,#a16207,#78350f)', name: 'Cliente 6', meta: 'Traffic OS · S1 · ⚠ en riesgo', showDot: true, dotColor: '#f59e0b' },
+      { initial: 'C7', avatarBg: 'linear-gradient(135deg,#64748b,#334155)', name: 'Cliente 7', meta: 'Sales OS · S4 · 🎉 termina pronto', showDot: true, dotColor: '#22d3ee' },
+    ];
+
+    return { clients, history, sidebarClients };
+  }
+}
+</script>
+</body>
+</html>

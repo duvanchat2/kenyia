@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 · Capa Cliente · Partner Manager Kenny&Co</title>
+<link rel="stylesheet" href="shared-styles.css">
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <div class="brand">
+      <div class="brand-mark">K&Co</div>
+      <div>
+        <div class="brand-title">Partner Manager</div>
+        <div class="brand-subtitle">Documento Maestro · v1.0</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="01-vision-y-estrategia.html">01 · Visión</a></li>
+      <li><a href="02-sistema-visual.html">02 · Sistema visual</a></li>
+      <li><a href="03-capa-cliente.html" class="active">03 · Cliente</a></li>
+      <li><a href="04-capa-gestion.html">04 · Gestión</a></li>
+      <li><a href="05-roadmap-y-stack.html">05 · Roadmap</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+<div class="hero">
+  <div class="eyebrow">Módulo 03 · Documento Maestro</div>
+  <h1 class="hero-title">Capa<br>Cliente</h1>
+  <p class="hero-subtitle">
+    Nueve pantallas donde el cliente ejecuta el Digital OS. Estética cinematográfica premium. Cada cliente ve su propia instancia con datos personalizados. Ejemplo usado: Blindaje 360 · Mauricio Corzo · Fundador.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Pantallas</div>
+      <div class="hero-meta-value">9 pantallas</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Estética</div>
+      <div class="hero-meta-value">Cinematográfica premium</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Cliente ejemplo</div>
+      <div class="hero-meta-value">Blindaje 360</div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">03.00</div>
+    <h2 class="section-title">Mapa de la Capa Cliente</h2>
+    <p class="section-lead">Las 9 pantallas siguen una lógica secuencial: entrada, orientación, ejecución, consumo, cierre.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Pantalla</th>
+        <th>Propósito</th>
+        <th>Elemento signature</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>01</td><td><strong>Login</strong></td><td>Entrada al portal</td><td>Wordmark KENNY&CO gigante</td></tr>
+      <tr><td>02</td><td><strong>Home</strong></td><td>Consola de la semana</td><td>Saludo personalizado + progreso</td></tr>
+      <tr><td>03</td><td><strong>Ruta Digital OS</strong></td><td>Roadmap completo de 12 semanas</td><td>Timeline con 3 módulos color-coded</td></tr>
+      <tr><td>04</td><td><strong>Semana en detalle</strong></td><td>Ejecución de la semana actual</td><td>6 zonas estructuradas + bitácora</td></tr>
+      <tr><td>05</td><td><strong>SOP's</strong></td><td>Fundamento técnico del método</td><td>Biblioteca de 12 SOP's</td></tr>
+      <tr><td>06</td><td><strong>Sesiones</strong></td><td>Grabaciones + bitácoras Gemini</td><td>Última sesión destacada</td></tr>
+      <tr><td>07</td><td><strong>Entregables</strong></td><td>Activos tangibles entregados</td><td>Grid de estados por semana</td></tr>
+      <tr><td>08</td><td><strong>Biblioteca personal</strong></td><td>Recursos asignados al cliente</td><td>Filtros dobles módulo × tipo</td></tr>
+      <tr><td>09</td><td><strong>Calendario + Cuenta</strong></td><td>Tiempo y datos personales</td><td>Multipage con Hub de Consejos</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">03.01</div>
+    <h2 class="section-title">Pantalla 01 · Login</h2>
+    <p class="section-lead">Entrada al portal. Cinematográfica al máximo. Wordmark KENNY&CO como protagonista visual. Únicamente correo + contraseña (sin Google/Apple login).</p>
+  </div>
+
+  <h3>Elementos principales</h3>
+  <ul>
+    <li><strong>Wordmark KENNY&CO gigante</strong> con Satoshi Black, letter-spacing negativo, gradient sutil</li>
+    <li><strong>Card glass central</strong> con corners HUD en las 4 esquinas</li>
+    <li><strong>Input correo</strong> con placeholder "tu@empresa.com"</li>
+    <li><strong>Input contraseña</strong> con toggle mostrar/ocultar</li>
+    <li><strong>Botón "Entrar"</strong> con gradient cyan → violeta + glow</li>
+    <li><strong>Link recuperar contraseña</strong> pequeño abajo</li>
+    <li><strong>Footer</strong> con "v1.0 · KENNY&CO OS" en mono</li>
+  </ul>
+
+  <h3>Comportamientos</h3>
+  <ul>
+    <li>Validación en tiempo real de formato de correo</li>
+    <li>Loader circular cyan al enviar</li>
+    <li>Mensaje de error debajo del input relevante · nunca genérico</li>
+    <li>Al login exitoso: fade a la Home Cliente</li>
+    <li>Sesión persistente 30 días (con opción "no en este dispositivo")</li>
+  </ul>
+
+  <div class="wireframe">┌────────────────────────────────────────────────────┐
+│                                                    │
+│                                                    │
+│               KENNY & CO                           │
+│                                                    │
+│         ┌─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─┐               │
+│         │  ┏                    ┓  │              │
+│         │                          │              │
+│         │  correo                  │              │
+│         │  [____________________]  │              │
+│         │                          │              │
+│         │  contraseña              │              │
+│         │  [____________________]  │              │
+│         │                          │              │
+│         │  [       ENTRAR      ]   │              │
+│         │                          │              │
+│         │  ¿olvidaste tu clave?    │              │
+│         │  ┗                    ┛  │              │
+│         └─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─┘               │
+│                                                    │
+│                v1.0 · KENNY&CO OS                  │
+│                                                    │
+└────────────────────────────────────────────────────┘</div>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">03.02</div>
+    <h2 class="section-title">Pantalla 02 · Home · Consola de la semana</h2>
+    <p class="section-lead">La pantalla más importante del cliente. Todo lo que necesita saber hoy en un solo vistazo. Saludo personalizado + progreso global + 4 KPIs operativos + esta semana + última sesión + SOP.</p>
+  </div>
+
+  <h3>Elementos principales</h3>
+
+  <h4>Zona 1 · Consejo de Kenny (arriba)</h4>
+  <p>Aparece completo la primera visita. Después chip flotante amarillo esquina inferior derecha.</p>
+
+  <h4>Zona 2 · Hero de bienvenida</h4>
+  <ul>
+    <li>Eyebrow mono cyan: <code>SEMANA 2 · CONTENT OS</code></li>
+    <li>Título: <strong>¡Hey Mauricio Corzo! 👋</strong> · Satoshi Black gigante</li>
+    <li>Subtítulo: <em>"Estás en la Semana 2 de Content OS · Set Up Digital y ADN de Marca"</em></li>
+    <li>Donut derecho: <strong>17%</strong> progreso global · 2/12 semanas</li>
+  </ul>
+
+  <h4>Zona 3 · 4 KPI cards operativos</h4>
+  <ul>
+    <li><strong>Módulo activo</strong> · Content OS · Mes 1 de 3 · barra progreso violeta 2/4 semanas</li>
+    <li><strong>Próxima sesión</strong> · Martes 22 · 10:00 AM · Sesión semanal Meet + botón "Unirse a Meet"</li>
+    <li><strong>Tareas de la semana</strong> · 3/5 · 60% completado</li>
+    <li><strong>Entregable</strong> · Guía de ADN digital · chip verde "En construcción"</li>
+  </ul>
+
+  <h4>Zona 4 · Esta semana (checklist ejecutiva)</h4>
+  <p>Objetivo · Dejar montado tu Set Up Digital y documentar el ADN de marca. Checklist de 5 tareas con checkboxes cyan. Botón "Ver semana completa →".</p>
+
+  <h4>Zona 5 · Última sesión grabada</h4>
+  <p>Semana 1 · Diagnóstico y Benchmark · Hace 3 días · 52 min. Botones: Ver grabación · Transcripción · Bitácora.</p>
+
+  <h4>Zona 6 · SOP de esta semana</h4>
+  <p>Fundamento · Set Up Digital y ADN · Chips: Intro · SOP · Plantilla · Entregable · Botón "Ver SOP".</p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">03.03</div>
+    <h2 class="section-title">Pantalla 03 · Ruta Digital OS</h2>
+    <p class="section-lead">Roadmap panorámico de las 12 semanas. Cliente ve todo el camino: donde estuvo, donde está, donde va. Codificación cromática por módulo (violeta / cyan / ámbar).</p>
+  </div>
+
+  <h3>Elementos principales</h3>
+
+  <h4>Hero cinematográfico</h4>
+  <ul>
+    <li>Eyebrow: <code>TU RUTA · DIGITAL OS</code></li>
+    <li>Título Satoshi Black: <strong>Tu Ruta Digital OS</strong></li>
+    <li>Subtítulo: "12 semanas · 3 módulos · Un sistema operativo digital instalado en tu negocio"</li>
+    <li>Donut grande derecho: 17% · 2 de 12 semanas completadas</li>
+  </ul>
+
+  <h4>3 módulos maestros (cards grandes)</h4>
+
+  <div class="grid-3">
+    <div class="card card-accent-violet">
+      <div class="chip chip-violet"><span class="dot dot-violet"></span>Mes 01 · En curso</div>
+      <h4 style="margin-top: 12px;">Content OS</h4>
+      <p style="font-size: 13px;">2/4 semanas · 50%</p>
+      <p style="font-size: 12px; color: var(--text-tertiary);">ADN, contenido, presencia digital</p>
+    </div>
+    <div class="card card-accent-cyan">
+      <div class="chip chip-cyan"><span class="dot dot-cyan"></span>Mes 02 · Próximo</div>
+      <h4 style="margin-top: 12px;">Traffic OS</h4>
+      <p style="font-size: 13px;">Empieza 12 Ago</p>
+      <p style="font-size: 12px; color: var(--text-tertiary);">Meta, tráfico, campañas</p>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="chip chip-amber"><span class="dot dot-amber"></span>Mes 03 · Próximo</div>
+      <h4 style="margin-top: 12px;">Sales OS</h4>
+      <p style="font-size: 13px;">Empieza 09 Sep</p>
+      <p style="font-size: 12px; color: var(--text-tertiary);">Ofertas, protocolo, ventas</p>
+    </div>
+  </div>
+
+  <h4>Timeline horizontal de 12 semanas</h4>
+  <p>Barra segmentada con S1-S12. S1 verde lima (completada). S2 cyan glow (actual). S3-S4 violeta atenuado. S5-S8 cyan atenuado. S9-S12 ámbar atenuado. Click en cualquier semana abre su detalle.</p>
+
+  <h4>Detalle expandido de semanas</h4>
+  <p>Debajo del timeline, lista de cada semana con: número, título, objetivo corto, estado (completada / en curso / próxima / bloqueada), fecha, botón <code>Abrir semana →</code>.</p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">03.04</div>
+    <h2 class="section-title">Pantalla 04 · Semana en detalle</h2>
+    <p class="section-lead">Vista de ejecución semanal. Aquí es donde el cliente trabaja realmente. Sigue la estructura fija del Digital OS: Objetivo · Por qué · Tareas · SOP · Sesión · Entregable + Bitácora Gemini.</p>
+  </div>
+
+  <h3>Elementos principales</h3>
+
+  <h4>Hero cinematográfico con corners HUD</h4>
+  <ul>
+    <li>Eyebrow: <code>SEMANA 2 · CONTENT OS · SET UP DIGITAL Y ADN</code></li>
+    <li>Título: <strong>Set Up Digital y ADN de Marca</strong></li>
+    <li>Donut derecho: 45% de progreso de esta semana</li>
+    <li>4 chips: Objetivo · Por qué · Tareas · Entregable</li>
+    <li>Corners HUD tácticos</li>
+  </ul>
+
+  <h4>Zona 1 · Objetivo</h4>
+  <p>Card violeta con texto: "Dejar montado tu Set Up Digital y documentar el ADN de marca que guiará todo el contenido del mes."</p>
+
+  <h4>Zona 2 · Por qué esta semana</h4>
+  <p>Card violeta con contexto estratégico. 2-3 párrafos explicando la importancia de esta semana en el sistema completo.</p>
+
+  <h4>Zona 3 · Qué trabajamos (checklist)</h4>
+  <ol>
+    <li>☑ Definir pilares de contenido</li>
+    <li>☑ Auditar el perfil actual</li>
+    <li>☐ Escribir guía de ADN digital</li>
+    <li>☐ Optimizar bio y destacadas</li>
+    <li>☐ Preparar entregable para la sesión</li>
+  </ol>
+
+  <h4>Zona 4 · SOP de esta semana</h4>
+  <p>Card con acento violeta. Estructura Intro + SOP + Plantilla + Entregable con chips clicables. Botón <code>Continuar SOP →</code>.</p>
+
+  <h4>Zona 5 · Sesión de la semana</h4>
+  <p>Sesión Martes 22 · 10:00 AM. Antes: botón Unirse a Meet + agenda. Después: grabación + transcripción + <strong>Bitácora Gemini</strong>.</p>
+
+  <h4>Zona 6 · Bitácora Gemini (después de la sesión)</h4>
+  <div class="callout">
+    <div class="callout-title">Bitácora Gemini · Semana 1</div>
+    <p><strong>Resumen automático de la sesión:</strong> Se definieron 3 pilares de contenido: educar, inspirar, vender. Se identificó ADN centrado en autoridad técnica cercana. Kenny sugiere priorizar contenido de auditoría antes de crear pilares finales. Próxima acción: Mauricio prepara borrador de bio.</p>
+  </div>
+
+  <h4>Zona 7 · Entregable</h4>
+  <p>Card verde lima. Guía de ADN digital · En construcción · Deadline Viernes 25. Botones Ver borrador · Descargar cuando esté listo.</p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">03.05</div>
+    <h2 class="section-title">Pantalla 05 · SOP's</h2>
+    <p class="section-lead">Biblioteca de fundamento técnico. 12 SOP's del Digital OS (4 por módulo). Cliente los consulta cuando quiere profundizar en el método.</p>
+  </div>
+
+  <h3>Elementos principales</h3>
+
+  <h4>Hero</h4>
+  <ul>
+    <li>Eyebrow: <code>BIBLIOTECA · 12 SOP'S · 3 MÓDULOS</code></li>
+    <li>Título: <strong>Fundamento técnico</strong></li>
+    <li>Subtítulo: "El por qué y el cómo de cada semana. Domina la teoría antes que tu equipo ejecute contigo."</li>
+    <li>Donut derecho: 17% · 2/12 completados</li>
+  </ul>
+
+  <h4>Filtros</h4>
+  <p>Chips por módulo: Todos · Content OS (violeta) · Traffic OS (cyan) · Sales OS (ámbar). Toggle vista grid/lista. Ordenar por: Semana ↓.</p>
+
+  <h4>SOP destacado (esta semana)</h4>
+  <p>Card ancha con acento violeta izquierdo. Eyebrow: SOP DE ESTA SEMANA · CONTENT OS · SEMANA 2. Título: Set Up Digital y ADN de Marca. 4 chips: Intro ✓ · SOP ✓ · Plantilla · Entregable. Barra progreso 50% completado. Botón <code>Continuar SOP →</code>. Video preview lateral con thumbnail y duración 18:42.</p>
+
+  <h4>Grid por módulo</h4>
+  <p>Franjas verticales agrupadas por Content OS · Traffic OS · Sales OS. Cada SOP con estado: Completado ✓ · En curso · Próximo (bloqueado con lock). Traffic y Sales SOPs muestran fecha de desbloqueo.</p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">03.06</div>
+    <h2 class="section-title">Pantalla 06 · Sesiones</h2>
+    <p class="section-lead">Biblioteca de grabaciones + transcripciones + bitácoras Gemini + tareas derivadas. El conocimiento nunca se pierde.</p>
+  </div>
+
+  <h3>Elementos principales</h3>
+
+  <h4>Hero compacto</h4>
+  <ul>
+    <li>Eyebrow: <code>BIBLIOTECA · GRABACIONES · BITÁCORAS</code></li>
+    <li>Título: <strong>Sesiones grabadas</strong></li>
+    <li>Sub-info compacta: "2 realizadas · 10 por venir · 104 min de contenido acumulado"</li>
+  </ul>
+
+  <h4>Filtros</h4>
+  <p>Buscador central. Chips: Todas · Content OS · Traffic OS · Sales OS. Ordenar por: Fecha ↓.</p>
+
+  <h4>Última sesión destacada</h4>
+  <p>Card ancha con acento verde lima. Eyebrow: ÚLTIMA SESIÓN · HACE 3 DÍAS. Título: Diagnóstico y Benchmark. Metadata: Martes 15 Jul · 10:00 AM · 52 min · Mauricio + Kenny. Descripción de la sesión. 4 chips clicables: <strong>Bitácora Gemini · Transcripción · Notas y decisiones · Tareas derivadas (5)</strong>. Botón <code>Abrir sesión →</code>. Preview video lateral.</p>
+
+  <h4>Grid de sesiones por módulo</h4>
+  <p>Cards con estado: Grabada ✓ · Próxima (Martes 22) · Programada (bloqueada). Cada una con thumbnail, fecha, hora, duración estimada.</p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">03.07</div>
+    <h2 class="section-title">Pantalla 07 · Entregables</h2>
+    <p class="section-lead">Activos tangibles que el cliente recibe. Uno por semana durante 12 semanas. Prueba visible del valor entregado.</p>
+  </div>
+
+  <h3>Elementos principales</h3>
+
+  <h4>Hero compacto</h4>
+  <ul>
+    <li>Título: <strong>Tus entregables</strong></li>
+    <li>Sub-info: "1 entregado · 1 en construcción · 10 próximos · $186M en valor tangible instalado"</li>
+  </ul>
+
+  <h4>Entregable destacado (última entrega)</h4>
+  <p>Card ancha con preview flotante. Diagnóstico y Benchmark · Aprobado. Descarga PDF · Ver en portal.</p>
+
+  <h4>Grid de 12 tarjetas</h4>
+  <p>Estados: Entregado ✓ · En construcción · Próximo. Cada card con: nombre del entregable, semana asociada, deadline, botón según estado (Ver / Descargar / Ver progreso).</p>
+
+  <h4>Compendio final</h4>
+  <p>Footer con: "Al final del Digital OS tendrás 12 entregables listos que operarán tu negocio para siempre. Todo tuyo. Todo listo."</p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">03.08</div>
+    <h2 class="section-title">Pantalla 08 · Biblioteca personal</h2>
+    <p class="section-lead">Arsenal de recursos asignados a este cliente específico. 47 recursos (plantillas, frameworks, SOP's, prompts IA, checklists, guiones, calendarios). No es la Librería Maestra de Kenny&Co — es la biblioteca del cliente.</p>
+  </div>
+
+  <h3>Elementos principales</h3>
+
+  <h4>Hero</h4>
+  <ul>
+    <li>Eyebrow: <code>TU ARSENAL DE EJECUCIÓN · 47 RECURSOS ASIGNADOS</code></li>
+    <li>Título: <strong>Tu Biblioteca</strong></li>
+    <li>Sub-info: "47 recursos asignados"</li>
+    <li>Chips inline: ⭐ 3 favoritos · 🕐 8 usados esta semana</li>
+  </ul>
+
+  <h4>Filtros dobles</h4>
+  <p><strong>Fila 1</strong> · Módulos: Todos · Content OS · Traffic OS · Sales OS · Transversales</p>
+  <p><strong>Fila 2</strong> · Tipos: Plantillas · Frameworks · SOPs · Prompts IA · Checklists · Guiones · Calendarios</p>
+
+  <h4>Recursos activos de esta semana</h4>
+  <p>Card destacada con acento violeta pulsante. Eyebrow: RECURSOS ACTIVOS DE ESTA SEMANA · CONTENT OS · SEMANA 2. 3 recursos: Framework ADN · Plantilla Bio · Prompt IA. Cada uno con CTA <code>Abrir →</code>.</p>
+
+  <h4>Franjas por módulo</h4>
+  <p>Content OS · 16 recursos (Framework, Plantilla, SOP, Ver todos punteada). Traffic y Sales bloqueadas con fecha de desbloqueo. Transversales con Guía IA, Checklist, Plantilla notas, Framework decisiones.</p>
+
+  <h4>Footer motivacional</h4>
+  <p><strong>"Nada de partir de cero. Nunca más."</strong></p>
+</section>
+
+<section>
+  <div class="section-header">
+    <div class="section-number">03.09</div>
+    <h2 class="section-title">Pantalla 09 · Calendario + Cuenta</h2>
+    <p class="section-lead">Multi-page. Página A: Calendario del cliente con sesiones, deadlines y publicaciones. Página B: Cuenta con datos personales, equipo, Hub de Consejos de Kenny, Soporte, Configuración.</p>
+  </div>
+
+  <h3>Página A · Calendario</h3>
+
+  <h4>Elementos</h4>
+  <ul>
+    <li>Hero: <strong>Calendario</strong> · sub-info "Todas tus sesiones, deadlines y publicaciones"</li>
+    <li>3 KPIs pequeños: 1 sesión esta semana · 3 deadlines próximos · 12 eventos este mes</li>
+    <li>Controles: Julio 2025 · Mes / Semana / Día / Agenda · Sincronizar con Google Calendar</li>
+    <li>Chips filtro por tipo: 🎥 Sesiones (cyan) · 📦 Entregables (verde lima) · 📅 Publicaciones (violeta)</li>
+    <li>Grid mes con eventos codificados cromáticamente</li>
+    <li>Panel lateral: Próxima sesión destacada + Deadlines próximos + Este mes en Content OS</li>
+  </ul>
+
+  <h3>Página B · Cuenta</h3>
+
+  <h4>Tabs de navegación</h4>
+  <p>👤 Datos · 👥 Equipo · 🎥 Consejos de Kenny · 💬 Soporte · ⚙️ Configuración</p>
+
+  <h4>Datos</h4>
+  <p>Grid 2 columnas: Titular de la cuenta (nombre, correo, teléfono, rol, ciudad) + Empresa (nombre, sector, años, sitio, Instagram). Card contraseña y seguridad.</p>
+
+  <h4>Equipo</h4>
+  <p>Miembros con acceso al portal del cliente. Grid con avatares + botón "+ Invitar miembro". Botón "Gestionar equipo".</p>
+
+  <h4>Consejos de Kenny (Hub central)</h4>
+  <p>9 videos: Bienvenida general + 8 recorridos por pantalla. Cada mini-card con thumbnail play, duración, estado (Visto ✓ / Pendiente). Barra progreso general.</p>
+
+  <h4>Soporte</h4>
+  <p>3 cards: WhatsApp Grupo (Kenny&Co directo) · Kenny Barrios (Partner Estratega) · Base de conocimiento (FAQs).</p>
+
+  <h4>Configuración</h4>
+  <p>Notificaciones · Idioma Español · Zona horaria America/Bogotá · Exportar mis datos · Cerrar sesión en todos los dispositivos.</p>
+</section>
+
+<div class="module-nav">
+  <a href="02-sistema-visual.html">
+    <div class="module-nav-label">← Módulo anterior</div>
+    <div class="module-nav-title">02 · Sistema Visual</div>
+  </a>
+  <a href="04-capa-gestion.html" class="module-nav-next">
+    <div class="module-nav-label">Siguiente módulo →</div>
+    <div class="module-nav-title">04 · Capa Gestión</div>
+  </a>
+</div>
+
+<footer>
+  <div class="footer-signature">Kenny&Co · Partner Manager · Documento Maestro v1.0</div>
+  <div class="footer-text">Módulo 03 · Capa Cliente · 9 pantallas cinematográficas</div>
+</footer>
+
+</div>
+</body>
+</html>

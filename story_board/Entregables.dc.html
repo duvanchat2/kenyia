@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #050510; }
+  * { box-sizing: border-box; }
+  ::selection { background: rgba(34,211,238,0.3); }
+  a { color: #22d3ee; text-decoration: none; }
+  a:hover { color: #67e8f9; }
+  .navitem:hover { background: rgba(255,255,255,0.035) !important; color: #fff !important; }
+  .navitem:hover svg { opacity: 1 !important; }
+  .mc { transition: transform .18s cubic-bezier(.2,.7,.2,1), box-shadow .18s, border-color .18s; }
+  .mc:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.14) !important; }
+  .filter:hover { background: rgba(255,255,255,0.06) !important; }
+  .om-scroll::-webkit-scrollbar { width: 8px; }
+  .om-scroll::-webkit-scrollbar-thumb { background: rgba(161,147,184,0.18); border-radius: 8px; }
+  @keyframes pulseNode { 0%,100% { box-shadow: 0 0 0 0 rgba(34,211,238,0.5); } 50% { box-shadow: 0 0 0 6px rgba(34,211,238,0); } }
+  @keyframes pulseAmber { 0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.5); } 50% { box-shadow: 0 0 0 6px rgba(245,158,11,0); } }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes floatDoc { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(-3deg); } }
+</style>
+</helmet>
+<div style="position: fixed; inset: 0; display: flex; background: #050510; font-family: 'Satoshi', sans-serif; color: #fff; overflow: hidden;">
+  <canvas ref="{{ starRef }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.4; pointer-events: none;"></canvas>
+
+  <!-- SIDEBAR -->
+  <aside style="position: relative; z-index: 2; width: 240px; flex: 0 0 240px; height: 100%; background: #0d0d18; border-right: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; padding: 20px 14px;">
+    <div style="padding: 4px 8px 16px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="min-width: 44px; height: 36px; padding: 0 8px; border-radius: 10px; background: linear-gradient(135deg, #22d3ee, #a855f7); display: flex; align-items: center; justify-content: center; font-family: 'Satoshi'; font-weight: 900; font-size: 14px; letter-spacing: -0.02em; color: #050510; box-shadow: 0 4px 16px -4px rgba(34,211,238,0.55), inset 0 1px 0 rgba(255,255,255,0.25);">K&amp;CO</div>
+        <div>
+          <div style="font-family: 'Satoshi'; font-weight: 700; font-size: 14px; line-height: 1; color: #fff;">KENNY&amp;CO</div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #6f6685; margin-top: 3px;">PARTNER MANAGER</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: rgba(255,255,255,0.06); margin: 4px 0 14px;"></div>
+
+    <div style="display: flex; align-items: center; gap: 11px; padding: 8px; border-radius: 10px; background: rgba(255,255,255,0.025); margin-bottom: 16px;">
+      <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ef4444); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #fff;">B3</div>
+      <div style="min-width: 0;">
+        <div style="font-weight: 700; font-size: 13px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Blindaje 360</div>
+        <div style="font-size: 11px; color: #a193b8; margin-top: 1px;">Mauricio Corzo · Fundador</div>
+      </div>
+    </div>
+
+    <nav style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
+      <a href="Home Cliente.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        Home
+      </a>
+      <a href="Ruta Digital OS.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><path d="M9 6 3 4v14l6 2 6-2 6 2V6l-6-2-6 2Z"/><path d="M9 4v14M15 6v14"/></svg>
+        Ruta Digital OS
+      </a>
+      <a href="Semana en detalle.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/><path d="m9 14 2 2 4-4"/></svg>
+        Semana actual
+      </a>
+      <a href="Mini-cursos.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>
+        SOP's
+      </a>
+      <a href="Sesiones.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 9 5-3v12l-5-3"/></svg>
+        Sesiones
+      </a>
+      <a href="#" class="navitem" style="position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #22d3ee; background: rgba(34,211,238,0.08); transition: background .15s, color .15s;">
+        <span style="position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: #22d3ee; box-shadow: 0 0 10px #22d3ee;"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 7 8.5-4 8.5 4-8.5 4L3.5 7Z"/><path d="M3.5 7v10l8.5 4 8.5-4V7"/><path d="M12 11v10"/></svg>
+        Entregables
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg>
+        Biblioteca
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>
+        Calendario
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6h.1A1.7 1.7 0 0 0 11 3.1V3a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 18 4.6l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+        Cuenta
+      </a>
+    </nav>
+
+    <button type="button" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; background: rgba(132,204,22,0.08); border: 1px solid rgba(132,204,22,0.22); color: #a3e635; font-family: 'Satoshi'; font-weight: 500; font-size: 12.5px; cursor: pointer; transition: background .15s;" style-hover="background: rgba(132,204,22,0.14);">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+      Soporte WhatsApp
+    </button>
+  </aside>
+
+  <!-- MAIN -->
+  <div style="position: relative; z-index: 2; flex: 1; height: 100%; display: flex; flex-direction: column; min-width: 0;">
+    <header style="height: 56px; flex: 0 0 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(13,13,24,0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);">
+      <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #a193b8;">HOME <span style="color:#4a4560;">·</span> ENTREGABLES</div>
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div style="display: flex; align-items: center; gap: 9px; padding: 7px 12px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); color: #6f6685; font-size: 12.5px; width: 200px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          Buscar…
+        </div>
+        <button type="button" style="position: relative; width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); color: #a193b8; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5Z"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>
+          <span style="position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #ef4444; border: 1.5px solid #0d0d18;"></span>
+        </button>
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ef4444); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;">M</div>
+      </div>
+    </header>
+
+    <main class="om-scroll" style="flex: 1; overflow-y: auto; padding: 26px 28px 40px;">
+
+      <!-- CONSEJO DE KENNY · chip -->
+      <div style="position: fixed; bottom: 24px; right: 24px; z-index: 40; display: flex; align-items: center; gap: 9px; padding: 10px 16px; border-radius: 20px; background: rgba(250,204,21,0.15); border: 1px solid rgba(250,204,21,0.3); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; box-shadow: 0 10px 30px -12px rgba(250,204,21,0.4);">
+        <span style="font-size: 15px;">💡</span>
+        <span style="font-family: 'Satoshi'; font-weight: 600; font-size: 12px; color: #facc15;">Consejo · 2 min</span>
+      </div>
+      <!-- HERO -->
+      <section style="position: relative; border-radius: 16px; padding: 20px 26px; background: linear-gradient(120deg, rgba(34,211,238,0.08), rgba(21,21,37,0.4) 70%); border: 1px solid rgba(255,255,255,0.07); overflow: hidden; animation: heroIn .8s cubic-bezier(.2,.7,.2,1) both;">
+        <div style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
+          <div style="min-width: 0; flex: 1;">
+            <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #67e8f9; margin-bottom: 10px;">PRODUCTO DE TU DIGITAL OS · 12 ENTREGABLES</div>
+            <h1 style="font-family: 'Satoshi'; font-weight: 700; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; margin: 0; color: #fff;">Tus entregables</h1>
+            <p style="font-size: 13.5px; color: #a193b8; margin: 8px 0 0;">1 entregado · 1 en construcción · 10 próximos · $186M en valor tangible</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILTERS -->
+      <section style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; flex-wrap: wrap;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" style="padding: 9px 16px; border-radius: 9px; background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.4); color: #22d3ee; font-family: 'Satoshi'; font-weight: 600; font-size: 13px; cursor: pointer;">Todos</button>
+          <button type="button" class="filter" style="display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 13px; cursor: pointer; transition: background .15s;"><span style="width:8px;height:8px;border-radius:50%;background:#a855f7;"></span>Content OS</button>
+          <button type="button" class="filter" style="display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 13px; cursor: pointer; transition: background .15s;"><span style="width:8px;height:8px;border-radius:50%;background:#22d3ee;"></span>Traffic OS</button>
+          <button type="button" class="filter" style="display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 13px; cursor: pointer; transition: background .15s;"><span style="width:8px;height:8px;border-radius:50%;background:#f59e0b;"></span>Sales OS</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="display: flex; padding: 3px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+            <button type="button" style="width: 30px; height: 28px; border-radius: 6px; background: rgba(34,211,238,0.14); border: none; color: #22d3ee; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+            <button type="button" style="width: 30px; height: 28px; border-radius: 6px; background: transparent; border: none; color: #6f6685; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+          </div>
+          <button type="button" style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #a193b8; font-family: 'Satoshi'; font-weight: 500; font-size: 12.5px; cursor: pointer;">Ordenar por: Semana <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+      </section>
+
+      <!-- FEATURED -->
+      <section class="mc" style="position: relative; border-radius: 16px; margin-top: 18px; padding: 26px 26px 26px 30px; background: linear-gradient(120deg, rgba(168,85,247,0.13), rgba(13,13,24,0.6) 60%); border: 1px solid rgba(168,85,247,0.22); overflow: hidden; display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center;">
+        <span style="position: absolute; left: 0; top: 22px; bottom: 22px; width: 3px; border-radius: 3px; background: #a855f7; box-shadow: 0 0 12px -1px #a855f7;"></span>
+        <div>
+          <div style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 100px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); margin-bottom: 16px;">
+            <span style="width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; animation: pulseAmber 2s ease-in-out infinite;"></span>
+            <span style="font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #fcd34d;">ENTREGABLE DE ESTA SEMANA · EN CONSTRUCCIÓN</span>
+          </div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; color: #c084fc;">CONTENT OS · SEMANA 2</div>
+          <h2 style="font-family: 'Satoshi'; font-weight: 900; font-size: 28px; line-height: 1.08; letter-spacing: -0.02em; margin: 8px 0 0; color: #fff;">Guía de ADN digital + perfil optimizado</h2>
+          <p style="font-size: 14px; line-height: 1.55; color: #a193b8; margin: 12px 0 0; max-width: 480px; text-wrap: pretty;">El documento maestro de tu marca. Pilares, narrativa, tono, propuesta de valor, mensaje central y bio/perfil optimizados según el ADN definido.</p>
+
+          <div style="display: flex; gap: 18px; margin-top: 16px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #a193b8;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b82a0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>Entrega prevista: 22 Jul</div>
+            <div style="display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #a193b8;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b82a0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M6 3h9l5 5v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/></svg>Formato: PDF nativo · Ver en portal</div>
+          </div>
+
+          <div style="margin-top: 18px; max-width: 420px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6f6685;">PROGRESO</span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 10px; color: #fcd34d;">60% COMPLETADO</span>
+            </div>
+            <div style="height: 7px; border-radius: 7px; background: rgba(255,255,255,0.08); overflow: hidden;"><div style="width: 60%; height: 100%; border-radius: 7px; background: linear-gradient(90deg, #a855f7, #22d3ee);"></div></div>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap;">
+            <button type="button" style="display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 11px; border: none; background: linear-gradient(95deg, #22d3ee, #a855f7); color: #fff; font-family: 'Satoshi'; font-weight: 700; font-size: 13.5px; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(34,211,238,0.6);" style-hover="box-shadow: 0 16px 38px -8px rgba(34,211,238,0.75);">Ver borrador actual →</button>
+            <button type="button" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 11px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #fff; font-family: 'Satoshi'; font-weight: 500; font-size: 13.5px; cursor: pointer;" style-hover="background: rgba(255,255,255,0.08);">Historial de versiones</button>
+          </div>
+        </div>
+
+        <div style="position: relative; display: flex; align-items: center; justify-content: center; min-height: 240px;">
+          <div style="position: absolute; bottom: 24px; width: 180px; height: 40px; background: radial-gradient(ellipse, rgba(168,85,247,0.4), transparent 70%); filter: blur(14px);"></div>
+          <div style="position: relative; width: 190px; aspect-ratio: 3 / 4; border-radius: 12px; background: linear-gradient(160deg, #1a1730, #0f0d1c); border: 1px solid rgba(168,85,247,0.35); box-shadow: 0 30px 60px -20px rgba(168,85,247,0.4), inset 0 1px 0 rgba(255,255,255,0.08); animation: floatDoc 6s ease-in-out infinite; padding: 22px 18px; overflow: hidden;">
+            <div style="position: absolute; top: 10px; left: 10px; padding: 3px 8px; border-radius: 5px; background: rgba(34,211,238,0.14); border: 1px solid rgba(34,211,238,0.3); font-family: 'Space Mono', monospace; font-size: 7.5px; letter-spacing: 0.06em; color: #67e8f9;">V2 · EN REVISIÓN INTERNA</div>
+            <div style="margin-top: 26px; width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, #22d3ee, #a855f7); display: flex; align-items: center; justify-content: center; font-family: 'Satoshi'; font-weight: 900; font-size: 10px; color: #050510;">K&amp;C</div>
+            <div style="font-family: 'Space Mono', monospace; font-size: 7.5px; letter-spacing: 0.1em; color: #6f6685; margin-top: 22px;">DOCUMENTO MAESTRO</div>
+            <div style="font-family: 'Satoshi'; font-weight: 900; font-size: 17px; line-height: 1.1; color: #fff; margin-top: 8px;">ADN Digital<br>Blindaje 360</div>
+            <div style="display: flex; flex-direction: column; gap: 5px; margin-top: 18px;">
+              <span style="height: 4px; width: 90%; border-radius: 4px; background: rgba(255,255,255,0.1);"></span>
+              <span style="height: 4px; width: 70%; border-radius: 4px; background: rgba(255,255,255,0.08);"></span>
+              <span style="height: 4px; width: 80%; border-radius: 4px; background: rgba(255,255,255,0.08);"></span>
+              <span style="height: 4px; width: 55%; border-radius: 4px; background: rgba(255,255,255,0.06);"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE FRANJAS -->
+      <sc-for list="{{ franjas }}" as="f" hint-placeholder-count="3">
+        <section style="margin-top: 30px;">
+          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+            <span style="width: 4px; height: 22px; border-radius: 4px; background: {{ f.color }}; box-shadow: 0 0 12px -2px {{ f.color }};"></span>
+            <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: {{ f.labelColor }};">{{ f.label }}</span>
+            <div style="display: flex; align-items: center; gap: 9px;">
+              <div style="width: 90px; height: 5px; border-radius: 5px; background: rgba(255,255,255,0.08); overflow: hidden;"><div style="{{ f.barStyle }}"></div></div>
+              <span style="font-family: 'Space Mono', monospace; font-size: 10px; color: #6f6685;">{{ f.prog }}</span>
+            </div>
+            <span style="flex: 1; height: 1px; background: linear-gradient(90deg, {{ f.lineColor }}, transparent);"></span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;">
+            <sc-for list="{{ f.cards }}" as="c" hint-placeholder-count="4">
+              <div class="mc" style="{{ c.cardStyle }}">
+                <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+                  <div style="{{ c.iconWrap }}">{{ c.icon }}</div>
+                  <div style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 100px; background: {{ c.badgeBg }}; border: 1px solid {{ c.badgeBorder }};">
+                    <span style="{{ c.badgeDot }}"></span>
+                    <span style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.06em; color: {{ c.badgeColor }};">{{ c.badge }}</span>
+                  </div>
+                </div>
+
+                <div style="font-family: 'Satoshi'; font-weight: 700; font-size: 14.5px; line-height: 1.25; margin-top: 14px; color: {{ c.titleColor }};">{{ c.title }}</div>
+                <div style="font-size: 11.5px; line-height: 1.4; color: #8b82a0; margin-top: 6px; text-wrap: pretty;">{{ c.desc }}</div>
+
+                <sc-if value="{{ c.showProgress }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-top: 12px;">
+                    <div style="height: 5px; border-radius: 5px; background: rgba(255,255,255,0.08); overflow: hidden;"><div style="{{ c.progStyle }}"></div></div>
+                  </div>
+                </sc-if>
+
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+                  <sc-if value="{{ c.showMeta }}" hint-placeholder-val="{{ true }}">
+                    <span style="font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.04em; color: {{ c.metaColor }};">{{ c.meta }}</span>
+                  </sc-if>
+                  <sc-if value="{{ c.showFormat }}" hint-placeholder-val="{{ true }}">
+                    <span style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.04em; color: #8b82a0; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">{{ c.format }}</span>
+                  </sc-if>
+                </div>
+
+                <div style="margin-top: 14px;">{{ c.foot }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-for>
+
+      <!-- COMPENDIO FOOTER -->
+      <section style="position: relative; border-radius: 16px; padding: 32px 36px; margin-top: 34px; background: linear-gradient(120deg, rgba(21,21,37,0.7), rgba(13,13,24,0.5)); border: 1px solid rgba(255,255,255,0.07); overflow: hidden; display: grid; grid-template-columns: 1.6fr 1fr; gap: 30px; align-items: center;">
+        <div style="position: absolute; top: -40px; left: 200px; width: 260px; height: 260px; background: radial-gradient(circle, rgba(34,211,238,0.12), transparent 65%); filter: blur(20px); pointer-events: none;"></div>
+        <div style="position: relative;">
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #67e8f9; margin-bottom: 14px;">AL COMPLETAR TU DIGITAL OS</div>
+          <h3 style="font-family: 'Satoshi'; font-weight: 900; font-size: 26px; letter-spacing: -0.02em; margin: 0; color: #fff;">Tu Digital OS completo</h3>
+          <p style="font-size: 14px; line-height: 1.6; color: #a193b8; margin: 12px 0 0; max-width: 560px; text-wrap: pretty;">Al terminar los 3 meses recibirás el compendio consolidado — todos los entregables, plantillas y sistemas operando en tu negocio. Listo para exportar y usar para siempre.</p>
+        </div>
+        <div style="position: relative; border-radius: 13px; padding: 20px; background: rgba(245,158,11,0.05); border: 1px solid rgba(245,158,11,0.2);">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); display: flex; align-items: center; justify-content: center;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <div style="font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.08em; color: #fcd34d; line-height: 1.4;">DISPONIBLE AL FINALIZAR<br>SALES OS</div>
+          </div>
+          <button type="button" style="width: 100%; margin-top: 16px; padding: 11px; border-radius: 10px; background: transparent; border: 1px solid rgba(245,158,11,0.35); color: #fcd34d; font-family: 'Satoshi'; font-weight: 600; font-size: 12.5px; cursor: pointer; transition: background .15s;" style-hover="background: rgba(245,158,11,0.1);">Ver preview del compendio</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  starRef = (el) => { this._star = el; };
+  componentDidMount() {
+    const c = this._star; if (!c) return;
+    const draw = () => {
+      const r = c.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      c.width = r.width * dpr; c.height = r.height * dpr;
+      const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, r.width, r.height);
+      const n = Math.floor(r.width * r.height / 9000);
+      for (let i = 0; i < n; i++) {
+        ctx.beginPath();
+        ctx.arc(Math.random()*r.width, Math.random()*r.height, Math.random()*1+0.2, 0, 6.28);
+        ctx.fillStyle = 'rgba(200,215,255,' + (Math.random()*0.4+0.06) + ')';
+        ctx.fill();
+      }
+    };
+    draw();
+    this._onResize = () => draw();
+    window.addEventListener('resize', this._onResize);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this._onResize); }
+
+  docIcon(color) {
+    return React.createElement('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: color, strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      React.createElement('path', { d: 'M14 3v5h5' }), React.createElement('path', { d: 'M6 3h9l5 5v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z' }));
+  }
+  docCheckIcon(color) {
+    return React.createElement('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: color, strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      React.createElement('path', { d: 'M14 3v5h5' }), React.createElement('path', { d: 'M6 3h9l5 5v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z' }), React.createElement('path', { d: 'm9 15 2 2 4-4' }));
+  }
+  lockDocIcon(color) {
+    return React.createElement('svg', { width: 19, height: 19, viewBox: '0 0 24 24', fill: 'none', stroke: color, strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      React.createElement('rect', { x: 4, y: 11, width: 16, height: 10, rx: 2 }), React.createElement('path', { d: 'M8 11V7a4 4 0 0 1 8 0v4' }));
+  }
+
+  twoBtns() {
+    const b = (label, icon, primary) => React.createElement('button', { type: 'button', style: { flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', padding: '9px 6px', borderRadius: '8px', border: primary ? 'none' : '1px solid rgba(255,255,255,0.12)', background: primary ? 'rgba(132,204,22,0.14)' : 'rgba(255,255,255,0.03)', color: primary ? '#a3e635' : '#c8bedd', fontFamily: "'Space Mono',monospace", fontSize: '9px', letterSpacing: '0.02em', cursor: 'pointer' } }, icon, label);
+    return React.createElement('div', { style: { display: 'flex', gap: '7px' } },
+      b('DESCARGAR', React.createElement('svg', { width: 11, height: 11, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, React.createElement('path', { d: 'M12 3v12M7 11l5 4 5-4M5 21h14' }), ), true),
+      b('VER EN PORTAL', React.createElement('svg', { width: 11, height: 11, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, React.createElement('path', { d: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z' }), React.createElement('circle', { cx: 12, cy: 12, r: 3 })), false));
+  }
+  buildBtn() {
+    return React.createElement('button', { type: 'button', style: { width: '100%', padding: '9px', borderRadius: '9px', border: 'none', background: 'linear-gradient(95deg,#22d3ee,#a855f7)', color: '#fff', fontFamily: "'Satoshi'", fontWeight: 700, fontSize: '12.5px', cursor: 'pointer', boxShadow: '0 8px 20px -8px rgba(34,211,238,0.6)' } }, 'Ver borrador →');
+  }
+  unlockFoot(date) {
+    return React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '7px', fontFamily: "'Space Mono',monospace", fontSize: '10px', letterSpacing: '0.05em', color: '#6f6685', padding: '9px 0' } },
+      React.createElement('svg', { width: 12, height: 12, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, React.createElement('rect', { x: 4, y: 11, width: 16, height: 10, rx: 2 }), React.createElement('path', { d: 'M8 11V7a4 4 0 0 1 8 0v4' })),
+      'SE DESBLOQUEA EL ' + date);
+  }
+
+  card(accent, o) {
+    const state = o.state; // delivered | building | next
+    const building = state === 'building';
+    const delivered = state === 'delivered';
+    const cardStyle = 'position:relative;border-radius:13px;padding:16px;overflow:hidden;background:' +
+      (building ? 'rgba(34,211,238,0.05)' : '#151525') + ';border:1px solid ' +
+      (building ? 'rgba(34,211,238,0.5)' : delivered ? 'rgba(168,85,247,0.14)' : 'rgba(255,255,255,0.06)') + ';' +
+      (building ? 'box-shadow:0 0 0 3px rgba(34,211,238,0.07),0 18px 40px -20px rgba(34,211,238,0.5);' : '') +
+      'opacity:' + (o.opacity || 1) + ';';
+
+    const badgeMap = {
+      delivered: { bg: 'rgba(132,204,22,0.12)', border: 'rgba(132,204,22,0.3)', color: '#a3e635', dot: '', label: 'ENTREGADO ✓' },
+      building: { bg: 'rgba(245,158,11,0.14)', border: 'rgba(245,158,11,0.4)', color: '#fcd34d', dot: 'width:6px;height:6px;border-radius:50%;background:#f59e0b;box-shadow:0 0 6px #f59e0b;animation:pulseAmber 2s ease-in-out infinite;', label: 'EN CONSTRUCCIÓN' },
+      next: { bg: 'rgba(255,255,255,0.04)', border: 'rgba(255,255,255,0.1)', color: '#8b82a0', dot: 'width:6px;height:6px;border-radius:50%;background:#4a4560;', label: 'PRÓXIMO' },
+    };
+    const b = badgeMap[state];
+
+    let icon, iconWrap;
+    if (delivered) { icon = this.docCheckIcon('#a3e635'); iconWrap = 'width:42px;height:42px;border-radius:11px;background:rgba(132,204,22,0.12);border:1px solid rgba(132,204,22,0.3);display:flex;align-items:center;justify-content:center;'; }
+    else if (building) { icon = this.docIcon('#22d3ee'); iconWrap = 'width:42px;height:42px;border-radius:11px;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.35);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px -6px rgba(34,211,238,0.6);'; }
+    else { icon = this.lockDocIcon('#6f6685'); iconWrap = 'width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;'; }
+
+    let foot;
+    if (delivered) foot = this.twoBtns();
+    else if (building) foot = this.buildBtn();
+    else foot = this.unlockFoot(o.unlock);
+
+    return {
+      cardStyle, icon, iconWrap,
+      badgeBg: b.bg, badgeBorder: b.border, badgeColor: b.color, badge: b.label, badgeDot: b.dot,
+      title: o.title, titleColor: (o.opacity && o.opacity < 0.75) ? '#c8bedd' : '#fff',
+      desc: o.desc,
+      showProgress: building, progStyle: 'width:60%;height:100%;border-radius:5px;background:linear-gradient(90deg,#a855f7,#22d3ee);',
+      showMeta: !!o.meta, meta: o.meta, metaColor: delivered ? '#84cc16' : building ? '#fcd34d' : '#6f6685',
+      showFormat: !!o.format, format: o.format || '',
+      foot,
+    };
+  }
+
+  renderVals() {
+    const cC = (o) => this.card('#a855f7', o);
+    const contentCards = [
+      cC({ state: 'delivered', title: 'Diagnóstico y Benchmark', desc: 'Radiografía del punto de partida + análisis de 5 referentes.', meta: 'ENTREGADO EL 15 JUL', format: 'PDF · 24 PÁG' }),
+      cC({ state: 'building', title: 'Guía de ADN digital + perfil optimizado', desc: 'Pilares, narrativa, tono y perfil.', meta: 'ENTREGA: 22 JUL' }),
+      cC({ state: 'next', title: 'Estructura de contenidos + librería de formatos', desc: 'Pilares, categorías y formatos listos para producir.', meta: '', unlock: '29 JUL', opacity: 0.9 }),
+      cC({ state: 'next', title: 'Sistema y flujo de producción semanal', desc: 'El motor repetible de contenido de cada semana.', meta: '', unlock: '05 AGO', opacity: 0.9 }),
+    ];
+
+    const nx = (accent, title, desc, unlock, op) => this.card(accent, { state: 'next', title, desc, unlock, opacity: op, format: 'PDF NATIVO' });
+    const trafficCards = [
+      nx('#22d3ee', 'Diagnóstico y setup Meta optimizado', 'Ecosistema Meta listo para pauta.', '12 AGO', 0.75),
+      nx('#22d3ee', 'Estrategia + creativos aprobados', 'Ángulos y creativos validados.', '19 AGO', 0.75),
+      nx('#22d3ee', 'Campañas activas y trackeadas', 'Campañas corriendo con tracking.', '26 AGO', 0.75),
+      nx('#22d3ee', 'Sistema de optimización y escalamiento', 'Reglas para escalar con criterio.', '02 SEP', 0.75),
+    ];
+    const salesCards = [
+      nx('#f59e0b', 'Diagnóstico del proceso comercial', 'Radiografía del embudo actual.', '09 SEP', 0.65),
+      nx('#f59e0b', 'Ofertas construidas y validadas', 'Ofertas claras e irresistibles.', '16 SEP', 0.65),
+      nx('#f59e0b', 'Protocolo de ventas + scripts', 'Guion comercial replicable.', '23 SEP', 0.65),
+      nx('#f59e0b', 'Sistema comercial completo activado', 'Todo el motor de ventas operando.', '30 SEP', 0.65),
+    ];
+
+    const franjas = [
+      { color: '#a855f7', labelColor: '#c084fc', lineColor: 'rgba(168,85,247,0.4)', label: 'CONTENT OS · MES 01', prog: '1/4', barStyle: 'width:25%;height:100%;border-radius:5px;background:#a855f7;', cards: contentCards },
+      { color: '#22d3ee', labelColor: '#7dd3fc', lineColor: 'rgba(34,211,238,0.35)', label: 'TRAFFIC OS · MES 02', prog: '0/4', barStyle: 'width:0%;height:100%;border-radius:5px;background:#22d3ee;', cards: trafficCards },
+      { color: '#f59e0b', labelColor: '#fcd34d', lineColor: 'rgba(245,158,11,0.35)', label: 'SALES OS · MES 03', prog: '0/4', barStyle: 'width:0%;height:100%;border-radius:5px;background:#f59e0b;', cards: salesCards },
+    ];
+
+    return { starRef: this.starRef, franjas };
+  }
+}
+</script>
+</body>
+</html>

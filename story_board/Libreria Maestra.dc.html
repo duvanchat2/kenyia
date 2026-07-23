@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #050510; }
+  * { box-sizing: border-box; }
+  ::selection { background: rgba(34,211,238,0.3); }
+  a { color: #22d3ee; text-decoration: none; }
+  a:hover { color: #67e8f9; }
+  .navitem:hover { background: rgba(255,255,255,0.035) !important; color: #fff !important; }
+  .navitem:hover svg { opacity: 1 !important; }
+  .mc { transition: transform .15s, border-color .15s; }
+  .mc:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.16) !important; }
+  .chipf:hover { background: rgba(255,255,255,0.06) !important; }
+  .sug:hover { background: rgba(255,255,255,0.04) !important; }
+  .om-scroll::-webkit-scrollbar { width: 8px; }
+  .om-scroll::-webkit-scrollbar-thumb { background: rgba(161,147,184,0.18); border-radius: 8px; }
+  @keyframes reddot { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+</style>
+</helmet>
+<div style="position: fixed; inset: 0; display: flex; background: #050510; font-family: 'Satoshi', sans-serif; color: #fff; overflow: hidden;">
+
+  <!-- SIDEBAR · GESTIÓN -->
+  <aside style="width: 240px; flex: 0 0 240px; height: 100%; background: #0d0d18; border-right: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; padding: 20px 14px;">
+    <div style="padding: 4px 8px 14px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="min-width: 44px; height: 36px; padding: 0 8px; border-radius: 10px; background: linear-gradient(135deg, #22d3ee, #a855f7); display: flex; align-items: center; justify-content: center; font-family: 'Satoshi'; font-weight: 900; font-size: 14px; letter-spacing: -0.02em; color: #050510; box-shadow: 0 4px 16px -4px rgba(34,211,238,0.55), inset 0 1px 0 rgba(255,255,255,0.25);">K&amp;CO</div>
+        <div>
+          <div style="font-family: 'Satoshi'; font-weight: 700; font-size: 14px; line-height: 1; color: #fff;">KENNY&amp;CO</div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #6f6685; margin-top: 3px;">PARTNER MANAGER</div>
+        </div>
+      </div>
+      <div style="display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 4px 10px; border-radius: 100px; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3);">
+        <span style="width: 5px; height: 5px; border-radius: 50%; background: #facc15; box-shadow: 0 0 6px #facc15;"></span>
+        <span style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.12em; color: #c084fc;">GESTIÓN · ADMIN</span>
+      </div>
+    </div>
+    <div style="height: 1px; background: rgba(255,255,255,0.06); margin: 4px 0 14px;"></div>
+    <div style="display: flex; align-items: center; gap: 11px; padding: 8px; border-radius: 10px; background: rgba(255,255,255,0.025); margin-bottom: 12px;">
+      <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #a855f7); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; color: #050510;">K</div>
+      <div style="min-width: 0;">
+        <div style="font-weight: 700; font-size: 13px; color: #fff;">Kenny Barrios</div>
+        <div style="font-size: 11px; color: #a193b8; margin-top: 1px;">Founder · Kenny&amp;Co</div>
+      </div>
+    </div>
+    <nav style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
+      <a href="Clientes.dc.html" class="navitem" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <span style="display: flex; align-items: center; gap: 12px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 10 0v1"/><path d="M16 5a3.5 3.5 0 0 1 0 7M22 20v-1a5 5 0 0 0-4-4.9"/></svg>Ver cartera completa</span>
+        <span style="padding: 1px 8px; border-radius: 100px; background: rgba(255,255,255,0.05); font-family: 'Space Mono', monospace; font-size: 10px; color: #a193b8;">15</span>
+      </a>
+      <div style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.16em; color: #6f6685; padding: 14px 12px 6px;">GESTIÓN</div>
+      <a href="Comando Central.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+        Comando Central
+      </a>
+      <a href="Kanban.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg>
+        Kanban
+      </a>
+      <a href="Calendario Unificado.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>
+        Calendario
+      </a>
+      <a href="Contactos.dc.html" class="navitem" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #a193b8; transition: background .15s, color .15s;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75;"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/></svg>
+        Contactos
+      </a>
+            <a href="#" class="navitem" style="position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #22d3ee; background: rgba(34,211,238,0.08); transition: background .15s, color .15s;">
+        <span style="position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: #22d3ee; box-shadow: 0 0 10px #22d3ee;"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/></svg>
+        Librería Maestra
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #6f6685; transition: background .15s, color .15s;">
+        <span style="display: flex; align-items: center; gap: 12px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Finanzas</span>
+        <span style="padding: 1px 7px; border-radius: 100px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.06em; color: #6f6685;">FASE 2</span>
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #6f6685; transition: background .15s, color .15s;">
+        <span style="display: flex; align-items: center; gap: 12px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6;"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg>Pipeline</span>
+        <span style="padding: 1px 7px; border-radius: 100px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.06em; color: #6f6685;">FASE 2</span>
+      </a>
+      <a href="#" class="navitem" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: #6f6685; transition: background .15s, color .15s;">
+        <span style="display: flex; align-items: center; gap: 12px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6;"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 3h8M9 14h.01M15 14h.01"/></svg>Partner Bot</span>
+        <span style="padding: 1px 7px; border-radius: 100px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.06em; color: #6f6685;">FASE 3</span>
+      </a>
+    </nav>
+    <div style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.1em; color: #4a4560; padding: 8px 12px 2px;">v1.0 · KENNY&amp;CO OS</div>
+  </aside>
+
+  <!-- MAIN -->
+  <div style="flex: 1; height: 100%; display: flex; flex-direction: column; min-width: 0;">
+    <header style="height: 56px; flex: 0 0 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.06); background: #0a0a14;">
+      <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #a193b8;">GESTIÓN <span style="color:#4a4560;">·</span> LIBRERÍA MAESTRA</div>
+      <div style="display: flex; align-items: center; gap: 9px; padding: 8px 14px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); color: #6f6685; font-size: 12.5px; width: 300px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        Búsqueda rápida…
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <button type="button" style="position: relative; width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); color: #a193b8; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5Z"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>
+          <span style="position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #ef4444; border: 1.5px solid #0a0a14;"></span>
+        </button>
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #a855f7); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; color: #050510;">K</div>
+      </div>
+    </header>
+
+    <main class="om-scroll" style="flex: 1; overflow-y: auto; padding: 20px 24px 30px;">
+
+      <!-- Context bar -->
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 16px;">
+        <div>
+          <h1 style="font-family: 'Satoshi'; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; margin: 0; color: #fff;">Librería Maestra Kenny&amp;Co</h1>
+          <div style="font-size: 12.5px; color: #a193b8; margin-top: 3px;">168 activos · 15 en producción · 12 versiones nuevas este mes</div>
+        </div>
+        <div style="display: flex; gap: 9px;">
+          <button type="button" style="padding: 9px 14px; border-radius: 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 12.5px; cursor: pointer;" style-hover="background: rgba(255,255,255,0.08);">Importar</button>
+          <button type="button" style="padding: 9px 14px; border-radius: 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 12.5px; cursor: pointer;" style-hover="background: rgba(255,255,255,0.08);">Exportar</button>
+          <button type="button" style="display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 9px; border: none; background: linear-gradient(95deg, #22d3ee, #0ea5b7); color: #052028; font-family: 'Satoshi'; font-weight: 700; font-size: 12.5px; cursor: pointer; box-shadow: 0 8px 20px -10px rgba(34,211,238,0.6);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo activo <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start;">
+        <div>
+          <!-- SEARCH HERO -->
+          <section style="position: relative;">
+            <div onClick="{{ toggleSearch }}" style="display: flex; align-items: center; gap: 18px; border-radius: 16px; padding: 28px 32px; background: #0d0d18; border: 1px solid rgba(34,211,238,0.2); cursor: text; box-shadow: 0 0 0 1px rgba(34,211,238,0.05);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto;"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+              <span style="font-family: 'Satoshi'; font-weight: 500; font-size: 17px; color: #6f6685;">Buscar en toda la librería… prueba: 'ADN marca', 'campañas Meta', 'protocolo ventas'</span>
+              <span style="margin-left: auto; font-family: 'Space Mono', monospace; font-size: 10px; color: #4a4560; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 4px 9px; flex: 0 0 auto;">⌘K</span>
+            </div>
+
+            <sc-if value="{{ searchOpen }}" hint-placeholder-val="{{ true }}">
+              <div style="position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin-top: 8px; border-radius: 14px; padding: 8px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 30px 70px -20px rgba(0,0,0,0.7);">
+                <div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.12em; color: #6f6685; padding: 10px 12px 6px;">MÁS USADOS</div>
+                <sc-for list="{{ sugTop }}" as="s" hint-placeholder-count="3">
+                  <div class="sug" style="display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: 9px; cursor: pointer; transition: background .15s;">
+                    <div style="width: 26px; height: 26px; border-radius: 7px; background: {{ s.iconBg }}; display: flex; align-items: center; justify-content: center;">{{ s.icon }}</div>
+                    <span style="font-size: 13px; color: #e6e0f0; flex: 1;">{{ s.name }}</span>
+                    <span style="font-family: 'Space Mono', monospace; font-size: 9px; color: #6f6685;">{{ s.note }}</span>
+                  </div>
+                </sc-for>
+                <div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.12em; color: #6f6685; padding: 12px 12px 6px;">RECIENTES</div>
+                <sc-for list="{{ sugRecent }}" as="s" hint-placeholder-count="3">
+                  <div class="sug" style="display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: 9px; cursor: pointer; transition: background .15s;">
+                    <div style="width: 26px; height: 26px; border-radius: 7px; background: {{ s.iconBg }}; display: flex; align-items: center; justify-content: center;">{{ s.icon }}</div>
+                    <span style="font-size: 13px; color: #e6e0f0; flex: 1;">{{ s.name }}</span>
+                    <span style="font-family: 'Space Mono', monospace; font-size: 9px; color: #6f6685;">{{ s.note }}</span>
+                  </div>
+                </sc-for>
+                <div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.12em; color: #6f6685; padding: 12px 12px 6px;">BÚSQUEDAS RÁPIDAS</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 12px 10px;">
+                  <sc-for list="{{ quickSearches }}" as="q" hint-placeholder-count="4">
+                    <span class="sug" style="padding: 6px 12px; border-radius: 100px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: #c8bedd; cursor: pointer; transition: background .15s;">{{ q }}</span>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+          </section>
+
+          <!-- ÁREAS (primary nav) -->
+          <section style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px;">
+            <button type="button" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.4); color: #22d3ee; font-family: 'Satoshi'; font-weight: 600; font-size: 13px; cursor: pointer;"><span style="width:9px;height:9px;border-radius:50%;background:#22d3ee;"></span>Todas <span style="font-family:'Space Mono';font-size:10px;opacity:.7;">168</span></button>
+            <sc-for list="{{ areas }}" as="a" hint-placeholder-count="7">
+              <button type="button" class="chipf" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 13px; cursor: pointer; transition: background .15s;"><span style="width:9px;height:9px;border-radius:50%;background:{{ a.color }};"></span>{{ a.label }} <span style="font-family:'Space Mono';font-size:10px;color:#6f6685;">{{ a.count }}</span></button>
+            </sc-for>
+          </section>
+
+          <!-- Secondary filters (por tipo) -->
+          <section style="display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+            <span style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #6f6685;">TIPO</span>
+            <sc-for list="{{ typeFilters }}" as="t" hint-placeholder-count="7">
+              <button type="button" class="chipf" style="display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); color: #a193b8; font-family: 'Satoshi'; font-weight: 500; font-size: 11.5px; cursor: pointer; transition: background .15s;">{{ t.icon }}{{ t.label }}</button>
+            </sc-for>
+          </section>
+
+          <!-- Tertiary filters -->
+          <section style="display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+            <button type="button" class="chipf" style="padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 11.5px; cursor: pointer; transition: background .15s;">Publicado</button>
+            <button type="button" class="chipf" style="padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 11.5px; cursor: pointer; transition: background .15s;">Borrador</button>
+            <button type="button" class="chipf" style="padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 11.5px; cursor: pointer; transition: background .15s;">En revisión</button>
+            <button type="button" class="chipf" style="padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 11.5px; cursor: pointer; transition: background .15s;">Archivado</button>
+            <div style="margin-left: auto; display: flex; align-items: center; gap: 8px;">
+              <button type="button" class="chipf" style="display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); color: #a193b8; font-family: 'Satoshi'; font-weight: 500; font-size: 11.5px; cursor: pointer; transition: background .15s;">Recientes <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div style="display: flex; padding: 3px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+                <button type="button" style="padding: 5px 11px; border-radius: 6px; background: rgba(34,211,238,0.14); border: none; color: #22d3ee; font-family: 'Space Mono', monospace; font-size: 9px; cursor: pointer;">GRID</button>
+                <button type="button" style="padding: 5px 11px; border-radius: 6px; background: transparent; border: none; color: #6f6685; font-family: 'Space Mono', monospace; font-size: 9px; cursor: pointer;">LISTA</button>
+                <button type="button" style="padding: 5px 11px; border-radius: 6px; background: transparent; border: none; color: #6f6685; font-family: 'Space Mono', monospace; font-size: 9px; cursor: pointer;">TABLA</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Franjas por área -->
+          <sc-for list="{{ franjas }}" as="f" hint-placeholder-count="3">
+            <section style="margin-top: 24px;">
+              <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
+                <span style="width: 4px; height: 20px; border-radius: 4px; background: {{ f.color }}; box-shadow: 0 0 12px -2px {{ f.color }};"></span>
+                <span style="font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; color: {{ f.labelColor }};">{{ f.label }}</span>
+                <span style="flex: 1; height: 1px; background: linear-gradient(90deg, {{ f.lineColor }}, transparent);"></span>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+                <sc-for list="{{ f.cards }}" as="c" hint-placeholder-count="4">
+                  <sc-if value="{{ c.isSeeAll }}" hint-placeholder-val="{{ false }}">
+                    <a href="#" class="mc" style="display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 12px; padding: 16px; min-height: 160px; background: rgba(255,255,255,0.015); border: 1px dashed rgba(255,255,255,0.14); font-family: 'Satoshi'; font-weight: 600; font-size: 12.5px; color: {{ c.color }}; line-height: 1.35;">{{ c.text }}</a>
+                  </sc-if>
+                  <sc-if value="{{ c.isAsset }}" hint-placeholder-val="{{ true }}">
+                    <div class="mc" style="{{ c.cardStyle }}">
+                      <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                        <span style="font-family: 'Space Mono', monospace; font-size: 7.5px; letter-spacing: 0.06em; color: #a193b8; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">{{ c.type }}</span>
+                        <span style="{{ c.stateStyle }}">{{ c.state }}</span>
+                      </div>
+                      <sc-if value="{{ c.showBadge }}" hint-placeholder-val="{{ false }}">
+                        <span style="display: inline-block; margin-top: 8px; font-family: 'Space Mono', monospace; font-size: 7.5px; letter-spacing: 0.05em; color: {{ c.badgeColor }}; padding: 2px 7px; border-radius: 100px; background: {{ c.badgeBg }}; border: 1px solid {{ c.badgeBd }};">{{ c.badge }}</span>
+                      </sc-if>
+                      <div style="font-family: 'Satoshi'; font-weight: 700; font-size: 13.5px; line-height: 1.25; margin-top: 11px; color: #fff;">{{ c.title }}</div>
+                      <div style="font-size: 11px; line-height: 1.4; color: #8b82a0; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ c.desc }}</div>
+                      <div style="font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.04em; color: #6f6685; margin-top: 10px;">{{ c.meta }}</div>
+                      <div style="display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.05);">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+                        <span style="font-size: 11px; color: #c8bedd; font-weight: 600;">{{ c.rating }}</span>
+                        <span style="font-size: 10.5px; color: #6f6685;">· {{ c.uses }}</span>
+                      </div>
+                      <div style="display: flex; gap: 6px; margin-top: 12px;">
+                        <button type="button" style="flex: 1; padding: 7px; border-radius: 7px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 11px; cursor: pointer;">Ver</button>
+                        <button type="button" style="flex: 1.3; padding: 7px; border-radius: 7px; border: none; background: rgba(34,211,238,0.14); color: #22d3ee; font-family: 'Satoshi'; font-weight: 600; font-size: 11px; cursor: pointer;">Asignar</button>
+                      </div>
+                    </div>
+                  </sc-if>
+                </sc-for>
+              </div>
+            </section>
+          </sc-for>
+
+          <button type="button" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 18px; padding: 13px; border-radius: 11px; background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.14); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 13px; cursor: pointer;" style-hover="background: rgba(255,255,255,0.06);">Ver áreas restantes (Operación · Estrategia · Visión · Finanzas) <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+
+          <!-- Activos frescos -->
+          <section style="position: relative; border-radius: 14px; padding: 20px 22px; background: linear-gradient(120deg, rgba(132,204,22,0.06), #0d0d18 55%); border: 1px solid rgba(132,204,22,0.2); margin-top: 24px; overflow: hidden;">
+            <span style="position: absolute; left: 0; top: 20px; bottom: 20px; width: 3px; border-radius: 3px; background: #84cc16; box-shadow: 0 0 12px -1px #84cc16;"></span>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+              <div>
+                <div style="font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #a3e635; margin-bottom: 6px;">NUEVOS Y ACTUALIZADOS · ÚLTIMA SEMANA</div>
+                <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 16px; margin: 0; color: #fff;">Activos frescos</h3>
+              </div>
+              <a href="#" style="font-size: 12.5px; font-weight: 600;">Ver todos →</a>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+              <sc-for list="{{ freshAssets }}" as="a" hint-placeholder-count="3">
+                <div class="mc" style="border-radius: 12px; padding: 16px; background: #151525; border: 1px solid {{ a.border }};">
+                  <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+                    <div style="width: 38px; height: 38px; border-radius: 10px; background: {{ a.iconBg }}; border: 1px solid {{ a.iconBd }}; display: flex; align-items: center; justify-content: center;">{{ a.icon }}</div>
+                    <span style="{{ a.tagStyle }}">{{ a.tag }}</span>
+                  </div>
+                  <div style="font-family: 'Satoshi'; font-weight: 700; font-size: 14px; line-height: 1.25; margin-top: 12px; color: #fff;">{{ a.title }}</div>
+                  <div style="font-size: 11.5px; line-height: 1.4; color: #8b82a0; margin-top: 6px;">{{ a.desc }}</div>
+                  <div style="font-size: 10.5px; color: #6f6685; margin-top: 10px; line-height: 1.4;">{{ a.footer }}</div>
+                  <div style="display: flex; gap: 6px; margin-top: 12px;">
+                    <button type="button" style="flex: 1; padding: 7px; border-radius: 7px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 11px; cursor: pointer;">Ver</button>
+                    <button type="button" style="flex: 1; padding: 7px; border-radius: 7px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #c8bedd; font-family: 'Satoshi'; font-weight: 500; font-size: 11px; cursor: pointer;">Editar</button>
+                    <button type="button" style="flex: 1.4; padding: 7px; border-radius: 7px; border: none; background: rgba(34,211,238,0.14); color: #22d3ee; font-family: 'Satoshi'; font-weight: 600; font-size: 11px; cursor: pointer;">{{ a.cta }}</button>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <!-- Requieren revisión -->
+          <section style="position: relative; border-radius: 14px; padding: 20px 22px; background: linear-gradient(120deg, rgba(245,158,11,0.05), #0d0d18 55%); border: 1px solid rgba(245,158,11,0.22); margin-top: 16px; overflow: hidden;">
+            <span style="position: absolute; left: 0; top: 20px; bottom: 20px; width: 3px; border-radius: 3px; background: #f59e0b; box-shadow: 0 0 12px -1px #f59e0b;"></span>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; animation: reddot 1.6s ease-in-out infinite;"></span>
+              <span style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #fcd34d;">REQUIEREN REVISIÓN · 7 ACTIVOS</span>
+            </div>
+            <div style="font-size: 12px; color: #a193b8; margin-bottom: 16px;">Sin actualizar en 90+ días · Verificar vigencia</div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+              <sc-for list="{{ reviewAssets }}" as="r" hint-placeholder-count="3">
+                <div style="border-radius: 12px; padding: 16px; background: #151525; border: 1px solid rgba(245,158,11,0.18);">
+                  <div style="font-family: 'Satoshi'; font-weight: 700; font-size: 13px; line-height: 1.3; color: #fff;">{{ r.title }}</div>
+                  <div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.04em; color: #fcd34d; margin-top: 8px;">{{ r.age }}</div>
+                  <div style="display: flex; gap: 6px; margin-top: 12px;">
+                    <button type="button" style="flex: 1; padding: 7px; border-radius: 7px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); color: #fcd34d; font-family: 'Satoshi'; font-weight: 600; font-size: 11px; cursor: pointer;">Revisar</button>
+                    <button type="button" style="flex: 1; padding: 7px; border-radius: 7px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: #8b82a0; font-family: 'Satoshi'; font-weight: 500; font-size: 11px; cursor: pointer;">Archivar</button>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+
+        <!-- Panel lateral -->
+        <aside style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- Composición -->
+          <div style="border-radius: 13px; padding: 20px 18px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06);">
+            <div style="margin-bottom: 18px;">
+              <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 15px; margin: 0; color: #fff;">Composición</h3>
+              <div style="font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.08em; color: #6f6685; margin-top: 4px;">168 ACTIVOS TOTALES</div>
+            </div>
+            <div style="display: flex; justify-content: center; margin-bottom: 18px;">
+              <div style="position: relative; width: 132px; height: 132px;">
+                <svg width="132" height="132" viewBox="0 0 132 132" style="transform: rotate(-90deg);">
+                  <sc-for list="{{ compSegments }}" as="s" hint-placeholder-count="7">
+                    <circle cx="66" cy="66" r="54" fill="none" stroke="{{ s.color }}" stroke-width="14" stroke-dasharray="{{ s.dash }}" stroke-dashoffset="{{ s.offset }}"></circle>
+                  </sc-for>
+                </svg>
+                <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;"><span style="font-family: 'Satoshi'; font-weight: 900; font-size: 30px; color: #fff; line-height: 1;">168</span><span style="font-family: 'Space Mono', monospace; font-size: 8px; color: #6f6685; margin-top: 4px;">activos</span></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <sc-for list="{{ areas }}" as="a" hint-placeholder-count="7">
+                <div class="sug" style="display: flex; align-items: center; gap: 9px; padding: 7px 8px; border-radius: 8px; transition: background .15s;">
+                  <span style="width: 9px; height: 9px; border-radius: 3px; background: {{ a.color }};"></span>
+                  <span style="font-size: 12px; color: #c8bedd; flex: 1;">{{ a.label }}</span>
+                  <span style="font-family: 'Space Mono', monospace; font-size: 9.5px; color: #a193b8;">{{ a.count }}</span>
+                  <span style="font-family: 'Space Mono', monospace; font-size: 9.5px; color: #6f6685; width: 30px; text-align: right;">{{ a.pct }}%</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- Próximos SOP's -->
+          <div style="border-radius: 13px; padding: 20px 18px; background: #0d0d18; border: 1px solid rgba(255,255,255,0.06);">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 16px;">
+              <div>
+                <h3 style="font-family: 'Satoshi'; font-weight: 700; font-size: 15px; margin: 0; color: #fff;">Próximos SOP's</h3>
+                <div style="font-size: 11.5px; color: #a193b8; margin-top: 4px;">12 pendientes · 6 prioritarios</div>
+              </div>
+              <button type="button" style="flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.3); color: #22d3ee; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <sc-for list="{{ nextSops }}" as="s" hint-placeholder-count="6">
+                <div class="sug" style="display: flex; align-items: flex-start; gap: 11px; padding: 10px 8px; border-radius: 9px; transition: background .15s;">
+                  <span style="flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; border-radius: 6px; background: transparent; border: 1.5px solid rgba(34,211,238,0.5);"></span>
+                  <div style="min-width: 0; flex: 1;">
+                    <div style="font-size: 12.5px; font-weight: 600; color: #e6e0f0; line-height: 1.3;">{{ s.title }}</div>
+                    <div style="display: flex; align-items: center; gap: 7px; margin-top: 4px;">
+                      <span style="width: 6px; height: 6px; border-radius: 50%; background: {{ s.dot }};"></span>
+                      <span style="font-family: 'Space Mono', monospace; font-size: 8.5px; letter-spacing: 0.03em; color: #6f6685;">{{ s.meta }}</span>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <button type="button" style="display: flex; align-items: center; gap: 7px; margin-top: 10px; padding: 8px; background: transparent; border: none; color: #a193b8; font-family: 'Satoshi'; font-weight: 500; font-size: 12px; cursor: pointer;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>Ver 6 pendientes más</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = { searchOpen: true };
+
+  ic(kind, color, size) {
+    size = size || 16;
+    const P = {
+      sop: '<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+      framework: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+      prompt: '<path d="M12 3 13.9 8.1 19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/>',
+      plantilla: '<path d="M14 3v5h5"/><path d="M6 3h9l5 5v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/>',
+      checklist: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/>',
+      guion: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8"/>',
+      calendario: '<rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/>',
+    };
+    return React.createElement('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: color, strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[kind] } });
+  }
+
+  renderVals() {
+    const areas = [
+      { label: 'Contenido', count: 42, pct: 25, color: '#a855f7' },
+      { label: 'Tráfico', count: 28, pct: 17, color: '#22d3ee' },
+      { label: 'Venta', count: 24, pct: 14, color: '#f59e0b' },
+      { label: 'Operación', count: 22, pct: 13, color: '#10b981' },
+      { label: 'Estrategia', count: 18, pct: 11, color: '#ec4899' },
+      { label: 'Visión', count: 14, pct: 8, color: '#eab308' },
+      { label: 'Finanzas', count: 20, pct: 12, color: '#84cc16' },
+    ];
+
+    const C = 2 * Math.PI * 54; // circumference r=54
+    let acc = 0;
+    const compSegments = areas.map(a => {
+      const len = (a.count / 168) * C;
+      const gap = 2;
+      const seg = { color: a.color, dash: (len - gap).toFixed(1) + ' ' + (C - len + gap).toFixed(1), offset: (-acc).toFixed(1) };
+      acc += len;
+      return seg;
+    });
+
+    const nextSops = [
+      { title: "SOP · Estructura campañas B2B", meta: 'TRÁFICO · Kenny · Hace 2d', dot: '#22d3ee' },
+      { title: 'Framework · Análisis creativos Meta', meta: 'TRÁFICO · Kenny · Hace 3d', dot: '#22d3ee' },
+      { title: 'Guion · Objeciones en cierre premium', meta: 'VENTA · K4 · Hace 1d', dot: '#f59e0b' },
+      { title: 'Plantilla · Propuesta comercial nivel 3', meta: 'VENTA · Kenny · Hace 5d', dot: '#f59e0b' },
+      { title: 'SOP · Cierre facturación mensual', meta: 'FINANZAS · Kenny · Hace 1w', dot: '#84cc16' },
+      { title: 'Prompt · Análisis P&L cliente', meta: 'FINANZAS · K3 · Hace 4d', dot: '#84cc16' },
+    ];
+
+    const typeFilters = [
+      { label: 'SOP', icon: this.ic('sop', '#a193b8', 13) },
+      { label: 'Plantilla', icon: this.ic('plantilla', '#a193b8', 13) },
+      { label: 'Framework', icon: this.ic('framework', '#a193b8', 13) },
+      { label: 'Prompt IA', icon: this.ic('prompt', '#a193b8', 13) },
+      { label: 'Checklist', icon: this.ic('checklist', '#a193b8', 13) },
+      { label: 'Guion', icon: this.ic('guion', '#a193b8', 13) },
+      { label: 'Calendario', icon: this.ic('calendario', '#a193b8', 13) },
+    ];
+
+    const sugTop = [
+      { name: 'Framework ADN Marca', note: '47 usos', icon: this.ic('framework', '#c084fc', 15), iconBg: 'rgba(168,85,247,0.13)' },
+      { name: 'Plantilla Bio + Perfil', note: '42 usos', icon: this.ic('plantilla', '#67e8f9', 15), iconBg: 'rgba(34,211,238,0.13)' },
+      { name: 'Prompt Mensajes centrales', note: '32 usos', icon: this.ic('prompt', '#f9a8d4', 15), iconBg: 'rgba(236,72,153,0.13)' },
+    ];
+    const sugRecent = [
+      { name: 'SOP Set Up Digital V3', note: 'Hace 2h', icon: this.ic('sop', '#c084fc', 15), iconBg: 'rgba(168,85,247,0.13)' },
+      { name: 'Framework Decisiones 2×2', note: 'Ayer', icon: this.ic('framework', '#34d399', 15), iconBg: 'rgba(16,185,129,0.13)' },
+      { name: 'Prompt Análisis competencia', note: 'Hace 3d', icon: this.ic('prompt', '#f9a8d4', 15), iconBg: 'rgba(236,72,153,0.13)' },
+    ];
+    const quickSearches = ['Todo lo de Blindaje 360', 'Recursos sin asignar', 'Actualizados este mes', 'Requieren revisión'];
+
+    const stMap = {
+      pub: 'background:rgba(132,204,22,0.1);border:1px solid rgba(132,204,22,0.28);color:#a3e635;',
+      draft: 'background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.3);color:#67e8f9;',
+    };
+    const asset = (o) => ({
+      isAsset: true, isSeeAll: false,
+      cardStyle: 'border-radius: 12px; padding: 15px; background: #151525; border: 1px solid ' + (o.highlight ? 'rgba(34,211,238,0.3)' : 'rgba(255,255,255,0.06)') + ';',
+      type: o.type, state: o.state, stateStyle: 'font-family:\'Space Mono\',monospace;font-size:7.5px;letter-spacing:0.05em;padding:3px 8px;border-radius:6px;' + stMap[o.stKind || 'pub'],
+      showBadge: !!o.badge, badge: o.badge || '',
+      badgeColor: o.badgeKind === 'new' ? '#67e8f9' : '#a3e635',
+      badgeBg: o.badgeKind === 'new' ? 'rgba(34,211,238,0.12)' : 'rgba(132,204,22,0.12)',
+      badgeBd: o.badgeKind === 'new' ? 'rgba(34,211,238,0.35)' : 'rgba(132,204,22,0.35)',
+      title: o.title, desc: o.desc, meta: o.meta, rating: o.rating, uses: o.uses,
+    });
+    const seeAll = (text, color) => ({ isSeeAll: true, isAsset: false, text, color });
+
+    const franjas = [
+      {
+        color: '#a855f7', labelColor: '#c084fc', lineColor: 'rgba(168,85,247,0.4)', label: 'CONTENIDO · 42 ACTIVOS',
+        cards: [
+          asset({ type: 'FRAMEWORK', state: 'PUBLICADO V2', highlight: true, badge: 'MÁS ASIGNADO', title: 'Framework · ADN Marca en 5 pilares', desc: 'El sistema para definir pilares, tono y propuesta de valor.', meta: 'CONTENT OS · 8 SECCIONES', rating: '4.9', uses: '47 usos' }),
+          asset({ type: 'PLANTILLA', state: 'PUBLICADO V2', title: 'Plantilla · Bio y destacadas', desc: 'Estructura probada para perfiles que convierten.', meta: 'EDITABLE · CONTENT OS', rating: '4.9', uses: '42 usos' }),
+          asset({ type: 'SOP', state: 'PUBLICADO V3', badge: 'RECIÉN ACTUALIZADO', badgeKind: 'new', title: 'SOP · Set Up Digital y ADN', desc: 'Guía técnica completa para instalar el ADN de marca.', meta: '12 PASOS · 45 MIN', rating: '4.8', uses: '15 usos' }),
+          seeAll('Ver 38 activos más de Contenido →', '#c084fc'),
+        ],
+      },
+      {
+        color: '#22d3ee', labelColor: '#7dd3fc', lineColor: 'rgba(34,211,238,0.35)', label: 'TRÁFICO · 28 ACTIVOS',
+        cards: [
+          asset({ type: 'FRAMEWORK', state: 'PUBLICADO V1', title: 'Framework · Embudo de conversión digital', desc: 'De desconocido a cliente en etapas claras.', meta: 'TRAFFIC OS', rating: '4.7', uses: '22 usos' }),
+          asset({ type: 'SOP', state: 'PUBLICADO V1', title: 'SOP · Setup de píxel + eventos custom', desc: 'Configuración de tracking sin margen de error.', meta: 'TRAFFIC OS · 9 PASOS', rating: '4.5', uses: '8 usos' }),
+          asset({ type: 'PLANTILLA', state: 'PUBLICADO V1', title: 'Plantilla · Estructura de campañas Meta', desc: 'El esqueleto de campañas listo para escalar.', meta: 'TRAFFIC OS', rating: '4.6', uses: '18 usos' }),
+          seeAll('Ver 25 activos más de Tráfico →', '#7dd3fc'),
+        ],
+      },
+      {
+        color: '#f59e0b', labelColor: '#fcd34d', lineColor: 'rgba(245,158,11,0.35)', label: 'VENTA · 24 ACTIVOS',
+        cards: [
+          asset({ type: 'FRAMEWORK', state: 'PUBLICADO V1', title: 'Framework · Diagnóstico comercial 6D', desc: 'Radiografía completa del proceso de ventas.', meta: 'SALES OS', rating: '4.8', uses: '15 usos' }),
+          asset({ type: 'PLANTILLA', state: 'PUBLICADO V1', title: 'Plantilla · Oferta irresistible', desc: 'La estructura de una oferta que no se rechaza.', meta: 'SALES OS', rating: '4.7', uses: '12 usos' }),
+          asset({ type: 'GUION', state: 'PUBLICADO V2', title: 'Guion · Protocolo de ventas + objeciones', desc: 'Guion comercial con respuestas a cada objeción.', meta: 'SALES OS', rating: '4.9', uses: '18 usos' }),
+          seeAll('Ver 21 activos más de Venta →', '#fcd34d'),
+        ],
+      },
+    ];
+
+    const tagStyle = (kind) => {
+      const m = { fresh: 'background:rgba(132,204,22,0.12);border:1px solid rgba(132,204,22,0.35);color:#a3e635;', new: 'background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.35);color:#67e8f9;', v2: 'background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.35);color:#c084fc;' };
+      return 'font-family:\'Space Mono\',monospace;font-size:7.5px;letter-spacing:0.05em;padding:3px 8px;border-radius:100px;' + m[kind];
+    };
+    const freshAssets = [
+      { icon: this.ic('sop', '#c084fc', 18), iconBg: 'rgba(168,85,247,0.13)', iconBd: 'rgba(168,85,247,0.32)', border: 'rgba(132,204,22,0.4)', tag: 'NUEVA VERSIÓN V3', tagStyle: tagStyle('fresh'), title: 'SOP · Set Up Digital y ADN', desc: 'Guía técnica completa del ADN de marca.', footer: 'Actualizado por Kenny · Hace 2h · 8 clientes', cta: 'Asignar' },
+      { icon: this.ic('framework', '#34d399', 18), iconBg: 'rgba(16,185,129,0.13)', iconBd: 'rgba(16,185,129,0.32)', border: 'rgba(255,255,255,0.06)', tag: 'NUEVO', tagStyle: tagStyle('new'), title: 'Framework · Decisiones 2×2', desc: 'Sistema visual para decisiones difíciles.', footer: 'Creado por K1 · Ayer · Pendiente asignación', cta: 'Publicar' },
+      { icon: this.ic('prompt', '#f9a8d4', 18), iconBg: 'rgba(236,72,153,0.13)', iconBd: 'rgba(236,72,153,0.32)', border: 'rgba(255,255,255,0.06)', tag: 'ACTUALIZADO V2', tagStyle: tagStyle('v2'), title: 'Prompt · Mensajes centrales', desc: 'Descubre la idea fuerza de la marca con IA.', footer: 'Actualizado por Kenny · Hace 3 días · 6 clientes', cta: 'Duplicar' },
+    ];
+
+    const reviewAssets = [
+      { title: 'SOP · Setup de píxel + eventos custom', age: 'ÚLTIMA ACTUALIZACIÓN · HACE 4 MESES' },
+      { title: 'Framework · Diagnóstico comercial', age: 'ÚLTIMA ACTUALIZACIÓN · HACE 5 MESES' },
+      { title: 'Plantilla · Estructura de campañas V1', age: 'ÚLTIMA ACTUALIZACIÓN · HACE 6 MESES' },
+    ];
+
+    const bar = (pct, color) => 'width: ' + pct + '%; height: 100%; border-radius: 5px; background: ' + color + ';';
+    const topUsed = [
+      { name: 'Framework ADN Marca', uses: '47', bar: bar(100, '#a855f7') },
+      { name: 'Plantilla Bio + Perfil', uses: '42', bar: bar(89, '#22d3ee') },
+      { name: 'Prompt Mensajes centrales', uses: '32', bar: bar(68, '#ec4899') },
+      { name: 'Plantilla Cronograma', uses: '28', bar: bar(60, '#22d3ee') },
+      { name: 'SOP Diagnóstico', uses: '15', bar: bar(32, '#a855f7') },
+    ];
+
+    const av = (l, bg, txt) => ({ avatar: l, avatarBg: bg, avatarText: txt });
+    const K = av('K', 'linear-gradient(135deg,#22d3ee,#a855f7)', '#050510');
+    const K1 = av('K1', 'linear-gradient(135deg,#a855f7,#7c3aed)', '#fff');
+    const K2 = av('K2', 'linear-gradient(135deg,#10b981,#059669)', '#fff');
+    const K3 = av('K3', 'linear-gradient(135deg,#f59e0b,#d97706)', '#fff');
+    const activity = [
+      { ...K, text: 'Creó SOP Set Up Digital V3', time: 'Hace 2h' },
+      { ...K1, text: 'Asignó Framework ADN a Cliente 8', time: 'Hace 5h' },
+      { ...K2, text: 'Creó Guion de venta V2', time: 'Hace 1d' },
+      { ...K3, text: 'Duplicó Calendario Editorial', time: 'Hace 2d' },
+      { ...K, text: 'Asignó Prompt Análisis a Blindaje 360', time: 'Hace 3d' },
+    ];
+
+    return {
+      searchOpen: this.state.searchOpen,
+      toggleSearch: () => this.setState(s => ({ searchOpen: !s.searchOpen })),
+      areas, typeFilters, sugTop, sugRecent, quickSearches,
+      franjas, freshAssets, reviewAssets, compSegments, nextSops,
+    };
+  }
+}
+</script>
+</body>
+</html>

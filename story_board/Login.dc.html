@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #050510; }
+  * { box-sizing: border-box; }
+  ::selection { background: rgba(34,211,238,0.3); }
+  a { color: #22d3ee; text-decoration: none; }
+  a:hover { color: #67e8f9; }
+  @keyframes floatGlowA { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(4%,3%) scale(1.08); } }
+  @keyframes floatGlowB { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-4%,-3%) scale(1.1); } }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes brandIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+<div style="position: fixed; inset: 0; background: #050510; font-family: 'Satoshi', sans-serif; overflow: hidden; color: #fff;">
+
+  <canvas ref="{{ starRef }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; pointer-events: none;"></canvas>
+
+  <div style="position: absolute; top: -18%; left: -12%; width: 780px; height: 780px; background: radial-gradient(circle, rgba(168,85,247,0.22), rgba(168,85,247,0) 62%); filter: blur(30px); animation: floatGlowA 18s ease-in-out infinite; pointer-events: none;"></div>
+  <div style="position: absolute; bottom: -22%; right: -10%; width: 820px; height: 820px; background: radial-gradient(circle, rgba(34,211,238,0.2), rgba(34,211,238,0) 62%); filter: blur(30px); animation: floatGlowB 22s ease-in-out infinite; pointer-events: none;"></div>
+  <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 120% 80% at 50% 120%, rgba(5,5,16,0), rgba(5,5,16,0.7)); pointer-events: none;"></div>
+
+  <div style="position: relative; height: 100%; display: grid; grid-template-columns: 58fr 42fr; align-items: center;">
+
+    <!-- LEFT · Branding -->
+    <div style="position: relative; padding: 0 clamp(48px, 7vw, 120px); animation: brandIn 0.9s cubic-bezier(.2,.7,.2,1) both;">
+      <div style="position: absolute; top: 44px; left: clamp(40px,6vw,96px); width: 46px; height: 46px; border-left: 1.5px solid rgba(161,147,184,0.4); border-top: 1.5px solid rgba(161,147,184,0.4);"></div>
+      <div style="position: absolute; bottom: 44px; left: clamp(40px,6vw,96px); width: 46px; height: 46px; border-left: 1.5px solid rgba(161,147,184,0.4); border-bottom: 1.5px solid rgba(161,147,184,0.4);"></div>
+
+      <div style="display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border: 1px solid rgba(34,211,238,0.25); border-radius: 100px; background: rgba(34,211,238,0.04); margin-bottom: 34px;">
+        <span style="width: 7px; height: 7px; border-radius: 50%; background: #84cc16; box-shadow: 0 0 10px #84cc16;"></span>
+        <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.22em; color: #a193b8;">INSTANCIA · ONLINE</span>
+      </div>
+
+      <h1 style="font-family: 'Satoshi', sans-serif; font-weight: 900; font-size: clamp(52px, 6vw, 92px); line-height: 0.92; letter-spacing: -0.03em; margin: 0; color: #fff;">KENNY&amp;CO</h1>
+
+      <div style="font-family: 'Satoshi', sans-serif; font-weight: 500; font-size: clamp(26px, 2.9vw, 42px); letter-spacing: -0.01em; margin-top: 8px; background: linear-gradient(90deg, #ffffff 40%, #67e8f9); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Partner Manager</div>
+
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.18em; color: #a193b8; margin-top: 22px; display: flex; align-items: center; gap: 12px;">
+        <span style="width: 34px; height: 1px; background: linear-gradient(90deg, #22d3ee, transparent);"></span>
+        SISTEMA OPERATIVO · v1.0
+      </div>
+
+      <p style="font-family: 'Satoshi', sans-serif; font-weight: 400; font-size: 17px; line-height: 1.65; color: #a193b8; max-width: 400px; margin-top: 30px; text-wrap: pretty;">El aliado que ejecuta contigo. Bienvenido a tu instancia operativa.</p>
+    </div>
+
+    <!-- RIGHT · Login card -->
+    <div style="display: flex; justify-content: center; align-items: center; padding: 0 clamp(32px, 5vw, 80px);">
+      <div style="position: relative; width: 100%; max-width: 420px; padding: 48px; border-radius: 16px; background: rgba(21,21,37,0.42); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid transparent; background-clip: padding-box; box-shadow: 0 30px 80px -20px rgba(34,211,238,0.18), 0 20px 60px -30px rgba(168,85,247,0.22), inset 0 1px 0 rgba(255,255,255,0.06); animation: cardIn 0.9s 0.15s cubic-bezier(.2,.7,.2,1) both;">
+        <div style="position: absolute; inset: 0; border-radius: 16px; padding: 1px; background: linear-gradient(140deg, rgba(168,85,247,0.55), rgba(34,211,238,0.1) 45%, rgba(34,211,238,0.5)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;"></div>
+
+        <!-- HUD corners -->
+        <div style="position: absolute; top: 12px; left: 12px; width: 16px; height: 16px; border-left: 1.5px solid rgba(34,211,238,0.6); border-top: 1.5px solid rgba(34,211,238,0.6);"></div>
+        <div style="position: absolute; top: 12px; right: 12px; width: 16px; height: 16px; border-right: 1.5px solid rgba(34,211,238,0.6); border-top: 1.5px solid rgba(34,211,238,0.6);"></div>
+        <div style="position: absolute; bottom: 12px; left: 12px; width: 16px; height: 16px; border-left: 1.5px solid rgba(34,211,238,0.6); border-bottom: 1.5px solid rgba(34,211,238,0.6);"></div>
+        <div style="position: absolute; bottom: 12px; right: 12px; width: 16px; height: 16px; border-right: 1.5px solid rgba(34,211,238,0.6); border-bottom: 1.5px solid rgba(34,211,238,0.6);"></div>
+
+        <div style="position: relative;">
+          <h2 style="font-family: 'Satoshi', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.02em; margin: 0; color: #fff;">Acceder</h2>
+          <p style="font-family: 'Satoshi', sans-serif; font-weight: 400; font-size: 14px; color: #a193b8; margin: 8px 0 0;">Ingresa a tu Partner Manager</p>
+
+          <!-- Email -->
+          <div style="margin-top: 32px;">
+            <label style="display: block; font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.2em; color: #a193b8; margin-bottom: 9px;">CORREO</label>
+            <div style="position: relative;" onMouseDown="{{ noop }}">
+              <input type="email" placeholder="tu@empresa.com" onFocus="{{ focusEmail }}" onBlur="{{ blurEmail }}" style="{{ emailInputStyle }}" />
+              <div style="{{ emailUnderline }}"></div>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div style="margin-top: 20px;">
+            <label style="display: block; font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.2em; color: #a193b8; margin-bottom: 9px;">CONTRASEÑA</label>
+            <div style="position: relative;">
+              <input type="{{ pwType }}" placeholder="••••••••" onFocus="{{ focusPw }}" onBlur="{{ blurPw }}" style="{{ pwInputStyle }}" />
+              <button type="button" onClick="{{ togglePw }}" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #a193b8; display: flex; padding: 4px;">{{ eyeIcon }}</button>
+              <div style="{{ pwUnderline }}"></div>
+            </div>
+          </div>
+
+          <div style="text-align: right; margin-top: 12px;">
+            <a href="#" style="font-family: 'Satoshi', sans-serif; font-size: 13px; font-weight: 500;">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <!-- Primary -->
+          <button type="button" onMouseEnter="{{ hoverBtn }}" onMouseLeave="{{ unhoverBtn }}" style="{{ primaryBtnStyle }}"><span style="{{ primaryShimmer }}"></span><span style="position: relative;">Entrar</span></button>
+
+          <p style="font-family: 'Satoshi', sans-serif; font-size: 12.5px; color: #6f6685; text-align: center; margin: 34px 0 0; line-height: 1.6;">¿Nuevo cliente? <a href="#" style="font-weight: 500;">Contacta a tu Partner Estratega</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(40px, 6vw, 96px); border-top: 1px solid rgba(255,255,255,0.05);">
+    <span style="font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; color: #6f6685;">KENNY&amp;CO · PARTNER&amp;CO</span>
+    <span style="font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; color: #6f6685; display: flex; gap: 18px;">
+      <a href="#" style="color: #6f6685;">TÉRMINOS</a>
+      <a href="#" style="color: #6f6685;">PRIVACIDAD</a>
+      <a href="#" style="color: #6f6685;">SOPORTE</a>
+    </span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = { emailFocus: false, pwFocus: false, showPw: false, btnHover: false };
+
+  starRef = (el) => { this._star = el; };
+
+  componentDidMount() {
+    const c = this._star;
+    if (!c) return;
+    const draw = () => {
+      const r = c.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      c.width = r.width * dpr; c.height = r.height * dpr;
+      const ctx = c.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, r.width, r.height);
+      const n = Math.floor(r.width * r.height / 7000);
+      for (let i = 0; i < n; i++) {
+        const x = Math.random() * r.width, y = Math.random() * r.height;
+        const rad = Math.random() * 1.1 + 0.2;
+        const a = Math.random() * 0.5 + 0.08;
+        ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.28);
+        ctx.fillStyle = 'rgba(200,215,255,' + a + ')';
+        ctx.fill();
+      }
+    };
+    draw();
+    this._onResize = () => draw();
+    window.addEventListener('resize', this._onResize);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this._onResize); }
+
+  inputBase(focused, accent) {
+    return {
+      width: '100%', height: '48px', padding: '0 44px 0 16px',
+      borderRadius: '11px', background: focused ? 'rgba(34,211,238,0.05)' : 'rgba(5,5,16,0.5)',
+      border: '1px solid ' + (focused ? 'rgba(34,211,238,0.55)' : 'rgba(255,255,255,0.1)'),
+      color: '#fff', fontFamily: "'Satoshi', sans-serif", fontSize: '14.5px', outline: 'none',
+      boxShadow: focused ? '0 0 0 3px rgba(34,211,238,0.08), 0 6px 22px -8px rgba(34,211,238,0.35)' : 'none',
+      transition: 'border-color .2s, box-shadow .2s, background .2s',
+    };
+  }
+  underline(focused) {
+    return 'position:absolute;left:12px;right:12px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#22d3ee,#a855f7);transform:scaleX(' + (focused ? 1 : 0) + ');transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 12px rgba(34,211,238,.6);opacity:' + (focused ? 1 : 0) + ';';
+  }
+  eye(open) {
+    const p = open
+      ? '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>'
+      : '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/>';
+    return React.createElement('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: p } });
+  }
+
+  renderVals() {
+    const { emailFocus, pwFocus, showPw, btnHover } = this.state;
+    return {
+      noop: () => {},
+      starRef: this.starRef,
+      emailInputStyle: this.inputBase(emailFocus),
+      pwInputStyle: this.inputBase(pwFocus),
+      emailUnderline: this.underline(emailFocus),
+      pwUnderline: this.underline(pwFocus),
+      focusEmail: () => this.setState({ emailFocus: true }),
+      blurEmail: () => this.setState({ emailFocus: false }),
+      focusPw: () => this.setState({ pwFocus: true }),
+      blurPw: () => this.setState({ pwFocus: false }),
+      pwType: showPw ? 'text' : 'password',
+      togglePw: () => this.setState({ showPw: !showPw }),
+      eyeIcon: this.eye(showPw),
+      hoverBtn: () => this.setState({ btnHover: true }),
+      unhoverBtn: () => this.setState({ btnHover: false }),
+      primaryBtnStyle: {
+        position: 'relative', overflow: 'hidden',
+        width: '100%', height: '52px', marginTop: '22px', border: 'none', borderRadius: '11px',
+        background: btnHover
+          ? 'linear-gradient(95deg, #2ee0fb, #b466f9)'
+          : 'linear-gradient(95deg, #22d3ee, #a855f7)',
+        color: '#fff',
+        fontFamily: "'Satoshi', sans-serif", fontWeight: 700, fontSize: '15.5px', letterSpacing: '0.01em',
+        cursor: 'pointer', transition: 'box-shadow .25s, transform .1s, background .25s',
+        transform: btnHover ? 'translateY(-1px)' : 'none',
+        boxShadow: btnHover
+          ? '0 22px 52px 4px rgba(110,150,250,0.62), 0 12px 32px -4px rgba(34,211,238,0.6), inset 0 1px 0 rgba(255,255,255,0.38)'
+          : '0 16px 32px 4px rgba(110,150,250,0.5), 0 8px 24px -6px rgba(168,85,247,0.45), inset 0 1px 0 rgba(255,255,255,0.3)',
+      },
+      primaryShimmer: {
+        position: 'absolute', inset: 0, borderRadius: '11px', pointerEvents: 'none',
+        background: 'linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.05) 42%, rgba(255,255,255,0) 55%, rgba(0,0,0,0.08))',
+        opacity: btnHover ? 0.9 : 0.7, transition: 'opacity .25s',
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

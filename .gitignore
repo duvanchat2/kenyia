@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Next.js / build
+.next/
+out/
+build/
+dist/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+DS_Store
+DS_Store*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Media pesada — NO subir grabaciones ni audio al repo
+meeting/*.mp4
+meeting/*.mov
+meeting/*.mkv
+meeting/*.wav
+meeting/*.mp3
+*.mp4
+*.mov
+
+# Misc
+*.tsbuildinfo
+coverage/
