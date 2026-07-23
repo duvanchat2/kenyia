@@ -18,9 +18,9 @@ Definir la fundación que amarra las dos capas (CLIENTE y GESTIÓN) sobre **una 
 
 ### 1.1 Decisión de arquitectura
 
-- **Una sola DB PostgreSQL en Supabase** (✅ decisión #1: auth + DB + RLS en Supabase), esquema compartido con **`tenant_id` en cada tabla de datos de cliente**.
+- **Una sola DB PostgreSQL con Supabase SELF-HOSTED en el VPS Hostinger** (✅ decisión #1 actualizada, Opción A: stack Docker de Supabase — Postgres, GoTrue/Auth, PostgREST, Storage, Kong — corriendo en el VPS). Se conserva todo el diseño (Supabase Auth, RLS, SDK, Supabase CLI para migraciones); migrar a Supabase cloud después sería solo cambiar la URL del proyecto. Requisito: VPS con ≥4 GB RAM para el stack además de app y medios. Esquema compartido con **`tenant_id` en cada tabla de datos de cliente**.
 - **Reparto de almacenamiento (explícito):** DB, auth y archivos livianos (avatares, thumbnails, CSV exportados) → **Supabase / Supabase Storage**. Medios pesados (grabaciones de sesiones, videos SOP, videos de Consejos, plantillas descargables) → **VPS Hostinger**, servidos con URLs firmadas por tenant (§2.3), para no inflar el plan de Supabase. Las tablas guardan solo la URL/key del medio, nunca el binario.
-- **Migraciones versionadas:** toda alteración de esquema entra por **Supabase CLI** (`supabase/migrations/*.sql` en el repo, aplicadas vía CI) — nunca cambios manuales en el dashboard. **Backups:** backups automáticos de Supabase activados + `pg_dump` programado (cron en el VPS) con retención ≥30 días; los medios del VPS se respaldan aparte (rsync/snapshot de Hostinger).
+- **Migraciones versionadas:** toda alteración de esquema entra por **Supabase CLI** (`supabase/migrations/*.sql` en el repo, aplicadas vía CI) — nunca cambios manuales en el dashboard. **Backups (self-hosted, la DB vive en el VPS):** `pg_dump` diario por cron en el VPS con retención local ≥7 días + **workflow de n8n** que sube cada backup a almacenamiento externo gratuito (Google Drive; alternativa Backblaze B2 free tier) con retención externa ≥30 días y **alerta si un backup falla o no llega**. Regla: nunca el único backup dentro del mismo VPS — si el VPS muere, ahí estarían la DB y su respaldo. El mismo workflow n8n respalda los medios pesados (rsync/copia incremental al mismo destino externo). Restauración probada al menos 1 vez antes de tener clientes reales en producción.
 - **Aislamiento por Row Level Security (RLS)**: las policies garantizan que un usuario cliente solo ve filas de su tenant. El rol admin (Kenny/equipo) ve todos los tenants.
 - **No** DB-por-cliente ni schema-por-cliente: sobredimensionado para <100 clientes y rompe la vista unificada de GESTIÓN (Kanban unificado, Calendario unificado, Finanzas).
 
@@ -136,7 +136,7 @@ PRD-00 se implementa en **3 PRs nuevos** entre el PR 01 y el resto:
 
 ## 8. Decisiones
 
-1. ✅ **CERRADA — Supabase** para auth + DB + RLS + Postgres. El VPS Hostinger queda para medios pesados con URLs firmadas por tenant (ver reparto explícito en §1.1).
+1. ✅ **CERRADA (actualizada) — Supabase SELF-HOSTED en el VPS Hostinger** (Opción A: stack Docker completo) para auth + DB + RLS + Postgres. Medios pesados como archivos planos en el mismo VPS con URLs firmadas por tenant (§1.1). Backups: locales en el VPS + copia externa automatizada con n8n a Drive/storage free (§1.1); nunca solo dentro del VPS.
 2. ⏳ **Pendiente (menor):** ¿Sentry SaaS o GlitchTip en el VPS? Recomendación: Sentry free tier para empezar.
 3. ✅ **CERRADA — Deploy en el VPS Hostinger** con Docker + Caddy/Nginx; el deploy de CI apunta ahí (ver §6).
 4. ⏳ **Pendiente (menor):** momento de la integración Supabase. Recomendación vigente: al cerrar la capa CLIENTE (fin de Sprint 04), para que GESTIÓN nazca contra datos reales.
