@@ -42,3 +42,7 @@ meeting/*.mp3
 # Misc
 *.tsbuildinfo
 coverage/
+
+# Next.js extra
+next-env.d.ts
+.vercel/
