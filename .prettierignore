@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+package-lock.json
+story_board/
+docs/
+CLAUDE.md
+meeting/
+playwright-report/
+test-results/

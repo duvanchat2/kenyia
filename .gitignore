@@ -46,3 +46,7 @@ coverage/
 # Next.js extra
 next-env.d.ts
 .vercel/
+
+# Playwright
+test-results/
+playwright-report/
