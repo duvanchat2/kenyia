@@ -1,7 +1,13 @@
 # .github — CI/CD y protección de rama
 
 > Deriva de docs/PRD-00-FUNDACION.md §6. El CLAUDE.md raíz manda en conflictos.
-> Ubicación final: `.github/CLAUDE.md` (se mueve ahí en el PR 01).
+> Movido aquí en el PR 01b (`chore/fundacion-ci`).
+
+## Estado actual (PR 01b)
+- `ci.yml` activo: lint (ESLint+Prettier) → typecheck → Vitest → build → Playwright `@smoke` → audit → grep "Asignar".
+- **`npm audit --audit-level=high` corre con `continue-on-error`:** con `next@16.2.11` (última estable) quedan avisos high transitivos SIN fix upstream (`sharp`/`postcss` embebidos en next; cadena `eslint-config-next`). Quitar el `continue-on-error` en cuanto un upgrade de next/eslint-config-next los resuelva — revisar el log del paso en cada PR.
+- **Deploy staging/producción:** jobs comentados en `ci.yml` hasta tener VPS + secretos (SSH/registry) + Supabase. Estrategia: rama `staging` → entorno staging; `main` → producción (decisión "staging" del cronograma PR 01b).
+- **Branch protection y Dependabot:** `dependabot.yml` versionado; la protección de `main` (require PR + CI verde) se activa a mano en Settings → Branches del repo — no es configurable desde el código.
 
 ## Reglas
 - **Workflow único `ci.yml`** en cada PR a `main`: `lint` (ESLint+Prettier) → `typecheck` (`tsc --noEmit`) → `test` (Vitest) → `build` (`next build`) → E2E smoke (Playwright). Orden estricto; falla temprano.

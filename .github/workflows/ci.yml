@@ -1,0 +1,64 @@
+# CI — PRD-00 §6: lint → typecheck → test → build → E2E smoke. Orden estricto; falla temprano.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint (ESLint + Prettier)
+        run: npm run lint && npm run format:check
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Tests unit (Vitest)
+        run: npm run test -- --run
+
+      - name: Build
+        run: npm run build
+
+      - name: Instalar navegador Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E smoke (Playwright)
+        run: npx playwright test --grep @smoke
+
+      # Con next@16.2.11 (última estable) quedan avisos high transitivos sin fix
+      # upstream (sharp/postcss dentro de next; cadena eslint-config-next).
+      # continue-on-error hasta que exista fix — revisar en cada PR (ver .github/CLAUDE.md).
+      - name: npm audit (high)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
+      - name: Vocabulario prohibido (§7.5 — "Desbloquear", nunca "Asignar")
+        run: "! grep -rn 'Asignar' app components 2>/dev/null"
+
+  # Deploy staging/producción al VPS Hostinger (PRD-00 §6, decisión #3):
+  # se activa cuando existan el VPS y sus secretos (SSH_HOST, SSH_KEY, registry)
+  # y la integración Supabase (migraciones ANTES del deploy). Ver .github/CLAUDE.md.
+  #
+  # deploy-staging:
+  #   needs: ci
+  #   if: github.ref == 'refs/heads/staging'
+  #   steps: [supabase db push → docker build → push al VPS (entorno staging)]
+  #
+  # deploy-prod:
+  #   needs: ci
+  #   if: github.ref == 'refs/heads/main'
+  #   steps: [supabase db push → docker build → push al VPS (producción)]
