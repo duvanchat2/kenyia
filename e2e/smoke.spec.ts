@@ -11,6 +11,24 @@ for (const route of routes) {
   });
 }
 
+test("security headers are served on every response @smoke", async ({ page }) => {
+  const response = await page.goto("/");
+  const headers = response!.headers();
+
+  expect(headers["x-frame-options"]).toBe("DENY");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+  // requestId propagado por el middleware (PRD-00 §4)
+  expect(headers["x-request-id"]).toMatch(/[0-9a-f-]{36}/);
+});
+
+test("an unauthenticated visitor is sent to login @smoke", async ({ page }) => {
+  // La ruta /gestion aún no existe (PR 16): el middleware debe cortar antes con un redirect.
+  await page.goto("/gestion");
+  await expect(page).toHaveURL(/\/login$/);
+});
+
 test("home shows the brand on the cosmic background @smoke", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kenny&Co");

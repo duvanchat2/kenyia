@@ -1,7 +1,15 @@
 # lib/observability — Logging, errores y trazabilidad
 
 > Deriva de docs/PRD-00-FUNDACION.md §3–4. El CLAUDE.md raíz manda en conflictos.
-> Ubicación final: `lib/observability/CLAUDE.md` (se mueve ahí en el PR 01).
+> Movido aquí en el PR 01c (`chore/fundacion-core`).
+
+## Estado actual (PR 01c)
+- `lib/logger.ts`: pino con `base: undefined` + timestamp ISO; `createLogger(destination)` para tests y `logWith({ requestId, tenantId, userId })` para el contexto de request. `LOG_LEVEL` configurable; silencioso en tests.
+- `lib/errors.ts`: `AppError` + `NotFoundError` (404) · `ForbiddenError` (403) · `ValidationError` (422) · `IntegrationError` (502), con `Result<T>` y los helpers `okResult`/`errorResult` (nunca filtran detalle técnico al usuario).
+- `lib/request-id.ts`: `x-request-id` generado en el middleware y leído con `getRequestId()`.
+- `lib/debug.ts`: `isDebugUi()` — `NEXT_PUBLIC_DEBUG_UI=true` y nunca en producción.
+- `app/error.tsx` + `app/not-found.tsx` sobre `components/errors/error-view.tsx` (visual §4; coral `#ef4444` solo en tono crítico). Los route groups `(cliente)`/`(gestion)` añadirán los suyos reutilizando el componente (PRs 03 y 16).
+- **Pendiente:** captura Sentry (decisión #2) y `activity_log` de negocio (llega con la DB).
 
 ## Reglas
 - **Logger único** `lib/logger.ts` con **pino**: JSON estructurado `{ level, timestamp ISO, requestId, tenantId?, userId?, event, meta }`. **Prohibido `console.log`** (ESLint `no-console`, única excepción: el propio logger). Transporte consola en dev, Sentry en producción.

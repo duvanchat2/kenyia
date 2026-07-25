@@ -1,7 +1,14 @@
 # lib/security — Auth, roles y seguridad
 
 > Deriva de docs/PRD-00-FUNDACION.md §2. El CLAUDE.md raíz manda en conflictos.
-> Ubicación final: `lib/security/CLAUDE.md` (se mueve ahí en el PR 01).
+> Movido aquí en el PR 01c (`chore/fundacion-core`).
+
+## Estado actual (PR 01c)
+- `lib/auth/session.ts`: tipos `Role`/`Session` (solo `client` y `admin`, §7.9) + parseo defensivo de la cookie `pm_session`. **Sesión mock**: hoy la cookie es JSON plano y NO está firmada — la reemplaza Supabase Auth en su PR; no usar en producción con datos reales.
+- `lib/auth/routing.ts`: `decideRoute()` puro (sin sesión → `/login`; `client` nunca entra a `/gestion`; un `admin` sí puede navegar el portal del cliente = "Ver como cliente").
+- `middleware.ts`: aplica `decideRoute`, genera/propaga `x-request-id` y loguea los redirects. Runtime Node.js para poder usar pino.
+- `next.config.ts`: CSP básica (permite el CDN de Fontshare para Satoshi), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS.
+- **Pendiente de PRs posteriores:** Zod en server actions, rate limiting de login, RLS/pgTAP, URLs firmadas de medios, `activity_log` de impersonación.
 
 ## Reglas
 - **Login único** email+contraseña (sin Google), Supabase Auth. Enruta por rol (§7.1): `client` → `(cliente)`, `admin` → `(gestion)`. Sesión: cookie httpOnly.
