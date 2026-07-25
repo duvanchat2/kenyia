@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Identidad de marca: dark only, sin light mode (CLAUDE.md §4).
+   Tokens completos del §4 llegan en PR 02 (chore/design-tokens). */
+:root {
+  --background: #050510; /* fondo cósmico */
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Satoshi por Fontshare CDN; fallback local del sistema si el CDN falla */
+  --font-sans: "Satoshi", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+  --font-mono-label: var(--font-space-mono), "Space Mono", monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
