@@ -21,6 +21,7 @@
 - [ ] Vitest + Testing Library configurados; Playwright con tag `@smoke`
 - [ ] `.github/workflows/ci.yml`: lint→typecheck→test→build→E2E smoke + `npm audit` + grep "Asignar" (§7.5)
 - [ ] Branch protection en `main`; Dependabot activo
+- [ ] **Entorno `staging`** además de producción (deploy de preview antes de que Kenny/clientes vean cambios)
 - [ ] `.env.example` versionado
 - [ ] Mover `docs/claude-specs/github.md` → `.github/CLAUDE.md`
 
@@ -199,5 +200,6 @@ Dependencia: Fase 1 en producción estable. En orden: `feat/finanzas` (§7.12: n
 Estrangulamientos: la integración Supabase (fin S04, condiciona que GESTIÓN nazca con datos reales) y el diseño §7.11 (si no se resuelve en S04–S05, el PR 22 bloquea el cierre de Fase 1).
 
 ## Estado de decisiones
-- ✅ **Cerradas:** Supabase (auth+DB+RLS) · deploy VPS Hostinger Docker+Caddy · Sentry free tier · integración Supabase al fin del Sprint 04 · K1–K4 como `assignee` · mock = shape de DB · DoD (tests/logging/errores en el mismo PR).
+- ✅ **Cerradas:** Supabase **self-hosted** (auth+DB+RLS) · deploy VPS Hostinger Docker+Caddy + **staging** · backups n8n → Drive/B2 · **Brevo** (emails transaccionales) · **Bunny.net** (streaming de medios, costo a exponer a Kenny) · Sentry free tier · integración Supabase al fin del Sprint 04 · K1–K4 como `assignee` · mock = shape de DB · DoD (tests/logging/errores en el mismo PR) · legal fuera de alcance (herramienta interna).
+- Ver detalle de riesgos y dueños en [RIESGOS-Y-PENDIENTES.md](RIESGOS-Y-PENDIENTES.md).
 - ⏳ **Abiertas:** diseño del módulo crear-cliente **§7.11** (crítica, antes de S06) · wireframe de **Content Studio** validado por Kenny (antes del PR 15) · acceso al código del módulo de autopublicación existente (§7.7, afecta Fase 2) · licencia/fallback de Satoshi (menor, en PR 01).
